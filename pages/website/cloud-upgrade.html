@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>灵犀 · 升级套餐</title>
+
+  <style>
+    :root{
+      --text:#1a1a1a;--t2:rgba(26,26,26,.55);--t3:rgba(26,26,26,.38);
+      --line:rgba(13,13,13,.08);--blue:#1f69e0;
+      --font:"PingFang SC","MiSans","Microsoft YaHei",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;overflow:hidden;font-family:var(--font);background:#f6f7f9;color:var(--text);-webkit-font-smoothing:antialiased}
+    button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+    a.demo-back{position:fixed;top:12px;left:12px;z-index:200;padding:6px 12px;border-radius:999px;font-size:12px;text-decoration:none;color:var(--t2);background:#fff;border:1px solid var(--line)}
+
+    .app{position:fixed;width:1920px;height:1080px;left:0;top:0;background:#f6f7f9;transform-origin:top left;overflow:auto;display:flex;justify-content:center;padding:34px 48px 40px}
+    .wrap{width:100%;max-width:1360px;display:flex;flex-direction:column}
+
+    .promo{height:96px;border-radius:16px;background:linear-gradient(95deg,#081966 0%,#143db8 42%,#3a7fe8 76%,#7cb8e8 100%);color:#fff;display:flex;align-items:center;padding:0 32px;gap:18px;position:relative;overflow:hidden}
+    .promo::before{content:"";position:absolute;right:140px;top:-40px;width:240px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(165,190,255,.35),transparent 65%)}
+    .promo::after{content:"";position:absolute;right:40px;bottom:-30px;width:200px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+    .promo-ico{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;flex-shrink:0;backdrop-filter:blur(6px)}
+    .promo h2{margin:0;font-size:20px;font-weight:700;letter-spacing:.02em}
+    .promo p{margin:5px 0 0;font-size:12px;opacity:.85}
+
+    .tabs{margin-top:34px;display:flex;justify-content:center}
+    .tab-pill{display:inline-flex;padding:4px;background:#eceef1;border-radius:999px;gap:2px}
+    .tab-pill button{height:34px;padding:0 24px;border-radius:999px;font-size:13px;color:var(--t2);white-space:nowrap}
+    .tab-pill button.on{background:#fff;color:var(--text);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+    .cards{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .plan{background:#fff;border-radius:14px;border:1px solid #eaecf0;padding:24px 22px 26px;display:flex;flex-direction:column;min-height:460px}
+    .plan h3{margin:0;font-size:17px;font-weight:700;color:#111}
+    .price{margin:20px 0 0;font-size:32px;font-weight:700;line-height:1.15;color:#111;display:flex;align-items:baseline;gap:4px}
+    .price.sm{font-size:26px}
+    .price small{font-size:13px;font-weight:400;color:var(--t2)}
+
+    .cta-box{height:76px;margin-top:26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+    .status-line{width:100%;height:40px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--t2);white-space:nowrap}
+    .status-line::before,.status-line::after{content:"";flex:1;height:1px;background:#ededef}
+    .cta{width:100%;height:40px;border-radius:999px;background:#1f69e0;color:#fff;font-size:14px;font-weight:500}
+    .cta:hover{background:#195bc7}
+    .cta-note{margin:8px 0 0;font-size:11px;color:var(--t3);line-height:16px}
+
+    .sep{height:1px;background:#f2f3f5;margin:8px 0 18px}
+
+    ul.benefits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+    ul.benefits li{font-size:13px;line-height:20px;color:#333;display:flex;align-items:center;gap:8px}
+    ul.benefits .bi{width:16px;height:16px;flex-shrink:0;display:grid;place-items:center;color:#9aa0a6}
+    ul.benefits .bi svg{display:block}
+    .num{color:var(--blue);font-weight:500}
+    .info-tip{position:relative;display:inline-flex;align-items:center;margin-left:4px;vertical-align:middle}
+    .info-dot{display:inline-grid;place-items:center;width:13px;height:13px;border-radius:50%;border:1px solid #c4c9d0;color:#9aa0a6;font-size:9px;line-height:1;cursor:pointer;transition:.15s}
+    .info-tip:hover .info-dot,.info-tip:focus-within .info-dot{border-color:#666;color:#555}
+    .info-pop{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:228px;padding:10px 12px;border-radius:8px;background:rgba(36,36,38,.94);color:#fff;font-size:12px;line-height:18px;font-weight:400;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:50;white-space:normal;text-align:left}
+    .info-pop::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:rgba(36,36,38,.94)}
+    .info-tip:hover .info-pop,.info-tip:focus-within .info-pop{opacity:1;pointer-events:auto}
+    .tag-free{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:rgba(31,105,224,.1);color:var(--blue);font-size:11px;font-weight:500;line-height:1}
+
+    .addon-head{margin-top:44px;display:flex;align-items:center;justify-content:space-between}
+    .addon-head h4{margin:0;font-size:16px;font-weight:700;color:#111}
+    .addon-meta{font-size:12px;color:var(--t3);display:flex;align-items:center;gap:14px}
+    .addon-meta i{width:1px;height:11px;background:#e0e2e6;display:inline-block}
+    .addon-bar{margin-top:14px;height:76px;padding:0 28px;border-radius:14px;background:#fff;border:1px solid #eaecf0;display:flex;align-items:center;gap:18px}
+    .addon-pts{font-size:22px;font-weight:700;color:#111;display:flex;align-items:baseline;gap:6px}
+    .addon-pts small{font-size:12px;font-weight:400;color:var(--t3)}
+    .addon-bar .grow{flex:1}
+    .stepper{height:34px;border:1px solid #e5e7eb;border-radius:8px;display:inline-flex;align-items:center;overflow:hidden;background:#fff}
+    .stepper button{width:34px;height:100%;color:#8a8a8a;font-size:15px;display:grid;place-items:center}
+    .stepper button:hover{background:#f7f8fa}
+    .stepper span{min-width:34px;text-align:center;font-size:14px;font-weight:500;border-left:1px solid #f0f1f3;border-right:1px solid #f0f1f3;line-height:34px}
+    .addon-price{font-size:22px;font-weight:700;color:#111;margin:0 16px 0 8px}
+    .addon-price::before{content:"¥ ";font-size:13px;font-weight:500;color:var(--t2)}
+    .addon-buy{width:168px;height:38px;border-radius:999px;background:#1f69e0;color:#fff;font-size:13px;font-weight:500}
+    .addon-buy:hover{background:#195bc7}
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+<a class="demo-back" href="demos.html">← 返回 Demo 入口</a>
+<main class="app" id="root">
+  <div class="wrap">
+    <section class="promo">
+      <div class="promo-ico" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="10" rx="1.5" stroke="#fff" stroke-width="1.6"/><path d="M3.5 10h17V7.5h-17V10ZM12 7.5v12.5" stroke="#fff" stroke-width="1.6"/><path d="M12 7.5C12 5.2 9.5 4 8.2 5.2 7 6.3 8.6 7.5 12 7.5Zm0 0c0-2.3 2.5-3.5 3.8-2.3 1.2 1.1-.4 2.3-3.8 2.3Z" stroke="#fff" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <h2>限时活动 首月智点翻倍</h2>
+        <p>仅限首次购买灵犀任意套餐的用户，首月可翻倍获得智点</p>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <div class="tab-pill">
+        <button type="button">连续包月</button>
+        <button type="button" class="on">购买 1 个月</button>
+        <button type="button">连续包年</button>
+        <button type="button">购买 1 年</button>
+      </div>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="addon-head">
+      <h4>购买加量包</h4>
+      <div class="addon-meta"><span>标准版及以上专属</span><i></i><span>¥1=80智点</span><i></i><span>购买后1年内有效</span></div>
+    </div>
+    <div class="addon-bar">
+      <div class="addon-pts"><span id="addonPts">2,000</span><small>智点</small></div>
+      <div class="grow"></div>
+      <div class="stepper">
+        <button type="button" id="stepMinus">−</button>
+        <span id="stepVal">1</span>
+        <button type="button" id="stepPlus">+</button>
+      </div>
+      <div class="addon-price" id="addonPrice">25</div>
+      <button type="button" class="addon-buy" id="btnAddon">立即购买</button>
+    </div>
+  </div>
+</main>
+<script>
+  const ICO={
+    spark:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke="currentColor" stroke-width="1.3"/></svg>',
+    mode:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    src:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M9 14.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    newf:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M9 15V9l6 6V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    cloud:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M7 18h11a4.5 4.5 0 0 0-.2-9A6.2 6.2 0 0 0 6.2 10.5 4 4 0 0 0 7 18Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    app:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="4" y="5.5" width="16" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 9.5h16" stroke="currentColor" stroke-width="1.5"/></svg>',
+    quota:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4v8l5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/></svg>',
+    more:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 19a7 7 0 1 1 7-7c0 1.4-.4 2.7-1.1 3.8H6.1A7 7 0 0 1 12 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 13l3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+  };
+
+  const TIP_SPACE='<span class="info-tip" tabindex="0"><span class="info-dot">i</span><span class="info-pop">WPS 云文档与灵犀产物共享 1T 云空间。</span></span>';
+  const TIP_APP='<span class="info-tip" tabindex="0"><span class="info-dot">i</span><span class="info-pop">为网页应用启用云服务后，可使用云数据库、文件存储等后端能力；可关闭释放名额，仅发布静态网页不占此名额。</span></span>';
+
+  const PLANS=[
+    {
+      name:'体验版', price:'限时免费', unit:'', sm:true,
+      action:'<div class="status-line">当前方案高于此计划</div>',
+      items:[
+        [ICO.spark,'每月 <span class="num">800</span> 智点'],
+        [ICO.mode,'体验Pro模式、Max模式'],
+        [ICO.app,`云服务应用 3 个${TIP_APP}`]
+      ]
+    },
+    {
+      name:'标准版', price:'¥58', unit:'/ 月',
+      action:'<div class="status-line">当前计划12月30日到期</div>',
+      items:[
+        [ICO.spark,'每月 <span class="num">5,000</span> 智点'],
+        [ICO.src,'支持秘塔等专业数据源'],
+        [ICO.newf,'新功能抢先体验'],
+        [ICO.cloud,`1T 云空间${TIP_SPACE}`],
+        [ICO.app,`云服务应用数不限${TIP_APP}`],
+        [ICO.more,'按需购买更多智点']
+      ]
+    },
+    {
+      name:'进阶版', price:'¥158', unit:'/ 月',
+      action:'<button type="button" class="cta js-up">立即升级</button><p class="cta-note">旧套餐剩余权益自动退款</p>',
+      items:[
+        [ICO.spark,'每月 <span class="num">14,000</span> 智点'],
+        [ICO.src,'支持秘塔等专业数据源'],
+        [ICO.newf,'新功能抢先体验'],
+        [ICO.cloud,`1T 云空间${TIP_SPACE}`],
+        [ICO.app,`云服务应用数不限${TIP_APP}`],
+        [ICO.more,'按需购买更多智点']
+      ]
+    },
+    {
+      name:'旗舰版', price:'¥498', unit:'/ 月',
+      action:'<button type="button" class="cta js-up">立即升级</button><p class="cta-note">旧套餐剩余权益自动退款</p>',
+      items:[
+        [ICO.spark,'每月 <span class="num">48,000</span> 智点'],
+        [ICO.src,'支持秘塔等专业数据源'],
+        [ICO.newf,'新功能抢先体验'],
+        [ICO.cloud,`1T 云空间${TIP_SPACE}`],
+        [ICO.app,`云服务应用数不限${TIP_APP}`],
+        [ICO.more,'按需购买更多智点']
+      ]
+    }
+  ];
+
+  document.getElementById('cards').innerHTML=PLANS.map(p=>`<article class="plan">
+    <h3>${p.name}</h3>
+    <div class="price${p.sm?' sm':''}">${p.price}${p.unit?`<small>${p.unit}</small>`:''}</div>
+    <div class="cta-box">${p.action}</div>
+    <div class="sep"></div>
+    <ul class="benefits">${p.items.map(([ic,txt])=>`<li><span class="bi">${ic}</span><span>${txt}</span></li>`).join('')}</ul>
+  </article>`).join('');
+
+  document.querySelectorAll('.tab-pill button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tab-pill button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+  });
+
+  let qty=1;
+  function renderAddon(){
+    document.getElementById('stepVal').textContent=qty;
+    document.getElementById('addonPts').textContent=(qty*2000).toLocaleString('en-US');
+    document.getElementById('addonPrice').textContent=qty*25;
+  }
+  document.getElementById('stepMinus').onclick=()=>{if(qty>1){qty--;renderAddon();}};
+  document.getElementById('stepPlus').onclick=()=>{qty++;renderAddon();};
+
+  function toast(msg){
+    const t=document.createElement('div');t.textContent=msg;
+    t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:9px 16px;border-radius:8px;background:#252525;color:#fff;font-size:13px;z-index:300';
+    document.body.appendChild(t);setTimeout(()=>t.remove(),2000);
+  }
+  document.querySelectorAll('.js-up').forEach(b=>b.onclick=()=>toast('升级成功（演示）· 云服务应用数不限'));
+  document.getElementById('btnAddon').onclick=()=>toast('购买成功（演示）');
+
+  function fit(){
+    const vw=innerWidth,vh=innerHeight,scale=Math.min(vw/1920,(vh-8)/1080);
+    const r=document.getElementById('root');
+    r.style.transform=`scale(${scale})`;
+    r.style.left=`${Math.max(0,(vw-1920*scale)/2)}px`;
+    r.style.top=`${Math.max(0,(vh-1080*scale)/2)}px`;
+  }
+  fit();addEventListener('resize',fit);
+</script>
+
+<script src="../embedded.js"></script>
+</body>
+</html>

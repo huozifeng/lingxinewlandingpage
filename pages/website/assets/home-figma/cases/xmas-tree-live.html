@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Merry Christmas</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  #stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #000;
+  }
+  .greeting {
+    position: fixed;
+    left: clamp(16px, 2.5vw, 40px);
+    top: 33.3vh;
+    margin: 0;
+    font-family: "Monotype Corsiva", "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+    font-weight: 400;
+    font-size: clamp(30px, 5.2vh, 52px);
+    line-height: 1.1;
+    color: #fff;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    text-shadow: 0 0 12px rgba(255, 255, 255, .55), 0 0 36px rgba(170, 215, 255, .35);
+    pointer-events: none;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<p class="greeting">Merry Christmas</p>
+<script>
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+
+  // ===== 全局参数（与原 tree.py 一致）=====
+  const CAM_DIST = 13;          // 相机前后距离
+  const CAM_HEIGHT = 6.0;       // 相机高度
+  const PITCH = -0.25;          // 俯视角度
+  const COS_P = Math.cos(PITCH);
+  const SIN_P = Math.sin(PITCH);
+  const TREE_HEIGHT = 12.0;     // 树高度
+  const ROT_SPEED = 0.27;       // 原版每帧 0.0045 @ 60fps
+
+  // 粒子数量按屏幕面积自适应，保证移动端流畅
+  const area = window.innerWidth * window.innerHeight;
+  const PS = area < 480000 ? 0.45 : area < 900000 ? 0.7 : 1;
+  const TREE_POINTS = Math.round(50000 * PS);
+  const GROUND_POINTS = Math.round(4000 * PS);
+  const STAR_POINTS = Math.round(1200 * PS);
+  const HEART_POINTS = Math.round(1000 * PS);
+  const SNOW2D_POINTS = 10;
+
+  // ===== 工具函数 =====
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  function gauss(mean, sigma) {
+    let u = 0;
+    while (u === 0) u = Math.random();
+    return mean + sigma * Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * Math.random());
+  }
+  const pack = (r, g, b) => (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+
+  // ===== 粒子云生成 =====
+  const makeCloud = n => ({ pos: new Float32Array(n * 3), col: new Uint32Array(n), n });
+
+  // 圣诞树：70% 螺旋灯带 + 30% 蓬松填充
+  function genTree() {
+    const c = makeCloud(TREE_POINTS);
+    const spiralN = Math.floor(TREE_POINTS * 0.7);
+    const LOOPS = 9;
+    let k = 0;
+    for (let i = 0; i < spiralN; i++, k++) {
+      const u = Math.random();
+      const h = Math.pow(u, 1.6);            // 底部密、顶部稀
+      const y = TREE_HEIGHT * h + 0.2;
+      let baseR = Math.pow(1 - h, 1.1) * 3.2;
+      const wave = Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU));
+      baseR *= 1 + 0.65 * wave;              // 树枝层次
+      const ang = u * LOOPS * TAU + rand(-0.22, 0.22);
+      const r = baseR * rand(0.85, 1.08);
+      const x = Math.cos(ang) * r, z = Math.sin(ang) * r;
+      let mid = 1 - Math.abs(h - 0.55) * 1.5; // 中段更亮
+      if (mid < 0.15) mid = 0.15;
+      let G = 155 + Math.floor(90 * mid) + randInt(-15, 20); if (G > 255) G = 255;
+      let B = 185 + Math.floor(70 * mid) + randInt(-15, 35); if (B > 255) B = 255;
+      let R = 255;
+      if (Math.random() < 0.08) {            // 点缀更亮的小灯
+        G = 255 - randInt(0, 35);
+        B = Math.min(255, 230 + randInt(0, 25));
+      }
+      c.pos[k * 3] = x; c.pos[k * 3 + 1] = y; c.pos[k * 3 + 2] = z;
+      c.col[k] = pack(R, G, B);
+    }
+    for (; k < TREE_POINTS; k++) {
+      const h = Math.pow(Math.random(), 1.9);
+      const y = TREE_HEIGHT * h + 0.2 + rand(-0.08, 0.08);
+      let baseR = Math.pow(1 - h, 1.1) * 4.3;
+      const wave = Math.max(0, Math.sin((h * 5.8 + 0.15) * TAU));
+      baseR *= 1 + 0.65 * wave;
+      const rr = baseR * Math.sqrt(Math.random());
+      const ang = Math.random() * TAU;
+      const x = Math.cos(ang) * rr + rand(-0.08, 0.08);
+      const z = Math.sin(ang) * rr + rand(-0.08, 0.08);
+      c.pos[k * 3] = x; c.pos[k * 3 + 1] = y; c.pos[k * 3 + 2] = z;
+      c.col[k] = pack(255, randInt(165, 225), randInt(190, 250));
+    }
+    return c;
+  }
+
+  // 地面光环（法阵盘子）
+  function genGround() {
+    const rings = [4.6, 6.0, 7.4, 8.8, 10.2, 11.4];
+    const c = makeCloud(GROUND_POINTS);
+    for (let k = 0; k < GROUND_POINTS; k++) {
+      const r = gauss(rings[randInt(0, rings.length - 1)], 0.3);
+      const th = Math.random() * TAU;
+      c.pos[k * 3] = Math.cos(th) * r;
+      c.pos[k * 3 + 1] = -0.25;
+      c.pos[k * 3 + 2] = Math.sin(th) * r;
+      const cc = Math.random() < 0.15 ? randInt(235, 255) : randInt(190, 235);
+      c.col[k] = pack(cc, cc, 255);
+    }
+    return c;
+  }
+
+  // 空中 3D 小亮点（随场景旋转）
+  function genStars() {
+    const c = makeCloud(STAR_POINTS);
+    for (let k = 0; k < STAR_POINTS; k++) {
+      const base = randInt(215, 255);
+      c.pos[k * 3] = rand(-18, 18);
+      c.pos[k * 3 + 1] = rand(3, 18);
+      c.pos[k * 3 + 2] = rand(-18, 18);
+      c.col[k] = pack(base, base, 255);
+    }
+    return c;
+  }
+
+  // 树顶 3D 爱心：(x²+y²-1)³ - x²y³ ≤ 0 采样 + 小厚度
+  function genHeart() {
+    const c = makeCloud(HEART_POINTS);
+    const scale = 0.9, topY = TREE_HEIGHT + 0.05;
+    let k = 0, guard = 0;
+    while (k < HEART_POINTS && guard++ < 200000) {
+      const x = rand(-1.3, 1.3), y = rand(-1.4, 1.4);
+      if (Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y > 0) continue;
+      const dist = Math.hypot(x, y);
+      const factor = Math.max(0.35, 1.15 - 0.5 * dist);
+      const G = Math.max(120, Math.min(255, Math.floor(130 * factor + 80)));
+      const B = Math.max(120, Math.min(255, Math.floor(190 * factor + 70)));
+      c.pos[k * 3] = x * scale * 0.8;
+      c.pos[k * 3 + 1] = topY + (y + 1) * scale * 0.5;
+      c.pos[k * 3 + 2] = rand(-0.18, 0.18);
+      c.col[k] = pack(255, G, B);
+      k++;
+    }
+    c.n = k;
+    return c;
+  }
+
+  // ===== 画布与像素缓冲 =====
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, img = null, buf = null;
+
+  function resize() {
+    const s = Math.min(1, 1920 / window.innerWidth, 1080 / window.innerHeight);
+    W = Math.max(2, Math.round(window.innerWidth * s));
+    H = Math.max(2, Math.round(window.innerHeight * s));
+    canvas.width = W;
+    canvas.height = H;
+    img = ctx.createImageData(W, H);
+    buf = new Uint32Array(img.data.buffer);
+    initSnow();
+  }
+
+  // ===== 加性发光绘制 =====
+  function plot(cx0, cy0, size, r, g, b) {
+    if (size === 1) {
+      const i = cy0 * W + cx0;
+      const p = buf[i];
+      let nr = (p & 255) + r; if (nr > 255) nr = 255;
+      let ng = ((p >> 8) & 255) + g; if (ng > 255) ng = 255;
+      let nb = ((p >> 16) & 255) + b; if (nb > 255) nb = 255;
+      buf[i] = 0xff000000 | (nb << 16) | (ng << 8) | nr;
+      return;
+    }
+    const s2 = size * size;
+    for (let dy = -size; dy <= size; dy++) {
+      const sy = cy0 + dy;
+      if (sy < 0 || sy >= H) continue;
+      const row = sy * W;
+      for (let dx = -size; dx <= size; dx++) {
+        if (dx * dx + dy * dy > s2) continue;
+        const sx = cx0 + dx;
+        if (sx < 0 || sx >= W) continue;
+        const i = row + sx;
+        const p = buf[i];
+        let nr = (p & 255) + r; if (nr > 255) nr = 255;
+        let ng = ((p >> 8) & 255) + g; if (ng > 255) ng = 255;
+        let nb = ((p >> 16) & 255) + b; if (nb > 255) nb = 255;
+        buf[i] = 0xff000000 | (nb << 16) | (ng << 8) | nr;
+      }
+    }
+  }
+
+  // ===== 前景 2D 大雪花 =====
+  let flakes = [];
+  function newFlake() {
+    const k = H / 900;
+    const y = rand(-80, -10) * k;
+    const v = rand(30, 45) * k;
+    const life = (H + 80 * k - y) / v;
+    return { x: rand(0, W), y, r: rand(10, 16) * k, v, life, maxLife: life };
+  }
+  function initSnow() {
+    flakes = [];
+    for (let i = 0; i < SNOW2D_POINTS; i++) flakes.push(newFlake());
+  }
+  function updateSnow(dt) {
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.v * dt;
+      f.life -= dt;
+      if (f.life <= 0 || f.y > H + 50) flakes[i] = newFlake();
+    }
+  }
+  const SNOW_LAYERS = [[1.3, 1 / 20], [1.0, 1 / 12], [0.75, 1 / 6], [0.55, 1 / 3], [0.45, 1]];
+  function drawSnow() {
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      const phase = f.life / f.maxLife;
+      const a = phase > 0.3 ? 1 : Math.max(0, phase / 0.3);
+      if (a <= 0) continue;
+      for (let j = 0; j < SNOW_LAYERS.length; j++) {
+        ctx.globalAlpha = a * SNOW_LAYERS[j][1];
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, Math.max(1, f.r * SNOW_LAYERS[j][0]), 0, TAU);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ===== 渲染 =====
+  const clouds = [genTree(), genGround(), genStars(), genHeart()];
+
+  function render(angle) {
+    buf.fill(0xff000000);
+    const ca = Math.cos(angle), sa = Math.sin(angle);
+    const cx = W / 2, cy = H / 2, f0 = H * 0.63;
+    for (let ci = 0; ci < clouds.length; ci++) {
+      const pos = clouds[ci].pos, col = clouds[ci].col, n = clouds[ci].n;
+      for (let i = 0; i < n; i++) {
+        const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+        const xz = x * ca - z * sa;
+        const zz = x * sa + z * ca;
+        const yp = y * COS_P - zz * SIN_P - CAM_HEIGHT;
+        const zp = y * SIN_P + zz * COS_P + CAM_DIST;
+        if (zp <= 0.1) continue;
+        const f = f0 / zp;
+        const sx = (cx + xz * f) | 0;
+        const sy = (cy - yp * f) | 0;
+        if (sx < 0 || sx >= W || sy < 0 || sy >= H) continue;
+        let size = (3.6 - zp * 0.13) | 0;
+        if (size < 1) size = 1; else if (size > 3) size = 3;
+        const cc = col[i];
+        plot(sx, sy, size, cc & 255, (cc >> 8) & 255, (cc >> 16) & 255);
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    drawSnow();
+  }
+
+  // ===== 主循环 =====
+  let angle = 0;
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    angle += ROT_SPEED * dt;
+    updateSnow(dt);
+    render(angle);
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(now => { last = now; frame(now); });
+})();
+</script>
+</body>
+</html>

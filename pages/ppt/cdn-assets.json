@@ -1,0 +1,893 @@
+[
+  {
+    "name": "template-1.webp",
+    "kind": "template",
+    "title": "柿橙混凝土",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 214824,
+    "sha256": "eac276e7f4d507d0657aaef4d12e79b516d880df672e6dd5504888f6131f0419"
+  },
+  {
+    "name": "template-2.webp",
+    "kind": "template",
+    "title": "珊瑚错色",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 160324,
+    "sha256": "574f7e41e05f54c9d1f093939fb7e4baac41b93445e11ddbd887c9d69a9cc3a1"
+  },
+  {
+    "name": "template-3.webp",
+    "kind": "template",
+    "title": "咨询深绿",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 239978,
+    "sha256": "d5eca97f26ada263204f5b6a6017fcb959148bcf588422d6360d746fd8d4afa0"
+  },
+  {
+    "name": "template-4.webp",
+    "kind": "template",
+    "title": "胡桃画册",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 140022,
+    "sha256": "5000ccaee1821d99f5f20230803cd7abe24f7a3c49ebac128f9f8331f792748f"
+  },
+  {
+    "name": "template-5.webp",
+    "kind": "template",
+    "title": "青柠光环",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 147382,
+    "sha256": "f04f15aebbbf6d1ad6ce4422dfbd364cfeee1219044f4a9996c1f3662c6233ec"
+  },
+  {
+    "name": "template-6.webp",
+    "kind": "template",
+    "title": "群青玻璃",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 327418,
+    "sha256": "e8a7f8289b6b82e390281bfb579c6d70833340ecb7495139c63d73604a081e61"
+  },
+  {
+    "name": "template-7.webp",
+    "kind": "template",
+    "title": "雾色立面",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 212876,
+    "sha256": "5ab85cc28ee8a0614e35f95da3186ba38502553b227c46c89f10764755b5d05f"
+  },
+  {
+    "name": "template-8.webp",
+    "kind": "template",
+    "title": "粉笔光圈",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 216904,
+    "sha256": "461ef52976c4bb0982384dc42b466657a23e231e160f05a41852ed474f0d1096"
+  },
+  {
+    "name": "template-9.webp",
+    "kind": "template",
+    "title": "灰泥标尺",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 227360,
+    "sha256": "6650390eba953ae18ac3a5d7b0f46b36b5431a32bc1c1c29f319ff8fe41773d6"
+  },
+  {
+    "name": "template-10.webp",
+    "kind": "template",
+    "title": "冰色玻片",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 168806,
+    "sha256": "ef0cadf9f1e3a820637b5b381547a80d27e69704f4787ec82197d3ac9612cc99"
+  },
+  {
+    "name": "template-11.webp",
+    "kind": "template",
+    "title": "金盏色块",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 59854,
+    "sha256": "d8f3bde058e2141f6127b7a4a5d879b35d1ac0256e5490f0c9cb45760d04b269"
+  },
+  {
+    "name": "template-12.webp",
+    "kind": "template",
+    "title": "一章一色",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 339006,
+    "sha256": "077f36a1daef54baa57e1291bd4c2d84b8305551aac6a0bbdd6657577d412a74"
+  },
+  {
+    "name": "template-13.webp",
+    "kind": "template",
+    "title": "石墨炉光",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 323444,
+    "sha256": "c8e275d8eb8e840a48f83d8456c045585b1a173bb6eb9460963bf780c286e0e3"
+  },
+  {
+    "name": "template-14.webp",
+    "kind": "template",
+    "title": "红笔批注",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 189170,
+    "sha256": "d41ba6c18511f3a323201f905f932ac805525aa4210370f37b828f2f80c6acfa"
+  },
+  {
+    "name": "template-15.webp",
+    "kind": "template",
+    "title": "朱红墨底",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 130126,
+    "sha256": "ac89d95519d4195624aa7ba0996f7e0b22a048d7298f82e927c497083f53dc45"
+  },
+  {
+    "name": "template-16.webp",
+    "kind": "template",
+    "title": "琥珀颗粒",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 955756,
+    "sha256": "ec0ad19aa4a346451faaa681955fa6a16d3f3d83d4c22f01fdbf97f4219c4686"
+  },
+  {
+    "name": "template-17.webp",
+    "kind": "template",
+    "title": "酒红大片",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 196348,
+    "sha256": "31b140983df2b72dd1ff4d9dff4812822d3a47a5cbb9c87d8f82cb475d4e0d9b"
+  },
+  {
+    "name": "template-18.webp",
+    "kind": "template",
+    "title": "钴蓝方格",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 72538,
+    "sha256": "2bd09b8c8e99dd8bf9b13bcc1fa43bca8c19aa281abb925b7335e0e6e9dd4300"
+  },
+  {
+    "name": "template-19.webp",
+    "kind": "template",
+    "title": "荧光线稿",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 106274,
+    "sha256": "ea5961ba83663db9cbd8ad0d91c4c7e674a3a0140d145e87972e13bd2c2c8fd6"
+  },
+  {
+    "name": "template-20.webp",
+    "kind": "template",
+    "title": "百叶光影",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 300832,
+    "sha256": "f2a03227902ba9335d7612be6253c7e94a300ec0ae0275d7c1a97c7a439ad0f6"
+  },
+  {
+    "name": "template-21.webp",
+    "kind": "template",
+    "title": "藏青卷宗",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 261478,
+    "sha256": "00023021bbe87d0170f5c119c199f47c839c7e99824287ac3a0656ddf7f8794f"
+  },
+  {
+    "name": "template-22.webp",
+    "kind": "template",
+    "title": "锡银丝带",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 224658,
+    "sha256": "4beb35dd58db2362225420e2330445e56bd1b506bf2dd96f993f2c475938092f"
+  },
+  {
+    "name": "template-23.webp",
+    "kind": "template",
+    "title": "松绿棱纹",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 212342,
+    "sha256": "22eb19da068326d4760dc1500d0ae05f31f3c42ee11d17e01552263585b3948f"
+  },
+  {
+    "name": "template-24.webp",
+    "kind": "template",
+    "title": "梅紫书页",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 172200,
+    "sha256": "1e67363143606565f570db4dd826c888a9040e453cd5305fbb673859b612159b"
+  },
+  {
+    "name": "template-25.webp",
+    "kind": "template",
+    "title": "原色日光",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 305254,
+    "sha256": "8c1885f4b5fc8b694837b028a8d59b56a701ef0a2926eb8d9f5cf97daded5a8b"
+  },
+  {
+    "name": "template-26.webp",
+    "kind": "template",
+    "title": "鼠尾草布面本",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 230016,
+    "sha256": "106a4b1265601dfdcf89ece8885b06c1880cd345217a6f245b8e760822548c3c"
+  },
+  {
+    "name": "template-27.webp",
+    "kind": "template",
+    "title": "暖阳七巧",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 96280,
+    "sha256": "7791e9f82cb98813f6a10759c433effd8e1d655179bfa28006ab9cf19f79bbfc"
+  },
+  {
+    "name": "template-28.webp",
+    "kind": "template",
+    "title": "朱红纸本",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 51444,
+    "sha256": "acce278103b87895689d0ccec721a84b6cfd2222518e40acee4281ec4d2bac00"
+  },
+  {
+    "name": "template-29.webp",
+    "kind": "template",
+    "title": "钴蓝石韵",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 233426,
+    "sha256": "7bedbe0148c081d0414228c479a2cd65d54da53ae3bc569afc7643a0bbb13efc"
+  },
+  {
+    "name": "template-30.webp",
+    "kind": "template",
+    "title": "皇家",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 36626,
+    "sha256": "ec81ea76b5ce8d69e74ef1266ef259a62690af50bfeed391a657fdb8b946edc5"
+  },
+  {
+    "name": "template-31.webp",
+    "kind": "template",
+    "title": "脉动",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 126906,
+    "sha256": "b5ae3b6225277b36ba17057455f21ce3869c213031e14d8170341cbec3d54956"
+  },
+  {
+    "name": "template-32.webp",
+    "kind": "template",
+    "title": "报章",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 81360,
+    "sha256": "8a7d384f34b75c5fc85e2305d17c98ef7e0f20eb5410ed8d0bea604800093e93"
+  },
+  {
+    "name": "template-33.webp",
+    "kind": "template",
+    "title": "草原",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 65958,
+    "sha256": "d16bd71026394e1f4885efe826cc27eca568cc1449956bf113b58829c71031eb"
+  },
+  {
+    "name": "template-34.webp",
+    "kind": "template",
+    "title": "拼布",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 61088,
+    "sha256": "421cc34d9513203372884c04f664d22a7992b00442da2bbec531e94208cf0b39"
+  },
+  {
+    "name": "template-35.webp",
+    "kind": "template",
+    "title": "回忆",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 66866,
+    "sha256": "87f506121defc9bb03a3313f25deb9ea34348a803f8ab40d997b0e9408a4545f"
+  },
+  {
+    "name": "template-36.webp",
+    "kind": "template",
+    "title": "基石",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 37466,
+    "sha256": "da5bb26c55001fcb2978a7875afe9bfc7edac40736f10dce22caf3baa9cef3b9"
+  },
+  {
+    "name": "template-37.webp",
+    "kind": "template",
+    "title": "星芒",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 64070,
+    "sha256": "3673b79ef754cb91a38c7ad8099d11650833afb9e835c24e88f04e2473cbc3b2"
+  },
+  {
+    "name": "template-38.webp",
+    "kind": "template",
+    "title": "故事线",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 84704,
+    "sha256": "d20fc92f5a841311c7127e954b94e12bd5e20373f3cf080c9a850a113a05d425"
+  },
+  {
+    "name": "template-39.webp",
+    "kind": "template",
+    "title": "余晖",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 227538,
+    "sha256": "c561854d3059a098272ba398caa16ee1709ef91d98e77ea0bc40bb87b368deb4"
+  },
+  {
+    "name": "template-40.webp",
+    "kind": "template",
+    "title": "刻印",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 1485979,
+    "sha256": "46e87b6ac05689f5215f95540af533a0a47412177eb11f4729b1b84b5135a329"
+  },
+  {
+    "name": "template-41.webp",
+    "kind": "template",
+    "title": "刊物",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 1806852,
+    "sha256": "e30dd0377ea3d121c0146eba9e33be54b5ae5ac073fc68438241eb6a1e211dcd"
+  },
+  {
+    "name": "template-42.webp",
+    "kind": "template",
+    "title": "像素",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 1152718,
+    "sha256": "2367d2881aead24c2b7ac9db9cf1933604a21e96fe7de64e6f8063358bf1f578"
+  },
+  {
+    "name": "template-43.webp",
+    "kind": "template",
+    "title": "皮纸",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 2416297,
+    "sha256": "39cebcff9b658639a20713def22e5586c38e7aa717a4ad46feb7aea29ead8412"
+  },
+  {
+    "name": "template-44.webp",
+    "kind": "template",
+    "title": "卷宗",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 2947568,
+    "sha256": "f27c077e1946c8a37907a271fdd808033ab55a485b0ebef9f814d1a903866c52"
+  },
+  {
+    "name": "template-45.webp",
+    "kind": "template",
+    "title": "白板",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 71204,
+    "sha256": "94268fbf39bced0263478f9ea70dd5ebff72e576158ea864152fb1633c8b15d5"
+  },
+  {
+    "name": "template-46.webp",
+    "kind": "template",
+    "title": "墨痕",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 612532,
+    "sha256": "e1764cf72e7bda2752b4263eea4fe5722614baaab26622ac0392e8ca326942fe"
+  },
+  {
+    "name": "original-recent-1.webp",
+    "kind": "recent",
+    "title": "最近演示 1",
+    "origin": "manus-addon-slides.manus.im",
+    "status": "downloaded",
+    "bytes": 26808,
+    "sha256": "4e935b08d03624cf7f0c6ef9e0e002d9a11d0c2a14a863563295f6bca8818391"
+  },
+  {
+    "name": "original-recent-2.webp",
+    "kind": "recent",
+    "title": "最近演示 2",
+    "origin": "private-us-east-1.manuscdn.com",
+    "status": "downloaded",
+    "bytes": 21992,
+    "sha256": "cf47b3443ca5c37c98d3c5d4f10ed7ca2d66eb39e7d5f7f10f511700003c44a5"
+  },
+  {
+    "name": "original-recent-3.webp",
+    "kind": "recent",
+    "title": "最近演示 3",
+    "origin": "private-us-east-1.manuscdn.com",
+    "status": "downloaded",
+    "bytes": 22604,
+    "sha256": "5c11bce3e7e7debe1fe8c47547dbf70852d9b3e70faf1e081552d094a993aa69"
+  },
+  {
+    "name": "47faf0e9117ce2e3.p.3z_x6eowsw16y.woff2",
+    "kind": "font",
+    "title": "47faf0e9117ce2e3.p.3z_x6eowsw16y.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/47faf0e9117ce2e3.p.3z_x6eowsw16y.woff2",
+    "status": "downloaded",
+    "bytes": 18192,
+    "sha256": "219b02c7d8884817d3d6ad4c8771f2c000ce4c5669a67ef4e2e5617ffa25c4cc"
+  },
+  {
+    "name": "660acf689794c992.p.2_mbdogr7ni8i.woff2",
+    "kind": "font",
+    "title": "660acf689794c992.p.2_mbdogr7ni8i.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/660acf689794c992.p.2_mbdogr7ni8i.woff2",
+    "status": "downloaded",
+    "bytes": 36980,
+    "sha256": "468d56b6b25b05b70190b6c233d773f6f1770e8579827ce022a57f03fa8002fb"
+  },
+  {
+    "name": "6d781941a62a4592-s.p.384qhh3n5pf8p.woff2",
+    "kind": "font",
+    "title": "6d781941a62a4592-s.p.384qhh3n5pf8p.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/6d781941a62a4592-s.p.384qhh3n5pf8p.woff2",
+    "status": "downloaded",
+    "bytes": 32992,
+    "sha256": "f844663b11201b4a6611dbd587f46cb0ce7b0416c6e9097adcc645b4c0bef9e3"
+  },
+  {
+    "name": "7f90fe6f8a54ae5c-s.p.2th5n88-8_65v.woff2",
+    "kind": "font",
+    "title": "7f90fe6f8a54ae5c-s.p.2th5n88-8_65v.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/7f90fe6f8a54ae5c-s.p.2th5n88-8_65v.woff2",
+    "status": "downloaded",
+    "bytes": 33388,
+    "sha256": "13fe53f32a68bba55c11004df2110025ba78572c0ee9b74341662fea3e5ffbc4"
+  },
+  {
+    "name": "c85312908b950f41-s.p.2kxoktkbtnje5.woff2",
+    "kind": "font",
+    "title": "c85312908b950f41-s.p.2kxoktkbtnje5.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/c85312908b950f41-s.p.2kxoktkbtnje5.woff2",
+    "status": "downloaded",
+    "bytes": 33156,
+    "sha256": "8100aefbec91d263896104b7c9608cee9b73c2806d26c2b120d9691170b17f1a"
+  },
+  {
+    "name": "d4f73542bfdcb811.p.41cjvd82v1i-1.woff2",
+    "kind": "font",
+    "title": "d4f73542bfdcb811.p.41cjvd82v1i-1.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/d4f73542bfdcb811.p.41cjvd82v1i-1.woff2",
+    "status": "downloaded",
+    "bytes": 31336,
+    "sha256": "a4a7031f5c5283f81711e2df162634c7d9ce2a422a7547f2b7a3b424616f6936"
+  },
+  {
+    "name": "d582271c088c0f73.p.34k3f59fehpay.woff2",
+    "kind": "font",
+    "title": "d582271c088c0f73.p.34k3f59fehpay.woff2",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/d582271c088c0f73.p.34k3f59fehpay.woff2",
+    "status": "downloaded",
+    "bytes": 33852,
+    "sha256": "b62b98ef69e6e55b28b9bcac84513eb1bdd1d312a344b1c76e979219923224a5"
+  },
+  {
+    "name": "01.1tapt4nk0er0q.webp",
+    "kind": "image",
+    "title": "01.1tapt4nk0er0q.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/01.1tapt4nk0er0q.webp",
+    "status": "downloaded",
+    "bytes": 14956,
+    "sha256": "ac05d88bc40337a7c0daa0f595d758a14fb7508c2efe34eab7dd1e0dc7849f2e"
+  },
+  {
+    "name": "01.2l-6tesmsm-y_.webp",
+    "kind": "image",
+    "title": "01.2l-6tesmsm-y_.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/01.2l-6tesmsm-y_.webp",
+    "status": "downloaded",
+    "bytes": 10334,
+    "sha256": "02ab682709f8da7ea18aa306879397888f1ffd515ceaec0bba05d88213764927"
+  },
+  {
+    "name": "01.3vcp3gmq0g5nx.webp",
+    "kind": "image",
+    "title": "01.3vcp3gmq0g5nx.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/01.3vcp3gmq0g5nx.webp",
+    "status": "downloaded",
+    "bytes": 9964,
+    "sha256": "e42e36b4f0665b59aee64a7e7637837a0448be898887067e61ea368f35351af6"
+  },
+  {
+    "name": "06.33qixvnhgveu1.webp",
+    "kind": "image",
+    "title": "06.33qixvnhgveu1.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/06.33qixvnhgveu1.webp",
+    "status": "downloaded",
+    "bytes": 15850,
+    "sha256": "287c8e8d6911cceebbfa0fc5d77060cc851567551c89874eba7ca61843c10bbb"
+  },
+  {
+    "name": "05.3v0tsgs5udtsh.webp",
+    "kind": "image",
+    "title": "05.3v0tsgs5udtsh.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/05.3v0tsgs5udtsh.webp",
+    "status": "downloaded",
+    "bytes": 11472,
+    "sha256": "d22f11046cbcb143d634a5b08f7d5774795a5a88dee4bb2754901ef35652a4ad"
+  },
+  {
+    "name": "04.07r86_8nz7wln.webp",
+    "kind": "image",
+    "title": "04.07r86_8nz7wln.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/04.07r86_8nz7wln.webp",
+    "status": "downloaded",
+    "bytes": 10438,
+    "sha256": "5c1177a321a355d66a4510dd900f0c2f74ad34cd4adfd2d9a651a2c2075274f8"
+  },
+  {
+    "name": "06.3r1cbsj1hv1sm.webp",
+    "kind": "image",
+    "title": "06.3r1cbsj1hv1sm.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/06.3r1cbsj1hv1sm.webp",
+    "status": "downloaded",
+    "bytes": 20008,
+    "sha256": "3ae773be3a146e07cbe59a437fd6b2621a5cedca5381aca34e71e9d9ba4de552"
+  },
+  {
+    "name": "04.26rtwix__-x-w.webp",
+    "kind": "image",
+    "title": "04.26rtwix__-x-w.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/04.26rtwix__-x-w.webp",
+    "status": "downloaded",
+    "bytes": 11092,
+    "sha256": "84875edfa249e3c5db4d164a7a7b32364e1900abc0b9de48d2f10f63cd513107"
+  },
+  {
+    "name": "03.20seyi-37mdwm.webp",
+    "kind": "image",
+    "title": "03.20seyi-37mdwm.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/03.20seyi-37mdwm.webp",
+    "status": "downloaded",
+    "bytes": 9136,
+    "sha256": "77c8831ae43868ee32d43db62c2d36e605352c2db683e21b5350556f752469b8"
+  },
+  {
+    "name": "designArenaChartLight.2ugp43ijjjm94.webp",
+    "kind": "image",
+    "title": "designArenaChartLight.2ugp43ijjjm94.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/designArenaChartLight.2ugp43ijjjm94.webp",
+    "status": "downloaded",
+    "bytes": 35442,
+    "sha256": "aa295ab557b5e778aec63d9ece01cdb1a8f17071e113274ff8370842883e4259"
+  },
+  {
+    "name": "designArenaChartDark.0fdb2exkgrkrc.webp",
+    "kind": "image",
+    "title": "designArenaChartDark.0fdb2exkgrkrc.webp",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/designArenaChartDark.0fdb2exkgrkrc.webp",
+    "status": "downloaded",
+    "bytes": 31710,
+    "sha256": "6d17e67db550f7d13ffe16f126eb13fb8842ed9d613c4d46bb28475a1f57e776"
+  },
+  {
+    "name": "source/manusLoadingLogoLight.0b1d22oweqjdy.png",
+    "kind": "image",
+    "title": "manusLoadingLogoLight.0b1d22oweqjdy.png",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/manusLoadingLogoLight.0b1d22oweqjdy.png",
+    "status": "downloaded",
+    "bytes": 29100,
+    "sha256": "2af22d86410b5c20d210879c4337284a0c19a429d9caf6b71aca70bd1e9991b1"
+  },
+  {
+    "name": "source/manusLoadingLogoDark.1byqqpo8e_qy7.png",
+    "kind": "image",
+    "title": "manusLoadingLogoDark.1byqqpo8e_qy7.png",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/manusLoadingLogoDark.1byqqpo8e_qy7.png",
+    "status": "downloaded",
+    "bytes": 27898,
+    "sha256": "238e75c0c8f284b188758ab30e3f886923fb4636eae727f17960cb9e2c5c3c55"
+  },
+  {
+    "name": "source/manusLoadingLogoLight.0dar1jl64z8lz.gif",
+    "kind": "image",
+    "title": "manusLoadingLogoLight.0dar1jl64z8lz.gif",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/manusLoadingLogoLight.0dar1jl64z8lz.gif",
+    "status": "downloaded",
+    "bytes": 311229,
+    "sha256": "84c8b8f04a642d81c16202ad5d5029842635ba9e850750168e3ee96124e8001e"
+  },
+  {
+    "name": "source/manusLoadingLogoDark.3mwj1nwezly-m.gif",
+    "kind": "image",
+    "title": "manusLoadingLogoDark.3mwj1nwezly-m.gif",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/manusLoadingLogoDark.3mwj1nwezly-m.gif",
+    "status": "downloaded",
+    "bytes": 309965,
+    "sha256": "bf9c736b0a31ebfec35fd17be2e743e33362531306980743bdb50768d20127ab"
+  },
+  {
+    "name": "source/08_8tcflrgsla.css",
+    "kind": "stylesheet",
+    "title": "08_8tcflrgsla.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/08_8tcflrgsla.css",
+    "status": "downloaded",
+    "bytes": 2932,
+    "sha256": "ecb192d35b81356fe669e92ee26e516e0715d0f86b125e2c2bc51d3eebb7371c"
+  },
+  {
+    "name": "source/0iwu3c2rzp6gt.css",
+    "kind": "stylesheet",
+    "title": "0iwu3c2rzp6gt.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/0iwu3c2rzp6gt.css",
+    "status": "downloaded",
+    "bytes": 24996,
+    "sha256": "0df90ac39ead95fd2d9568008882e87bcc5a88321a916b7fb9b6280ac4910cb5"
+  },
+  {
+    "name": "source/3pke-g6x1hcpg.css",
+    "kind": "stylesheet",
+    "title": "3pke-g6x1hcpg.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/3pke-g6x1hcpg.css",
+    "status": "downloaded",
+    "bytes": 36581,
+    "sha256": "8c64f306c3ca3b635d69221ddd8d95c7a579bbe15540c635ae577751acacd5ab"
+  },
+  {
+    "name": "source/3ibftzexhzp4f.css",
+    "kind": "stylesheet",
+    "title": "3ibftzexhzp4f.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/3ibftzexhzp4f.css",
+    "status": "downloaded",
+    "bytes": 186288,
+    "sha256": "c9f05ca3a0a3d7facb18d842f6423ef0391054948feb2b462e207c9c32e1c0f6"
+  },
+  {
+    "name": "source/3tyeu42u67akv.css",
+    "kind": "stylesheet",
+    "title": "3tyeu42u67akv.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/3tyeu42u67akv.css",
+    "status": "downloaded",
+    "bytes": 868922,
+    "sha256": "663217efd77a13b9849b9cd156b9576e1c63a78af5788944755eceefc2a5d53c"
+  },
+  {
+    "name": "source/19cvn2y209n8g.css",
+    "kind": "stylesheet",
+    "title": "19cvn2y209n8g.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/19cvn2y209n8g.css",
+    "status": "downloaded",
+    "bytes": 206282,
+    "sha256": "c80d16b631eba2bf419d08856cc4a51c1630082c145003da621ad3560478aef0"
+  },
+  {
+    "name": "source/1wwsfenuiw0es.css",
+    "kind": "stylesheet",
+    "title": "1wwsfenuiw0es.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/1wwsfenuiw0es.css",
+    "status": "downloaded",
+    "bytes": 31456,
+    "sha256": "f8618d7e4b541e4a22b8a10809150fc7e564ce101a567862799eddafc1b62cc2"
+  },
+  {
+    "name": "source/152wy80g1u-1u.css",
+    "kind": "stylesheet",
+    "title": "152wy80g1u-1u.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/152wy80g1u-1u.css",
+    "status": "downloaded",
+    "bytes": 189450,
+    "sha256": "9f1b1a53e23460c6fb13068a7bff1aec190743ade9648a79a784b6f631340fb3"
+  },
+  {
+    "name": "source/3o5taco3mrcp2.css",
+    "kind": "stylesheet",
+    "title": "3o5taco3mrcp2.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/3o5taco3mrcp2.css",
+    "status": "downloaded",
+    "bytes": 1180,
+    "sha256": "0b41bf630ad628d7948cd69777860e69d4d1a45e5a2a3766ea92cf27b4473bd0"
+  },
+  {
+    "name": "source/2-5arczle5b7o.css",
+    "kind": "stylesheet",
+    "title": "2-5arczle5b7o.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/2-5arczle5b7o.css",
+    "status": "downloaded",
+    "bytes": 4210,
+    "sha256": "8ea120b184567e3f2c9ab9c882bde0e88b1b5e3cb1a3e857215b89177eb864df"
+  },
+  {
+    "name": "source/3whic0b-80y9x.css",
+    "kind": "stylesheet",
+    "title": "3whic0b-80y9x.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/3whic0b-80y9x.css",
+    "status": "downloaded",
+    "bytes": 8838,
+    "sha256": "1c90d9ff850c0bc4fa17cb92c4176d6846209995a01d0f45e380e1bddbceb560"
+  },
+  {
+    "name": "source/1ae89v4w2vmba.css",
+    "kind": "stylesheet",
+    "title": "1ae89v4w2vmba.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/1ae89v4w2vmba.css",
+    "status": "downloaded",
+    "bytes": 9220,
+    "sha256": "15219c9b1af4c062f274f84bcdfd2bbade2e17c281a6d942138a1a63d8b41244"
+  },
+  {
+    "name": "source/19ppe6g-pxbm1.css",
+    "kind": "stylesheet",
+    "title": "19ppe6g-pxbm1.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/19ppe6g-pxbm1.css",
+    "status": "downloaded",
+    "bytes": 856,
+    "sha256": "9adf3c9e9b798b0abc00ebaeaeac870ce965070f6de264ba9bfa33a18b027296"
+  },
+  {
+    "name": "source/01bz7ygwxknhm.css",
+    "kind": "stylesheet",
+    "title": "01bz7ygwxknhm.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/01bz7ygwxknhm.css",
+    "status": "downloaded",
+    "bytes": 2582,
+    "sha256": "de3d824dbedbcf653e861940456073c3a48d1fdbdcd907774c70bbe91b8406a3"
+  },
+  {
+    "name": "source/0kmg-cj152ls0.css",
+    "kind": "stylesheet",
+    "title": "0kmg-cj152ls0.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/0kmg-cj152ls0.css",
+    "status": "downloaded",
+    "bytes": 3207,
+    "sha256": "649b5df181ce54d39f02b7752c97e29a58b54252964bcadb1c4d54ff3e625045"
+  },
+  {
+    "name": "source/2o41ojcla7cf9.css",
+    "kind": "stylesheet",
+    "title": "2o41ojcla7cf9.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/2o41ojcla7cf9.css",
+    "status": "downloaded",
+    "bytes": 4038,
+    "sha256": "5aaccbc1d86965f419002fb33135dc0939f29ea024c617b77df15683a069e6fa"
+  },
+  {
+    "name": "source/2acr4zgut2vf-.css",
+    "kind": "stylesheet",
+    "title": "2acr4zgut2vf-.css",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/chunks/2acr4zgut2vf-.css",
+    "status": "downloaded",
+    "bytes": 1589,
+    "sha256": "561951cd9ea07c0b45b78b676113483439f5b453c8ed63a5371a41f93cee6a01"
+  },
+  {
+    "name": "source/logo-red-dot.37r3byq4q7u2x.ico",
+    "kind": "image",
+    "title": "logo-red-dot.37r3byq4q7u2x.ico",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/logo-red-dot.37r3byq4q7u2x.ico",
+    "status": "downloaded",
+    "bytes": 54237,
+    "sha256": "04679e42c84c41e19f4e2d6816003b86ea5dae2e5d85186f8a0a15c41fafc7e1"
+  },
+  {
+    "name": "source/850c07188a831f9e298cb80b94405a18b149c7a0a0645039952f8102f4c59191.jpg",
+    "kind": "image",
+    "title": "850c07188a831f9e298cb80b94405a18b149c7a0a0645039952f8102f4c59191.jpg",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/assets/dashboard/materials/2026/12/08/850c07188a831f9e298cb80b94405a18b149c7a0a0645039952f8102f4c59191.jpg",
+    "status": "downloaded",
+    "bytes": 19811,
+    "sha256": "850c07188a831f9e298cb80b94405a18b149c7a0a0645039952f8102f4c59191"
+  },
+  {
+    "name": "source/630d958833b01ab035bbb4ffe0f14d0e7c4cd864767f0ff0853c3c3d2f8f1aed.jpg",
+    "kind": "image",
+    "title": "630d958833b01ab035bbb4ffe0f14d0e7c4cd864767f0ff0853c3c3d2f8f1aed.jpg",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/assets/dashboard/materials/2026/12/08/630d958833b01ab035bbb4ffe0f14d0e7c4cd864767f0ff0853c3c3d2f8f1aed.jpg",
+    "status": "downloaded",
+    "bytes": 38779,
+    "sha256": "630d958833b01ab035bbb4ffe0f14d0e7c4cd864767f0ff0853c3c3d2f8f1aed"
+  },
+  {
+    "name": "source/83bde5e662d57b532ba26977096bbbf5d482f1adeea21befe8a2b5a187f4b756.jpg",
+    "kind": "image",
+    "title": "83bde5e662d57b532ba26977096bbbf5d482f1adeea21befe8a2b5a187f4b756.jpg",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/assets/dashboard/materials/2026/12/08/83bde5e662d57b532ba26977096bbbf5d482f1adeea21befe8a2b5a187f4b756.jpg",
+    "status": "downloaded",
+    "bytes": 23076,
+    "sha256": "83bde5e662d57b532ba26977096bbbf5d482f1adeea21befe8a2b5a187f4b756"
+  },
+  {
+    "name": "source/58d7f7af208fb6a42e0cfba8271271c55d1c56750a10eabb22e783ff47900c2c.jpg",
+    "kind": "image",
+    "title": "58d7f7af208fb6a42e0cfba8271271c55d1c56750a10eabb22e783ff47900c2c.jpg",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/assets/dashboard/materials/2026/12/08/58d7f7af208fb6a42e0cfba8271271c55d1c56750a10eabb22e783ff47900c2c.jpg",
+    "status": "downloaded",
+    "bytes": 44662,
+    "sha256": "58d7f7af208fb6a42e0cfba8271271c55d1c56750a10eabb22e783ff47900c2c"
+  },
+  {
+    "name": "source/project-default.3f_snijw_pqsl.svg",
+    "kind": "image",
+    "title": "project-default.3f_snijw_pqsl.svg",
+    "origin": "files.manuscdn.com",
+    "url": "https://files.manuscdn.com/webapp/_next/static/media/project-default.3f_snijw_pqsl.svg",
+    "status": "downloaded",
+    "bytes": 780,
+    "sha256": "8821b85c8806ccdbb97fb73f9c90465c09346a919ac4806cf476ce66ea1a17cb"
+  }
+]

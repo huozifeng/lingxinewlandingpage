@@ -1,0 +1,38 @@
+/* Only imported page content is shown; navigation is owned by the homepagenew shell. */
+@import url('../assets/fonts/misans.css');
+.embedded-demo { --font-sans: MiSans, 'Microsoft YaHei', sans-serif; }
+.embedded-demo body { background: #fff; }
+.embedded-demo .sidebar, .embedded-demo .sidebar-rail { display: none !important; }
+.embedded-demo .workspace { height: 100dvh; }
+.embedded-demo .workspace .main { margin-left: 0 !important; }
+.embedded-demo .page-content { max-width: 1240px; width: calc(100% - 64px); padding-top: 24px; }
+.embedded-demo .scroll-viewport { background: #fff; }
+.embedded-demo body::before { display: none; }
+.embedded-demo .main::after { display: none; }
+.embedded-demo[data-embedded-page] .app {
+  position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+  transform: none !important; border-radius: 0; box-shadow: none;
+}
+.embedded-demo[data-embedded-page] .winbar,
+.embedded-demo[data-embedded-page] .rail1,
+.embedded-demo[data-embedded-page] .rail2,
+.embedded-demo[data-embedded-page] .figma-badge,
+.embedded-demo[data-embedded-page] .demo-back,
+.embedded-demo[data-embedded-page] .app > .side,
+.embedded-demo[data-embedded-page] .app > .col-a { display: none !important; }
+.embedded-demo[data-embedded-page="index"] .body { padding: 0; }
+.embedded-demo[data-embedded-page="index"] .main-card { border: 0; border-radius: 0; }
+.embedded-demo[data-embedded-page="index"] .web-scroll { padding: 24px 32px 210px; }
+.embedded-demo[data-embedded-page="fullstack-cloud"] .app { grid-template-columns: minmax(320px, .9fr) minmax(400px, 1.1fr); }
+.embedded-demo[data-embedded-page="cloud-apps-manage"] .app { grid-template-columns: 200px minmax(0, 1fr); }
+.embedded-module-toolbar { position: fixed; inset: 0 0 auto; height: 40px; display: flex; align-items: center; padding: 0 18px; background: #fff; border-bottom: 1px solid #eee; font: 13px/20px MiSans, sans-serif; }
+.embedded-module-toolbar a { color: #555; text-decoration: none; border-radius: 6px; padding: 4px 8px; }
+.embedded-module-toolbar a:hover { background: #f4f4f4; color: #111; }
+.embedded-demo[data-embedded-page]:not([data-embedded-page="index"]) .app { top: 40px !important; height: calc(100% - 40px) !important; }
+@media (max-width: 900px) {
+  .embedded-demo .page-content { width: calc(100% - 32px); }
+  .embedded-demo[data-embedded-page="index"] .web-scroll { padding: 20px 20px 210px; }
+  .embedded-demo[data-embedded-page="index"] .web-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .embedded-demo[data-embedded-page="fullstack-cloud"] .app { grid-template-columns: minmax(0,1fr); }
+  .embedded-demo[data-embedded-page="fullstack-cloud"] .app > .web { display: none; }
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>幻灯片 - Manus</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="lingxi-catalog.js"></script>
+  <link rel="stylesheet" href="workflow.css">
+  <link rel="stylesheet" href="template-library.css">
+  <link rel="stylesheet" href="composer.css">
+  <link rel="stylesheet" href="banners.css">
+  <script defer src="vendor/pptxgen.bundle.js"></script>
+  <script defer src="slides-engine.js"></script>
+  <script defer src="workflow-ui.js"></script>
+  <script defer src="template-library.js"></script>
+  <script defer src="banners.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+  <div class="workspace sidebar-collapsed">
+    <nav class="sidebar-rail" aria-label="快捷导航">
+      <div class="rail-links">
+        <button class="rail-item" data-action="home"><i data-icon="home" aria-hidden="true"></i><span>首页</span></button>
+        <p class="rail-section-label">探索</p>
+        <button class="rail-item" data-nav="网站"><i data-icon="site" aria-hidden="true"></i><span>网站</span></button>
+        <button class="rail-item" data-action="ppt" aria-current="page"><i data-icon="powerpoint" aria-hidden="true"></i><span>PPT</span></button>
+        <button class="rail-item" data-nav="视频"><i data-icon="video" aria-hidden="true"></i><span>视频</span></button>
+      </div>
+    </nav>
+    <nav class="sidebar" id="full-sidebar" aria-label="主导航">
+      <header class="nav-header">
+        <a class="brand" href="#home" aria-label="Manus"><img src="assets/wordmark.svg" alt=""></a>
+        <button class="icon-button" data-icon="search" aria-label="搜索" data-action="search"></button>
+        <button class="icon-button" data-icon="collapse" aria-label="收起侧栏" aria-controls="full-sidebar" aria-expanded="true" data-action="collapse"></button>
+      </header>
+      <div class="nav-quick" id="quick-links"></div>
+      <div class="nav-scroll" id="nav-groups"></div>
+      <footer class="nav-footer">
+        <button class="referral" data-action="referral">
+          <i data-icon="invite"></i><span><strong>赚取 2,500 积分</strong><small>每邀请一位好友</small></span><i class="chevron right"></i>
+        </button>
+        <div class="account">
+          <button class="account-name" data-action="account"><span class="avatar">Z</span>zifeng huo</button>
+          <button class="icon-button" data-icon="devices" aria-label="设备" data-action="devices"></button>
+          <button class="icon-button" data-icon="bell" aria-label="通知" data-action="notifications"></button>
+        </div>
+      </footer>
+    </nav>
+
+    <main class="main" id="main">
+      <div class="scroll-viewport" id="scroll-viewport">
+        <div class="page-content">
+          <section class="featured" aria-label="幻灯片功能介绍">
+            <div class="hero action-banner" id="hero" role="region" aria-label="推荐用法"></div>
+            <div class="pagination" id="pagination" aria-label="推荐用法切换"></div>
+          </section>
+          <section class="recent" aria-labelledby="recent-title">
+            <header class="section-header">
+              <h2 id="recent-title">灵犀帮你做</h2>
+            </header>
+            <div class="skill-grid" id="skill-grid" aria-label="PPT技能"></div>
+          </section>
+          <section class="templates" aria-label="幻灯片模板">
+            <header class="template-header">
+              <div role="tablist" aria-label="模板分类">
+                <button role="tab" aria-selected="true" aria-controls="template-grid" id="official-tab" data-tab="official">精选</button>
+                <button role="tab" aria-selected="false" aria-controls="template-grid" id="personal-tab" data-tab="personal">我的模板</button>
+                <button role="tab" aria-selected="false" aria-controls="template-grid" id="decks-tab" data-tab="decks">我的PPT</button>
+              </div>
+              <div class="template-filter-tools">
+                <button type="button" class="template-filter" id="template-category">场景 <i class="chevron"></i></button>
+                <button type="button" class="template-filter" id="template-style">风格 <i class="chevron"></i></button>
+                <button type="button" class="template-filter" id="template-color">颜色 <i class="chevron"></i></button>
+                <input type="search" id="template-search" placeholder="搜索模板或PPT" aria-label="搜索模板或PPT">
+              </div>
+            </header>
+            <div class="template-grid" id="template-grid" role="tabpanel" aria-labelledby="official-tab"></div>
+          </section>
+        </div>
+      </div>
+
+      <section id="activity" class="activity-view" hidden></section>
+      <div class="composer-dock">
+        <aside class="promotion" aria-label="限时优惠">
+          <i data-icon="gift"></i><strong>限时优惠</strong>
+          <span class="timer" aria-label="26小时03分37秒"><b>26</b><span>:</span><b>03</b><span>:</span><b>37</b></span>
+          <span class="promotion-divider"></span><span class="promotion-description">灵犀助力你的汇报季，免费生成 1 份 PPT</span>
+          <button class="icon-button" data-icon="info" data-action="offer" aria-label="优惠详情"></button>
+        </aside>
+        <form class="composer" id="composer">
+          <header class="composer-context">
+            <button type="button" data-menu="runtime"><i data-icon="cloud"></i><span>专家模式 · 云端</span><i class="chevron"></i></button>
+            <button type="button" data-menu="projects"><i data-icon="folder"></i><span>选择项目（可选）</span><i class="chevron"></i></button>
+          </header>
+          <div class="editor">
+            <div class="attachment-list" id="attachments" hidden></div>
+            <textarea id="prompt" aria-label="描述你的演示主题" placeholder="擅长解决更复杂的任务，输入 / 使用技能"></textarea>
+            <footer class="editor-toolbar">
+              <button type="button" class="composer-add" aria-label="添加附件" data-menu="attachments"><span aria-hidden="true">+</span><i class="composer-add-dot"></i></button>
+              <div id="selected-skill" class="selected-skill" hidden></div>
+              <input type="file" id="file-picker" multiple hidden>
+              <div class="toolbar-space"></div>
+              <button type="button" class="composer-model" data-menu="models"><span>Pro 模式</span><i class="chevron"></i></button>
+              <button class="send" type="submit" aria-label="提交" disabled>↑</button>
+            </footer>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div class="popover" id="popover" role="menu" hidden></div>
+  <div id="workspace-status" role="status" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header><h2 id="dialog-title"></h2><button type="button" aria-label="关闭" data-action="close">×</button></header>
+    <div id="dialog-body"></div>
+  </dialog>
+<script src="../embedded.js"></script>
+</body>
+</html>

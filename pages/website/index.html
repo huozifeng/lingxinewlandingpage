@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="lingxi-figma-align" content="ITNNxSG9Awg8ZULoXuKyTg">
+  <title>WPS 灵犀 · 网站独立落地页</title>
+  <link rel="stylesheet" href="assets/pet-boards.css">
+  <script src="assets/figma-align.js"></script>
+
+  <style>
+    :root{
+      --text:#0d0d0d;
+      --t2:#595959;
+      --t3:#8c8c8c;
+      --line:rgba(13,13,13,.08);
+      --line-strong:rgba(13,13,13,.12);
+      --hover:rgba(13,13,13,.06);
+      --blue:#1f69e0;
+      --bg:#f5f5f5;
+      --font:"MiSans","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e8e8;font-family:var(--font);color:var(--text);font-size:13px;-webkit-font-smoothing:antialiased}
+    button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+    a{color:inherit;text-decoration:none}
+
+    .demo-back{
+      position:fixed;top:12px;left:12px;z-index:100;display:inline-flex;align-items:center;gap:4px;
+      padding:6px 12px;border-radius:999px;font-size:12px;color:var(--t2);
+      background:#fff;border:1px solid var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.08);
+    }
+    .demo-back:hover{color:var(--blue);border-color:rgba(31,105,224,.35)}
+
+    /* 1920x1080 高保真画布 */
+    .app{
+      position:fixed;left:0;top:0;width:1920px;height:1080px;
+      background:var(--bg);transform-origin:top left;overflow:hidden;
+      display:flex;flex-direction:column;
+    }
+    .figma-badge{
+      position:fixed;top:12px;right:12px;z-index:110;height:28px;padding:0 12px;border-radius:999px;
+      font-size:11px;color:var(--t2);background:rgba(255,255,255,.94);border:1px solid var(--line-strong);
+      display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.06);
+    }
+    .figma-badge i{font-style:normal;width:6px;height:6px;border-radius:50%;background:#7c3aed}
+
+    /* 顶部窗口栏 */
+    .winbar{
+      height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;
+      background:var(--bg);
+    }
+    .dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.15)}
+    .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+    .win-toggle{
+      margin-left:10px;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;
+    }
+    .win-toggle:hover{background:var(--hover)}
+    .win-toggle img{width:16px;height:16px;display:block;opacity:.72}
+
+    /* 主体区：一级窄栏 + 主白卡（内含二级浮层侧栏 + 居中首页） */
+    .body{
+      flex:1;min-height:0;display:flex;padding:0 8px 8px 0;gap:0;position:relative;
+    }
+
+    /* 一级侧栏 58px（上：图标+下方文字；下：纯图标） */
+    .rail1{
+      width:58px;flex-shrink:0;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:center;
+    }
+    .rail1-top{display:flex;flex-direction:column;gap:4px;align-items:center;width:100%}
+    .rail1-div{width:28px;height:1px;background:rgba(13,13,13,.08);margin:6px 0}
+    .rail1-btn{
+      width:46px;height:46px;padding:4px 2px;border-radius:10px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+      font-size:11px;line-height:14px;color:#525252;
+      transition:background .15s,color .15s;white-space:nowrap;
+    }
+    .rail1-btn:hover{background:var(--hover);color:#0d0d0d}
+    .rail1-btn.active{background:rgba(13,13,13,.07);color:#0d0d0d;font-weight:600}
+    .rail1-btn img,.rail1-btn svg{width:17px;height:17px;display:block;flex-shrink:0}
+    .rail1-bot{
+      margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;padding-bottom:2px;
+    }
+    .rail1-tool{
+      width:34px;height:34px;border-radius:999px;display:grid;place-items:center;color:#404040;
+    }
+    .rail1-tool:hover{background:var(--hover);color:#0d0d0d}
+    .rail1-tool img,.rail1-tool svg{width:17px;height:17px;display:block}
+    .rail1-ava-row{
+      width:30px;height:30px;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,.08);
+      display:grid;place-items:center;padding:0;
+    }
+    .rail1-ava-row img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* 右侧主容器（圆角白底 + 二级浮层侧栏） */
+    .main-card{
+      flex:1;min-width:0;min-height:0;background:#fff;border-radius:12px;
+      border:1px solid rgba(13,13,13,.06);position:relative;display:flex;overflow:hidden;
+    }
+
+    /* 二级浮层侧栏（home | 二级导航hover态） */
+    .rail2{
+      width:258px;flex-shrink:0;background:#fafafa;border-right:1px solid rgba(13,13,13,.05);
+      box-shadow:4px 0 24px rgba(0,0,0,.04);padding:14px 12px;
+      display:flex;flex-direction:column;gap:4px;overflow-y:auto;
+      transition:width .18s ease,padding .18s ease,opacity .15s ease;
+    }
+    .rail2.collapsed{width:0;padding:14px 0;opacity:0;border-right:0;pointer-events:none}
+    .rail2-brand{
+      height:34px;padding:0 10px;display:flex;align-items:center;gap:8px;
+      font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;
+    }
+    .r2-item{
+      height:34px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:8px;
+      font-size:13px;color:var(--text);text-align:left;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .r2-item:hover{background:rgba(13,13,13,.04)}
+    .r2-item.active{background:rgba(13,13,13,.06);font-weight:500}
+    .r2-item img{width:15px;height:15px;flex-shrink:0;display:block}
+    .r2-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .r2-sec{
+      padding:12px 10px 4px;font-size:12px;color:var(--t3);font-weight:400;
+    }
+
+    /* 中央内容区 */
+    .stage{
+      flex:1;min-width:0;min-height:0;background:#fff;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:0 40px 80px;overflow:auto;
+    }
+    .stage.hidden{display:none}
+    .stage-web{
+      flex:1;min-width:0;min-height:0;background:#fff;position:relative;
+      display:none;flex-direction:column;align-items:stretch;overflow:hidden;
+    }
+    .stage-web.show{display:flex}
+    .web-scroll{
+      flex:1;min-height:0;overflow-y:auto;padding:22px 48px 180px;
+    }
+    .web-inner{width:100%;max-width:1180px;margin:0 auto}
+
+    /* —— 1. 顶部能力特性 Banner（对标 Manus 2.0，按灵犀真实能力定制） —— */
+    .web-promo{
+      border-radius:14px;padding:14px 20px;margin-bottom:14px;
+      background:linear-gradient(90deg,#121724 0%,#1c2942 62%,#243b6b 100%);
+      color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .web-promo-t{font-size:14px;font-weight:600;margin:0 0 2px}
+    .web-promo-d{font-size:12px;color:rgba(255,255,255,.76);margin:0}
+    .web-promo-btn{
+      height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#0d0d0d;
+      font-size:12px;font-weight:600;flex-shrink:0;
+    }
+    .web-promo-btn:hover{background:#f3f4f6}
+
+    .web-banner-card{
+      border-radius:16px;border:1px solid rgba(13,13,13,.08);background:#fafafa;
+      padding:22px 26px;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center;
+    }
+    .web-banner-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .web-banner-title{margin:0;font-size:22px;line-height:30px;font-weight:600;color:#0d0d0d}
+    .web-banner-badge{
+      font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;
+      background:#eef3ff;color:var(--blue);
+    }
+    .web-banner-desc{margin:0 0 18px;font-size:13px;line-height:21px;color:var(--t2)}
+    .web-banner-actions{display:flex;align-items:center;gap:14px}
+    .web-banner-cta{
+      height:34px;padding:0 16px;border-radius:10px;background:#0d0d0d;color:#fff;
+      font-size:13px;font-weight:500;
+    }
+    .web-banner-cta:hover{background:#262626}
+    .web-banner-more{font-size:13px;color:var(--t2);text-decoration:underline;text-underline-offset:3px}
+    .web-banner-visual{
+      background:#fff;border:1px solid rgba(13,13,13,.07);border-radius:12px;padding:14px 16px;
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;box-shadow:0 4px 16px rgba(13,13,13,.04);
+    }
+    .wb-stat{border:1px solid rgba(13,13,13,.06);border-radius:10px;padding:10px 12px;background:#fcfcfd}
+    .wb-stat-l{font-size:11px;color:var(--t3);margin-bottom:4px}
+    .wb-stat-v{font-size:18px;font-weight:700;color:#0d0d0d}
+    .wb-stat-sub{font-size:11px;color:#059669;margin-top:4px}
+    .wb-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 22px}
+    .wb-dot{width:16px;height:3px;border-radius:999px;background:rgba(13,13,13,.14);transition:background .15s,width .15s}
+    .wb-dot.active{width:24px;background:#0d0d0d}
+
+    /* —— 2. 继续创作（单行紧凑横向小卡 + 右侧去产物空间） —— */
+    .web-section{margin-bottom:26px}
+    .web-section-hd{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;
+    }
+    .web-section-title{margin:0;font-size:15px;font-weight:600;color:#0d0d0d;line-height:22px}
+    .web-section-link{font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:4px}
+    .web-section-link:hover{color:var(--blue)}
+
+    .continue-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .continue-card{
+      position:relative;display:flex;flex-direction:column;border-radius:14px;
+      border:1px solid rgba(13,13,13,.08);background:#fff;overflow:hidden;
+      transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+      min-width:0;
+    }
+    .continue-card:hover{
+      border-color:rgba(13,13,13,.18);
+      box-shadow:0 8px 22px rgba(13,13,13,.07);
+      transform:translateY(-1px);
+    }
+    .continue-thumb{
+      position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#f5f5f7;
+      border-bottom:1px solid rgba(13,13,13,.05);
+    }
+    .continue-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .continue-pin{
+      position:absolute;top:8px;right:8px;z-index:2;
+      width:28px;height:28px;border-radius:50%;
+      background:rgba(255,255,255,.94);border:1px solid rgba(13,13,13,.1);
+      box-shadow:0 2px 8px rgba(13,13,13,.12);
+      display:grid;place-items:center;color:#555;
+      opacity:0;transform:scale(.92);
+      transition:opacity .15s ease,transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease;
+    }
+    .continue-card:hover .continue-pin,
+    .continue-card.pinned .continue-pin{opacity:1;transform:scale(1)}
+    .continue-pin:hover{background:#fff;color:#0d0d0d;border-color:rgba(13,13,13,.22)}
+    .continue-card.pinned .continue-pin{
+      background:var(--blue);border-color:var(--blue);color:#fff;
+    }
+    .continue-foot{
+      display:flex;align-items:center;gap:8px;padding:10px 12px 11px;min-width:0;
+    }
+    .continue-info{flex:1;min-width:0}
+    .continue-name{font-size:13px;font-weight:600;color:#0d0d0d;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .continue-meta{
+      margin-top:2px;font-size:11px;color:var(--t3);display:flex;align-items:center;gap:5px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .continue-meta .dot-ok{width:6px;height:6px;border-radius:50%;background:#10b981;flex-shrink:0}
+
+    /* —— 3. 寻找起点（真实 Top 4 场景 + 搜索 + 4 列卡片） —— */
+    .web-filter-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap;
+    }
+    .web-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .web-tab{
+      height:30px;padding:0 12px;border-radius:999px;font-size:12px;color:var(--t2);background:transparent;
+    }
+    .web-tab:hover{background:var(--hover);color:var(--text)}
+    .web-tab.active{background:#f0f0f2;color:#0d0d0d;font-weight:600}
+    .web-search{
+      width:220px;height:32px;border-radius:999px;border:1px solid rgba(13,13,13,.1);
+      background:#fff;padding:0 12px;display:flex;align-items:center;gap:6px;color:var(--t3);
+    }
+    .web-search input{
+      flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:12px;color:var(--text);
+    }
+    .web-search input::placeholder{color:#a8a8ad}
+
+    .web-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .tpl-card{
+      border-radius:12px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;
+      display:flex;flex-direction:column;transition:transform .16s ease;
+    }
+    .tpl-card:hover{transform:translateY(-2px)}
+    .tpl-cover{
+      position:relative;aspect-ratio:16/10;border-radius:12px;background:#f5f5f7;overflow:hidden;
+      border:1px solid rgba(13,13,13,.07);transition:box-shadow .16s ease,border-color .16s ease;
+    }
+    .tpl-card:hover .tpl-cover{border-color:rgba(13,13,13,.16);box-shadow:0 8px 22px rgba(13,13,13,.08)}
+    .tpl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-cover-live-iframe{
+      position:absolute;top:0;left:0;width:1280px;height:800px;border:0;z-index:0;
+      transform-origin:top left;transform:scale(.22);
+      pointer-events:none;background:#000;
+    }
+    .tpl-cover-live .tpl-cover-poster{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;
+      transition:opacity .35s ease;
+    }
+    .tpl-cover-live.is-playing .tpl-cover-poster{opacity:0}
+    .tpl-live-dot{
+      position:absolute;right:10px;top:10px;z-index:2;height:22px;padding:0 7px 0 6px;border-radius:6px;
+      font-size:10px;font-weight:600;color:#a8f0c8;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+      display:inline-flex;align-items:center;gap:4px;
+    }
+    .tpl-live-dot i{width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 6px #34d399;animation:livePulse 1.4s ease-in-out infinite}
+    @keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .tpl-cover-mask{display:none!important}
+    .tpl-action{
+      height:30px;padding:0 12px;border-radius:8px;background:#fff;color:#0d0d0d;font-size:12px;font-weight:500;
+    }
+    .tpl-action.primary{background:var(--blue);color:#fff}
+    .tpl-body{padding:10px 2px 4px;display:flex;flex-direction:column;gap:6px}
+    .tpl-name{margin:0;font-size:13px;font-weight:600;color:#0d0d0d;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tpl-tags{display:flex;flex-wrap:wrap;gap:5px}
+    .tpl-tag{
+      height:20px;padding:0 7px;border-radius:5px;font-size:11px;color:var(--t2);
+      background:#f4f4f6;display:inline-flex;align-items:center;
+    }
+    .tpl-tag.blue{background:#eef3ff;color:var(--blue)}
+
+    /* —— 4. 底部居中悬浮输入框（对齐灵犀首页：主白卡在上 + 专家模式/项目底座在下 + 柔和外围阴影） —— */
+    .web-float-wrap{
+      position:absolute;left:0;right:0;bottom:0;z-index:20;pointer-events:none;
+      padding:28px 32px 16px;
+      background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 46%,#fff 100%);
+      display:flex;justify-content:center;
+    }
+    .web-float-composer{
+      pointer-events:auto;width:100%;max-width:740px;position:relative;
+      background:#f5f4f0;border-radius:20px;border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 16px 42px rgba(13,13,13,.12),0 3px 12px rgba(13,13,13,.05);
+      overflow:visible;
+    }
+    .web-float-body{
+      padding:13px 16px 11px;display:flex;flex-direction:column;gap:10px;
+      background:#fff;border-radius:19px;
+      border:1px solid rgba(13,13,13,.06);
+      box-shadow:0 2px 10px rgba(13,13,13,.04);
+      margin:-1px -1px 0;
+    }
+    .web-float-bottom{
+      padding:7px 14px 8px;position:relative;
+      display:flex;align-items:center;gap:12px;font-size:12px;color:var(--t2);
+    }
+    .web-float-bottom button{
+      display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border-radius:6px;
+      font-size:12px;color:var(--t2);
+    }
+    .web-float-bottom button:hover,.web-float-bottom button.open{background:rgba(13,13,13,.06);color:var(--text)}
+    .web-float-bottom img,.web-float-bottom svg{width:13px;height:13px;display:block;opacity:.78}
+
+    /* 高保真「添加文件」弹出菜单（直接展示 3 项，从底座上方弹出） */
+    .attach-menu-wrap{
+      position:absolute;left:268px;bottom:44px;z-index:40;
+      display:none;
+    }
+    .attach-menu-wrap.open{display:block}
+    .attach-menu{
+      width:180px;padding:6px;border-radius:14px;background:#fcfbf8;
+      border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 12px 32px rgba(13,13,13,.12),0 2px 6px rgba(13,13,13,.04);
+      display:flex;flex-direction:column;gap:2px;
+    }
+    .attach-item{
+      width:100%;height:38px;padding:0 10px;border-radius:9px;
+      display:flex;align-items:center;gap:10px;font-size:13px;color:#1f1f1f;text-align:left;
+    }
+    .attach-item:hover{background:#efede8}
+    .attach-item svg{width:16px;height:16px;flex-shrink:0;color:#262626}
+
+    /* 左下角 + 号独立菜单（专业数据源 / 连接器 / 技能 / 计划） */
+    .plus-menu-wrap{
+      position:absolute;left:16px;bottom:84px;z-index:41;display:none;
+    }
+    .plus-menu-wrap.open{display:block}
+    .plus-menu{
+      width:188px;padding:6px;border-radius:14px;background:#fcfbf8;
+      border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 12px 32px rgba(13,13,13,.12),0 2px 6px rgba(13,13,13,.04);
+      display:flex;flex-direction:column;gap:2px;
+    }
+    .plus-item{
+      width:100%;height:38px;padding:0 10px;border-radius:9px;
+      display:flex;align-items:center;gap:10px;font-size:13px;color:#1f1f1f;text-align:left;
+    }
+    .plus-item:hover{background:#efede8}
+    .plus-item.on{background:#eef3ff;color:var(--blue);font-weight:500}
+    .plus-item svg{width:16px;height:16px;flex-shrink:0}
+    .plus-item .ck{margin-left:auto;font-size:12px;opacity:0}
+    .plus-item.on .ck{opacity:1}
+
+    /* 输入框内已添加文件 / 已选增强能力芯片 */
+    .web-chips-bar{
+      display:none;flex-wrap:wrap;gap:6px;margin-bottom:2px;
+    }
+    .web-chips-bar.has-items{display:flex}
+    .wf-chip{
+      height:26px;padding:0 8px 0 9px;border-radius:7px;font-size:12px;
+      background:#f4f5f7;color:#262626;border:1px solid rgba(13,13,13,.08);
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .wf-chip.blue{background:#eef3ff;color:var(--blue);border-color:rgba(31,105,224,.2)}
+    .wf-chip button{font-size:13px;line-height:1;color:#8c8c8c;padding:0 2px}
+    .wf-chip button:hover{color:#0d0d0d}
+
+    /* 继续创作卡片快捷复制外链 */
+
+
+    /* 模板详情弹窗（左实时预览 + 右场景说明 + 做个同款） */
+    .tpl-modal-shade{
+      position:absolute;inset:0;z-index:95;background:rgba(13,13,13,.42);
+      display:none;align-items:center;justify-content:center;padding:32px;
+      backdrop-filter:blur(3px);
+    }
+    .tpl-modal-shade.open{display:flex}
+    .tpl-modal{
+      width:min(1060px,96%);height:min(680px,90%);background:#fff;border-radius:18px;
+      box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden;
+      display:grid;grid-template-columns:1.25fr 1fr;
+    }
+    .tpl-modal-left{
+      background:#eceef2;position:relative;display:flex;align-items:center;justify-content:center;
+      padding:16px;overflow:hidden;
+    }
+    .tpl-preview-frame{
+      width:100%;height:100%;border-radius:12px;overflow:hidden;background:#111;
+      box-shadow:0 8px 28px rgba(0,0,0,.12);transition:width .25s ease,border-radius .25s ease;
+    }
+    .tpl-preview-frame.mobile{width:310px;border-radius:26px;border:6px solid #1f1f1f}
+    .tpl-preview-frame img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-preview-frame iframe{
+      width:100%;height:100%;border:0;display:none;background:#000;
+    }
+    .tpl-preview-frame.has-live iframe{display:block}
+    .tpl-preview-frame.has-live img{display:none}
+    .tpl-device-bar{
+      position:absolute;bottom:26px;right:26px;left:auto;transform:none;
+      background:rgba(255,255,255,.96);border:1px solid rgba(13,13,13,.1);border-radius:10px;padding:3px;
+      display:flex;align-items:center;gap:2px;box-shadow:0 4px 16px rgba(0,0,0,.12);
+    }
+    .tpl-device-btn{
+      width:30px;height:28px;padding:0;border-radius:7px;font-size:13px;color:var(--t2);
+      display:grid;place-items:center;
+    }
+    .tpl-device-btn:hover{background:var(--hover);color:#0d0d0d}
+    .tpl-device-btn.active{background:#f0f0f2;color:#0d0d0d}
+    .tpl-mr-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2);margin-top:-6px}
+    .tpl-mr-meta img{width:16px;height:16px;border-radius:50%;display:block}
+    .tpl-mr-step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#0d0d0d;margin-bottom:6px}
+    .tpl-mr-step span{font-size:11px;padding:1px 6px;border-radius:5px;background:#f0f0f2;color:var(--t2)}
+    .tpl-mr-mini{width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid rgba(13,13,13,.08);margin-top:8px}
+    .tpl-mr-mini img{width:100%;height:100%;object-fit:cover;display:block}
+    .tpl-mr-foot{
+      padding:14px 20px;border-top:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .tpl-foot-link{font-size:12px;color:var(--t2);display:inline-flex;align-items:center;gap:4px}
+    .tpl-foot-link:hover{color:var(--blue)}
+    .tpl-modal-right{
+      display:flex;flex-direction:column;min-height:0;border-left:1px solid rgba(13,13,13,.07);
+    }
+    .tpl-mr-hd{
+      padding:16px 20px;border-bottom:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .tpl-mr-kicker{font-size:12px;color:var(--t3)}
+    .tpl-mr-close{width:28px;height:28px;border-radius:8px;font-size:18px;color:var(--t2);display:grid;place-items:center}
+    .tpl-mr-close:hover{background:var(--hover);color:var(--text)}
+    .tpl-mr-body{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+    .tpl-mr-title{margin:0;font-size:20px;line-height:28px;font-weight:600;color:#0d0d0d}
+    .tpl-mr-sec h4{margin:0 0 6px;font-size:13px;font-weight:600;color:#0d0d0d}
+    .tpl-mr-sec p{margin:0;font-size:13px;line-height:21px;color:var(--t2)}
+    .tpl-mr-prompt{
+      background:#f7f7f9;border:1px solid rgba(13,13,13,.06);border-radius:10px;
+      padding:10px 12px;font-size:12px;line-height:19px;color:#333;
+    }
+    .tpl-mr-foot{
+      padding:14px 20px;border-top:1px solid rgba(13,13,13,.06);
+      display:flex;align-items:center;justify-content:flex-end;gap:10px;
+    }
+    .tpl-btn-sec{
+      height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(13,13,13,.14);
+      background:#fff;color:#0d0d0d;font-size:13px;font-weight:500;
+    }
+    .tpl-btn-sec:hover{background:#f7f7f9}
+    .tpl-btn-pri{
+      height:36px;padding:0 18px;border-radius:10px;background:#0d0d0d;color:#fff;
+      font-size:13px;font-weight:500;
+    }
+    .tpl-btn-pri:hover{background:#262626}
+    .web-input{
+      width:100%;min-height:42px;max-height:96px;border:0;outline:none;resize:none;background:transparent;
+      font:inherit;font-size:14px;line-height:22px;color:var(--text);
+    }
+    .web-input::placeholder{color:#a8a8ad}
+    .web-composer-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .web-mode-pill{
+      height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;
+      background:#eef3ff;color:var(--blue);border:1px solid rgba(31,105,224,.22);
+      display:inline-flex;align-items:center;gap:5px;
+    }
+    .web-mode-pill img{width:13px;height:13px;display:block}
+    .web-cap-pill{
+      height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--t2);
+      background:#f5f5f7;border:1px solid transparent;display:inline-flex;align-items:center;gap:4px;
+      transition:all .15s;
+    }
+    .web-cap-pill:hover{background:#ececef;color:var(--text)}
+    .web-cap-pill.on{
+      background:#eef3ff;color:var(--blue);border-color:rgba(31,105,224,.28);font-weight:500;
+    }
+    .web-send-circle{
+      width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;
+      display:grid;place-items:center;transition:filter .15s;
+    }
+    .web-send-circle:hover{filter:brightness(1.06)}
+    .web-send-circle img{width:14px;height:14px;display:block;filter:brightness(0) invert(1)}
+
+
+    /* 标题：Logo + 衬线体「你说，灵犀来做」 */
+    .hero{
+      display:flex;align-items:center;gap:12px;margin-bottom:28px;
+    }
+    .hero-logo{position:relative;width:34px;height:34px;flex-shrink:0}
+    .hero-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .hero-title{
+      margin:0;font-size:28px;font-weight:500;line-height:38px;color:#0d0d0d;letter-spacing:.5px;
+      font-family:"Songti SC","STSong","Noto Serif SC","PingFang SC",serif;
+    }
+
+    /* 双层底座输入框 */
+    .composer-shell{
+      width:760px;max-width:100%;background:#f4f4f6;border-radius:18px;padding:0 0 8px;
+      border:1px solid rgba(13,13,13,.06);
+    }
+    .composer-box{
+      background:#fff;border-radius:16px;border:1px solid rgba(13,13,13,.08);
+      box-shadow:0 2px 12px rgba(13,13,13,.04);padding:16px 16px 12px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .composer-input{
+      width:100%;height:56px;border:0;outline:none;resize:none;background:transparent;
+      font:inherit;font-size:15px;line-height:24px;color:var(--text);
+    }
+    .composer-input::placeholder{color:#a8a8ad}
+    .composer-bar{display:flex;align-items:center;gap:8px}
+    .c-icon-btn{
+      width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--t2);
+    }
+    .c-icon-btn:hover{background:var(--hover)}
+    .c-icon-btn img{width:16px;height:16px;display:block}
+    .c-pill{
+      height:28px;padding:0 8px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;
+      font-size:12px;color:var(--t2);
+    }
+    .c-pill:hover{background:var(--hover);color:var(--text)}
+    .c-pill img.ico{width:14px;height:14px;display:block}
+    .c-pill img.chev{width:12px;height:12px;display:block;opacity:.65}
+    .composer-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+    .send-btn{
+      width:30px;height:30px;border-radius:50%;background:var(--blue);
+      display:grid;place-items:center;transition:filter .15s;
+    }
+    .send-btn:hover{filter:brightness(1.06)}
+    .send-btn img{width:15px;height:15px;display:block;filter:brightness(0) invert(1)}
+
+    .composer-dock{
+      padding:8px 14px 0;display:flex;align-items:center;gap:14px;
+    }
+    .dock-pill{
+      height:24px;padding:0 6px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;
+      font-size:12px;color:var(--t2);
+    }
+    .dock-pill:hover{background:rgba(13,13,13,.05);color:var(--text)}
+    .dock-pill img.ico{width:14px;height:14px;display:block;opacity:.75}
+    .dock-pill img.chev{width:11px;height:11px;display:block;opacity:.6}
+
+    /* 技能胶囊 */
+    .skills{
+      margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+      width:760px;max-width:100%;
+    }
+    .skill-btn{
+      height:34px;padding:0 14px;border-radius:10px;background:#fff;
+      border:1px solid rgba(13,13,13,.1);display:inline-flex;align-items:center;gap:6px;
+      font-size:13px;color:#262626;transition:background .15s,border-color .15s;
+    }
+    .skill-btn:hover{background:#f7f7f9;border-color:rgba(13,13,13,.18)}
+    .skill-btn img{width:15px;height:15px;display:block}
+
+    /* 为你推荐 */
+    .rec-wrap{
+      width:760px;max-width:100%;margin-top:44px;
+    }
+    .rec-title{
+      font-size:12px;color:var(--t3);margin:0 0 8px 4px;font-weight:400;
+    }
+    .rec-list{display:flex;flex-direction:column;gap:2px}
+    .rec-item{
+      height:40px;padding:0 10px;border-radius:10px;display:flex;align-items:center;gap:10px;
+      font-size:13px;color:#333;text-align:left;width:100%;
+    }
+    .rec-item:hover{background:#f7f7f8}
+    .rec-item img.ico{width:15px;height:15px;flex-shrink:0;opacity:.65}
+    .rec-item span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rec-arrow{color:#b5b5ba;font-size:15px;margin-left:auto}
+
+    .toast{
+      position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+      padding:8px 16px;border-radius:8px;background:#1f1f1f;color:#fff;font-size:13px;
+      opacity:0;pointer-events:none;transition:opacity .18s;z-index:200;
+    }
+    .toast.show{opacity:1}
+      .tpl-mr-foot{justify-content:space-between}
+    #tplModalMarket{margin-right:auto}
+    #tplModalOpenNew:disabled{opacity:.35;cursor:not-allowed}
+  .resume::after{content:"";position:absolute;inset:0}
+    .continue-pin{z-index:2}
+    .visit{position:absolute;right:9px;bottom:13px;display:flex;align-items:center;gap:4px;padding:7px;color:#555;font-size:12px;border-radius:7px}
+    .visit:hover{background:#eef4ff;color:var(--blue)}
+    article.continue-card .continue-foot{padding-right:65px}
+    .tpl-mr-foot{padding-inline:22px}
+    #tplModalMarket{font-size:14px}
+    #tplModalClone{min-width:128px}
+    #ideas button{background:#f5f6f8;padding:7px 11px;margin:6px 5px 0 0;border-radius:8px;font-size:13px}
+    #ideas button:hover{background:#eaf1ff;color:var(--blue)}
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+  <!-- 独立包：无总入口 -->
+  <span class="figma-badge" title="资源来自 assets/home-figma · 对齐 ITNNxSG9Awg8ZULoXuKyTg"><i aria-hidden="true"></i>Figma 导出资源</span>
+
+  <div class="app" id="app">
+    <div class="winbar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <button type="button" class="win-toggle" id="toggleRail2" title="收起/展开侧边栏">
+        <img src="assets/home-figma/imgPanelLeft.svg" alt="">
+      </button>
+    </div>
+
+    <div class="body">
+      <!-- 一级图标+文字分组导航栏（对齐新版首页） -->
+      <aside class="rail1" aria-label="主导航">
+        <div class="rail1-top">
+          <button type="button" class="rail1-btn active" id="navHome" title="首页"><img src="assets/home-figma/imgHouse.svg" alt=""><span>首页</span></button>
+          <button type="button" class="rail1-btn" title="PPT" onclick="showToast('制作 PPT（演示）')"><img src="assets/home-figma/imgMonitorPlay.svg" alt=""><span>PPT</span></button>
+          <button type="button" class="rail1-btn" id="navWebsite" title="网站"><img src="assets/home-figma/icon-website-tab.svg" alt=""><span>网站</span></button>
+          <button type="button" class="rail1-btn" title="视频" onclick="showToast('制作视频（演示）')"><svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="8.5" height="9" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="m10.5 6.8 3.5-2v6.4l-3.5-2V6.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg><span>视频</span></button>
+          <div class="rail1-div" aria-hidden="true"></div>
+          <button type="button" class="rail1-btn" title="拓展" onclick="showToast('拓展与技能')"><img src="assets/home-figma/imgLucidePuzzle.svg" alt=""><span>拓展</span></button>
+          <button type="button" class="rail1-btn" title="定时" onclick="showToast('定时任务')"><img src="assets/home-figma/imgGroup0.svg" alt=""><span>定时</span></button>
+          <button type="button" class="rail1-btn" title="频道" onclick="showToast('频道')"><img src="assets/home-figma/imgLayoutList.svg" alt=""><span>频道</span></button>
+          <a class="rail1-btn" href="cloud-apps-manage.html" title="文档空间"><img src="assets/home-figma/imgFileText.svg" alt=""><span>文档</span></a>
+        </div>
+        <div class="rail1-bot">
+          <button type="button" class="rail1-tool" title="礼物" onclick="showToast('活动奖励')"><img src="assets/home-figma/imgGift.svg" alt=""></button>
+          <button type="button" class="rail1-tool" title="智点" onclick="showToast('智点余额：15,057')"><img src="assets/home-figma/imgGroup3.svg" alt=""></button>
+          <button type="button" class="rail1-tool rail1-tool--msg" title="消息通知" aria-label="消息通知"><img src="assets/home-figma/imgFrame2147230166.svg" alt=""></button>
+          <button type="button" class="rail1-ava-row" id="avaBtn" title="个人中心"><img src="assets/home-figma/imgAvatarInstance.png" alt="头像"></button>
+        </div>
+      </aside>
+
+      <!-- 主卡片容器 -->
+      <main class="main-card">
+        <!-- 二级浮层导航栏 -->
+        <aside class="rail2" id="rail2" aria-label="任务导航">
+          <div class="rail2-brand">WPS 灵犀</div>
+          <button type="button" class="r2-item active" id="navNewTask"><img src="assets/home-figma/imgMessageCirclePlus.svg" alt=""><span>新任务</span></button>
+          <button type="button" class="r2-item" onclick="showToast('助理Linx')"><img src="assets/home-figma/imgSheetAssistantGradient.svg" alt=""><span>助理Linx</span></button>
+
+          <div class="r2-sec">项目</div>
+          <a class="r2-item" href="fullstack-cloud.html"><img src="assets/home-figma/imgFolderClosed1.svg" alt=""><span>移动端Demo尝试</span></a>
+          <button type="button" class="r2-item" onclick="showToast('打开项目')"><img src="assets/home-figma/imgFolderClosed1.svg" alt=""><span>苹果和谷歌合作的具体时间是...</span></button>
+
+          <div class="r2-sec">群聊</div>
+          <button type="button" class="r2-item" onclick="showToast('打开群聊')"><span>灵犀技能列表按工作场景推荐说明</span></button>
+
+          <div class="r2-sec">历史任务</div>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>写一份小米YU7 和特斯拉 Mode...</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>灵犀技能列表按工作场景推荐说明</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>期中考试试卷草稿评估</span></button>
+          <button type="button" class="r2-item" onclick="showToast('打开历史任务')"><span>学生错题集整理</span></button>
+        </aside>
+
+        <!-- 中央首页内容 -->
+        <section class="stage" id="stageHome">
+          <div class="hero">
+            <span class="hero-logo" aria-label="灵犀">
+              <img src="assets/home-figma/lingxi-logo-real.png" alt="灵犀">
+            </span>
+            <h1 class="hero-title">你说，灵犀来做</h1>
+          </div>
+
+          <div class="composer-shell">
+            <div class="composer-box">
+              <textarea class="composer-input" id="homeInput" placeholder="描述一个复杂目标，灵犀会规划、执行并汇报进度"></textarea>
+              <div class="composer-bar">
+                <button type="button" class="c-icon-btn" title="添加附件" onclick="showToast('添加附件')"><img src="assets/home-figma/imgPlus.svg" alt=""></button>
+                <button type="button" class="c-pill" onclick="showToast('切换权限模式')">
+                  <img class="ico" src="assets/home-figma/imgShieldCheck.svg" alt="">
+                  <span>默认权限</span>
+                  <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+                </button>
+                <div class="composer-right">
+                  <button type="button" class="c-pill" onclick="showToast('切换模型模式')">
+                    <span>Pro 模式</span>
+                    <img class="chev" src="assets/home-figma/imgChevronDown1.svg" alt="">
+                  </button>
+                  <button type="button" class="c-icon-btn" title="语音输入" onclick="showToast('语音输入')"><img src="assets/home-figma/imgMic.svg" alt=""></button>
+                  <button type="button" class="send-btn" id="sendBtn" title="发送"><img src="assets/home-figma/imgArrowUp.svg" alt=""></button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-dock">
+              <button type="button" class="dock-pill" onclick="showToast('切换运行环境')">
+                <img class="ico" src="assets/home-figma/imgMonitorSmartphone.svg" alt="">
+                <span>专家模式 · 本地</span>
+                <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+              </button>
+              <button type="button" class="dock-pill" onclick="showToast('选择项目')">
+                <img class="ico" src="assets/home-figma/imgFolderClosed.svg" alt="">
+                <span>选择项目（可选）</span>
+                <img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="">
+              </button>
+            </div>
+          </div>
+
+          <div class="skills">
+            <button type="button" class="skill-btn" data-prompt="帮我创建一份产品季度复盘 PPT"><img src="assets/home-figma/imgMonitorPlay.svg" alt="">创建PPT</button>
+            <button type="button" class="skill-btn" data-prompt="帮我生成一张科技感活动海报图片"><img src="assets/home-figma/imgImage.svg" alt="">生成图片</button>
+            <button type="button" class="skill-btn" data-prompt="帮我分析这份销售数据并生成可视化图表"><img src="assets/home-figma/imgChartPie.svg" alt="">数据分析</button>
+            <button type="button" class="skill-btn" data-prompt="帮我撰写一篇关于 AI 办公提效的论文提纲"><img src="assets/home-figma/imgFileText1.svg" alt="">撰写论文</button>
+            <button type="button" class="skill-btn" data-prompt="帮我制作一个带云数据库的报名信息收集网页应用" data-web="1"><img src="assets/home-figma/imgEarth.svg" alt="">制作网页</button>
+          </div>
+        </section>
+
+        <!-- 网站功能入口（参考 Manus 2.0 布局 × 灵犀 Figma 风格 × 真实场景数据） -->
+        <section class="stage-web" id="stageWebsite" aria-label="网站">
+          <div class="web-scroll">
+            <div class="web-inner">
+              <!-- 1. 顶部能力特性 Banner -->
+              <div class="web-banner-card" id="webBannerCard">
+                <div>
+                  <div class="web-banner-head">
+                    <h2 class="web-banner-title" id="wbTitle">开启云服务，让网页自带数据收集与后台</h2>
+                    <span class="web-banner-badge" id="wbBadge">云服务 · 限时免费</span>
+                  </div>
+                  <p class="web-banner-desc" id="wbDesc">无需配置服务器，勾选「开启云服务」即可自动创建云数据库、表单提交与实时统计，手机微信也能稳定打开。</p>
+                  <div class="web-banner-actions">
+                    <button type="button" class="web-banner-cta" id="wbCta">带云服务创建</button>
+                  </div>
+                </div>
+                <div class="web-banner-visual" aria-hidden="true">
+                  <div class="wb-stat">
+                    <div class="wb-stat-l" id="wbS1L">云数据库记录</div>
+                    <div class="wb-stat-v" id="wbS1V">1,284</div>
+                    <div class="wb-stat-sub" id="wbS1S">实时同步 · 支持导出 Excel</div>
+                  </div>
+                  <div class="wb-stat">
+                    <div class="wb-stat-l" id="wbS2L">移动端 / 微信适配</div>
+                    <div class="wb-stat-v" id="wbS2V">99.2%</div>
+                    <div class="wb-stat-sub" id="wbS2S">自动避开微信白屏兼容坑</div>
+                  </div>
+                </div>
+              </div>
+              <div class="wb-dots" id="wbDots" role="tablist" aria-label="特性切换">
+                <button type="button" class="wb-dot active" data-slide="0" aria-label="云服务能力"></button>
+                <button type="button" class="wb-dot" data-slide="1" aria-label="传文件转网页"></button>
+                <button type="button" class="wb-dot" data-slide="2" aria-label="灵感广场"></button>
+              </div>
+
+              <!-- 2. 继续创作（单行紧凑小卡 + 去产物空间管理全部） -->
+              <div class="web-section">
+                <div class="web-section-hd">
+                  <h2 class="web-section-title">继续创作</h2>
+                  <a class="web-section-link" href="cloud-apps-manage.html">全部网站 ›</a>
+                </div>
+                <div class="continue-row" id="continueRow">
+                  <article class="continue-card" data-app="cnc-dash"  title="点击进入对应对话并打开右侧预览">
+                    <div class="continue-thumb">
+                      <img src="assets/home-figma/cases/case-factory-dash.jpg" alt="机加生产异常仪表盘">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume" href="fullstack-cloud.html?from=website&panel=preview&app=cnc-dash">机加生产异常仪表盘</a></div>
+                        <div class="continue-meta"><span class="dot-ok"></span>已发布</div>
+                      </div>
+                    </div>
+                  <a class="visit" href="https://publish.lingxispace.cn/apps/cnc-dash" target="_blank" rel="noopener noreferrer" title="新窗口打开已发布网站">访问 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a></article>
+                  <a class="continue-card" data-app="daily-log" href="fullstack-cloud.html?from=website&panel=preview&app=daily-log" title="点击进入对应对话并打开右侧预览">
+                    <div class="continue-thumb">
+                      <img src="assets/home-figma/cases/case-daily-log.jpg" alt="每日工作日志复盘工具">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name">每日工作日志复盘工具</div>
+                        <div class="continue-meta">草稿 · 12 分钟前</div>
+                      </div>
+                    </div>
+                  </a>
+                  <article class="continue-card" data-app="gala-rsvp"  title="点击进入对应对话并打开右侧预览">
+                    <div class="continue-thumb">
+                      <img src="assets/home-figma/cases/case-gala-signup.jpg" alt="年会活动报名与签到">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name"><a class="resume" href="fullstack-cloud.html?from=website&panel=preview&app=gala-rsvp">年会活动报名与签到</a></div>
+                        <div class="continue-meta"><span class="dot-ok"></span>已发布 · 收集 46 条</div>
+                      </div>
+                    </div>
+                  <a class="visit" href="https://publish.lingxispace.cn/apps/gala-rsvp" target="_blank" rel="noopener noreferrer" title="新窗口打开已发布网站">访问 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/></svg></a></article>
+                  <a class="continue-card" data-app="edu-quiz" href="fullstack-cloud.html?from=website&panel=preview&app=edu-quiz" title="点击进入对应对话并打开右侧预览">
+                    <div class="continue-thumb">
+                      <img src="assets/home-figma/cases/case-edu-quiz.jpg" alt="高三错题与费曼测验">
+                      <button type="button" class="continue-pin" title="置顶该项目" aria-label="置顶该项目">
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9.8 2.6 13.4 6.2 12 7.6 10.6 7l-2.4 2.4.6 1.8-1 1-2.5-2.5L2.4 13.6l-.5-.5 3.9-2.9-2.5-2.5 1-1 1.8.6 2.4-2.4-.6-1.4 1.9-1.9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <div class="continue-foot">
+                      <div class="continue-info">
+                        <div class="continue-name">高三错题与费曼测验</div>
+                        <div class="continue-meta">草稿 · 昨天更新</div>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 3. 寻找起点（按真实 Top 4 场景重构 + 搜索 + 4 列） -->
+              <div class="web-section">
+                <div class="web-section-hd">
+                  <h2 class="web-section-title">寻找起点</h2>
+                </div>
+                <div class="web-filter-bar">
+                  <div class="web-tabs" id="webTabs">
+                    <button type="button" class="web-tab active" data-cat="all">全部</button>
+                    <button type="button" class="web-tab" data-cat="tool">效率工具</button>
+                    <button type="button" class="web-tab" data-cat="edu">教育学习</button>
+                    <button type="button" class="web-tab" data-cat="board">数据看板</button>
+                    <button type="button" class="web-tab" data-cat="report">网页报告</button>
+                    <button type="button" class="web-tab" data-cat="form">活动与表单</button>
+                    <button type="button" class="web-tab" data-cat="share">互动分享</button>
+                  </div>
+                  <label class="web-search">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.3"/><path d="m11 11 2.8 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                    <input type="text" id="webSearch" placeholder="搜索场景或模板">
+                  </label>
+                </div>
+
+                <div class="web-grid" id="webGrid">
+                  <article class="tpl-card" data-cat="tool" data-cloud="1" data-prompt="帮我做一个每日工作日志与复盘效率工具，支持待办清单、完成打卡和每日复盘导出">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-efficiency-tool.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">每日工作日志与复盘工具</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">效率工具</span><span class="tpl-tag blue">带云数据库</span><span class="tpl-tag">可导出</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="board" data-cloud="0" data-prompt="我上传一份财务/销售 Excel 表格，帮我生成一个可筛选、带趋势图和同比卡片的交互式数据看板">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-finance-board.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">Excel 财报与经营分析看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag blue">传表即用</span><span class="tpl-tag">数据看板</span><span class="tpl-tag">大屏投屏</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="edu" data-cloud="1" data-prompt="做一个互动教学课件与错题测验网页，包含知识点拆解、随堂小测和排行榜">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-classroom.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">互动课件与随堂题库测评</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">教育学习</span><span class="tpl-tag blue">微信友好</span><span class="tpl-tag">排行榜</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="report" data-cloud="0" data-prompt="把我的月度汇报文档转成一个可在线浏览的网页报告，带目录导航、核心指标卡和一键打印">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-monthly-report.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">月度汇报 HTML 展示页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag blue">文档直转</span><span class="tpl-tag">网页报告</span><span class="tpl-tag">支持打印</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="tool" data-cloud="1" data-prompt="做一个园区/会议室预约与状态看板，支持在线提交预约申请并保存到云数据库">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-room-booking.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">会议室 / 园区预约系统</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">效率工具</span><span class="tpl-tag blue">带云数据库</span><span class="tpl-tag">微信友好</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="edu" data-cloud="0" data-prompt="用 Three.js 做一个可交互的 3D 机械/科普结构剖面教学模型，支持旋转缩放和部件标注">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-3d-engine.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">3D 可交互科普剖面模型</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">教育学习</span><span class="tpl-tag">3D 交互</span><span class="tpl-tag">课件演示</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="board" data-cloud="1" data-prompt="做一个产线异常与任务推进管理看板，支持录入异常记录、跟进状态和导出周报">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-team-kanban.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">异常推进与团队协作看板</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">数据看板</span><span class="tpl-tag blue">带云数据库</span><span class="tpl-tag">状态闭环</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="form" data-cloud="1" data-prompt="做一个公司活动报名与问卷统计页，手机微信可直接填写，提交后自动入库并生成统计图表">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-survey-stats.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">活动报名与问卷统计页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">活动与表单</span><span class="tpl-tag blue">带云数据库</span><span class="tpl-tag">微信友好</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-live="assets/home-figma/cases/xmas-tree-live.html" data-external="https://publish.lingxispace.cn/apps/TSuDVhlRj/" data-prompt="做一个全屏 Canvas 粒子发光圣诞树，带旋转视角与 Merry Christmas 手写字，适合手机微信分享与发布外链">
+                    <div class="tpl-cover tpl-cover-live" data-live-src="assets/home-figma/cases/xmas-tree-live.html">
+                      <iframe class="tpl-cover-live-iframe" title="粒子圣诞树动效" loading="lazy" tabindex="-1" sandbox="allow-scripts allow-same-origin"></iframe>
+                      <img class="tpl-cover-poster" src="assets/home-figma/cases/case-xmas-particles.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">粒子发光圣诞树 · Merry Christmas</h3>
+                      <div class="tpl-tags"><span class="tpl-tag blue">互动分享</span><span class="tpl-tag">粒子动效</span><span class="tpl-tag">外链秒开</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-prompt="做一个网易云乐评风格的情感展示页，大标题+氛围配图+金句滚动，适合发朋友圈分享">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-monthly-report.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">乐评金句 · 情感氛围展示页</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">内容展示</span><span class="tpl-tag blue">微信分享</span><span class="tpl-tag">无后端</span></div>
+                    </div>
+                  </article>
+
+                  <article class="tpl-card" data-cat="share" data-cloud="0" data-prompt="做一个轻量 H5 趣味测验小游戏，答题后生成结果海报卡片，可一键复制分享文案">
+                    <div class="tpl-cover">
+                      <img src="assets/home-figma/cases/case-edu-quiz.jpg" alt="">
+                      <div class="tpl-cover-mask">
+                        <button type="button" class="tpl-action" data-preview="1">预览</button>
+                        <button type="button" class="tpl-action primary" data-clone="1">做同款</button>
+                      </div>
+                    </div>
+                    <div class="tpl-body">
+                      <h3 class="tpl-name">趣味测验 · 结果海报分享</h3>
+                      <div class="tpl-tags"><span class="tpl-tag">游戏互动</span><span class="tpl-tag blue">裂变传播</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 底部居中悬浮输入框（滚动始终可见，对标 Manus 2.0） -->
+          <div class="web-float-wrap">
+            <div class="web-float-composer">
+              <div class="attach-menu-wrap" id="attachMenuWrap" role="menu">
+                <div class="attach-menu">
+                  <button type="button" class="attach-item" data-pick="本地文件">
+                    <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2.8" width="12" height="8.4" rx="1.4" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 13.5h5M8 11.2v2.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    <span>本地文件</span>
+                  </button>
+                  <button type="button" class="attach-item" data-pick="本地文件夹">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M2.2 4.2A1.2 1.2 0 0 1 3.4 3h2.8l1.2 1.4h5.2a1.2 1.2 0 0 1 1.2 1.2v6.2a1.2 1.2 0 0 1-1.2 1.2H3.4a1.2 1.2 0 0 1-1.2-1.2V4.2Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>本地文件夹</span>
+                  </button>
+                  <button type="button" class="attach-item" data-pick="WPS 云文档">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M4.2 2.2h4.6l3 3v8.6a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1V3.2a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M6.4 10.8h3.4a1.3 1.3 0 0 0 .2-2.58 1.85 1.85 0 0 0-3.48-.44A1.25 1.25 0 0 0 6.4 10.8Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+                    <span>WPS 云文档</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="plus-menu-wrap" id="plusMenuWrap" role="menu">
+                <div class="plus-menu">
+                  <button type="button" class="plus-item" data-cap="专业数据源">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 3.5h4a2 2 0 0 1 2 2v7.5a1.5 1.5 0 0 0-1.5-1.5h-4.5V3.5Zm11 0h-4a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 1 9 11.5h4.5V3.5Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>专业数据源</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="连接器">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M6.5 9.5 9.5 6.5M5.3 7.8 4 9.1a2.2 2.2 0 1 0 3.1 3.1l1.3-1.3M10.7 8.2 12 6.9a2.2 2.2 0 1 0-3.1-3.1L7.6 5.1" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                    <span>连接器</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="技能">
+                    <svg viewBox="0 0 16 16" fill="none"><path d="M9 1.8 3.6 9h4.1L7 14.2 12.4 7H8.3L9 1.8Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>
+                    <span>技能</span><span class="ck">✓</span>
+                  </button>
+                  <button type="button" class="plus-item" data-cap="先出计划">
+                    <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2.2" width="10" height="11.6" rx="1.6" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 6h5M5.5 8.8h5M5.5 11.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                    <span>计划</span><span class="ck">✓</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="web-float-body">
+                <div class="web-chips-bar" id="webChipsBar"></div>
+                <textarea class="web-input" id="webInput" placeholder="描述您想要创建的网站，或添加文件直接生成…"></textarea>
+                <div class="web-composer-bar">
+                  <button type="button" class="c-icon-btn" id="webPlusBtn" title="更多能力（专业数据源 / 连接器 / 技能 / 计划）" aria-haspopup="menu"><img src="assets/home-figma/imgPlus.svg" alt=""></button>
+                  <button type="button" class="c-pill" onclick="showToast('权限：默认权限')"><img class="ico" src="assets/home-figma/imgShieldCheck.svg" alt=""><span>默认权限</span><img class="chev" src="assets/home-figma/imgChevronDown.svg" alt=""></button>
+                  <span class="web-mode-pill"><img src="assets/home-figma/icon-website-tab.svg" alt="">网站</span>
+                  <div class="composer-right">
+                    <button type="button" class="c-pill" onclick="showToast('切换模型模式')"><span>Pro 模式</span><img class="chev" src="assets/home-figma/imgChevronDown1.svg" alt=""></button>
+                    <button type="button" class="c-icon-btn" title="语音输入" onclick="showToast('语音输入')"><img src="assets/home-figma/imgMic.svg" alt=""></button>
+                    <button type="button" class="web-send-circle" id="webSendBtn" title="开始生成"><img src="assets/home-figma/imgArrowUp.svg" alt=""></button>
+                  </div>
+                </div>
+              </div>
+              <div class="web-float-bottom">
+                <button type="button" onclick="showToast('当前运行环境：专家模式 · 本地')"><img src="assets/home-figma/imgMonitorSmartphone.svg" alt="">专家模式 · 本地<img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="" style="width:11px;height:11px"></button>
+                <button type="button" onclick="showToast('选择关联项目（可选）')"><img src="assets/home-figma/imgFolderClosed.svg" alt="">选择项目（可选）<img class="chev" src="assets/home-figma/imgChevronDown.svg" alt="" style="width:11px;height:11px"></button>
+                <button type="button" id="webImportFile" aria-haspopup="menu" aria-expanded="false">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="m11.8 7.2-4.6 4.6a2.6 2.6 0 0 1-3.7-3.7l5.3-5.3a1.75 1.75 0 0 1 2.5 2.5L6 10.6a.9.9 0 0 1-1.3-1.3l4.3-4.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  添加文件
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. 案例详情弹窗（对齐 Manus：左实时预览+右下设备栏 + 右说明 + 底部灵感广场/做个同款） -->
+          <div class="tpl-modal-shade" id="tplModalShade" role="dialog" aria-modal="true" aria-label="模板详情">
+            <div class="tpl-modal">
+              <div class="tpl-modal-left">
+                <div class="tpl-preview-frame" id="tplPreviewFrame">
+                  <img id="tplModalImg" src="" alt="模板预览">
+                  <iframe id="tplModalLive" title="在线动效预览" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
+                <div class="tpl-device-bar">
+                  <button type="button" class="tpl-device-btn active" data-dev="desktop" title="电脑端预览" aria-label="电脑端预览">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.8" width="12" height="8.2" rx="1.4" stroke="currentColor" stroke-width="1.25"/><path d="M5.5 13.5h5M8 11v2.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+                  </button>
+                  <button type="button" class="tpl-device-btn" data-dev="mobile" title="手机 / 微信预览" aria-label="手机预览">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="4.5" y="2" width="7" height="12" rx="1.4" stroke="currentColor" stroke-width="1.25"/><circle cx="8" cy="11.8" r=".7" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" class="tpl-device-btn" id="tplModalOpenNew" title="打开已发布网站" aria-label="新窗口打开">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9 2.5h4.5V7M13.5 2.5 8 8M7 3.5H3.5a1 1 0 0 0-1 1V12a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="tpl-modal-right">
+                <div class="tpl-mr-hd">
+                  <span class="tpl-mr-kicker" id="tplModalKicker">灵犀精选场景</span>
+                  <button type="button" class="tpl-mr-close" id="tplModalClose" aria-label="关闭">×</button>
+                </div>
+                <div class="tpl-mr-body">
+                  <h3 class="tpl-mr-title" id="tplModalTitle"></h3>
+                  <div class="tpl-mr-meta"><img src="assets/home-figma/lingxi-logo-real.png" alt=""><span>WPS 灵犀 · <span id="tplModalCatLabel">效率工具</span></span></div>
+                  <p style="margin:0;font-size:13px;line-height:20px;color:var(--t2)" id="tplModalBrief"></p>
+                  <div class="tpl-tags" id="tplModalTags"></div>
+                  <div class="tpl-mr-sec">
+                    <h4>你可以用它做什么</h4>
+                    <p id="tplModalScene"></p>
+                  </div>
+                  <div class="tpl-mr-sec">
+                    <h4>换成你的内容</h4>
+
+                    <p id="tplModalCap"></p>
+                    <div id="ideas"></div>
+                    <label for="tplCustomize" style="display:block;font-size:13px;margin-top:12px">你想调整什么？</label>
+                    <textarea id="tplCustomize" rows="3" placeholder="例如：替换文案、调整颜色，或加入你自己的内容" style="box-sizing:border-box;width:100%;margin-top:8px;padding:12px;border:1px solid #ddd;border-radius:10px;font:inherit;resize:vertical"></textarea>
+                    <p style="margin-top:10px">点击「做个同款」后，需求会填入输入框，你可以继续编辑、添加材料后发起。</p>
+                  </div>
+                </div>
+                <div class="tpl-mr-foot">
+                  <a class="tpl-foot-link" href="https://lingxi.wps.cn/official/inspiration" target="_blank" rel="noopener noreferrer" id="tplModalMarket">在灵感广场查看更多 ↗</a>
+                  <button type="button" class="tpl-btn-pri" id="tplModalClone">做个同款</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="pet-layer" id="petLayer" aria-hidden="false">
+      <div class="menu-backdrop" id="menuBackdrop"></div>
+      <aside class="menu-panel" id="menuPanel" aria-label="个人中心">
+        <div class="acct">
+          <img src="assets/home-figma/imgAvatarInstance.png" alt="">
+          <div class="nm">向欣琰</div>
+          <button type="button" class="sw" id="menuSwitch">切换或退出 ›</button>
+        </div>
+        <div class="plan">
+          <div class="r1" style="display:flex;justify-content:space-between;align-items:center">
+            <span style="width:28px;height:28px;border-radius:8px;background:#e4edff;display:grid;place-items:center;color:#1f69e0">◆</span>
+            <a class="up" href="cloud-upgrade.html?from=home-figma" style="text-decoration:none;display:inline-block">升级套餐</a>
+          </div>
+          <div class="t">个人标准版</div>
+          <div class="d">套餐到期时间：2026-12-30</div>
+          <hr>
+          <div class="r2"><span>智点余额</span><span><b>15,057</b> 智点 ›</span></div>
+        </div>
+        <button type="button" class="mi"><span>灵犀移动端</span><span class="rt">未连接 ›</span></button>
+        <button type="button" class="mi"><span>邀请新好友得智点</span></button>
+        <button type="button" class="mi"><span>提交反馈</span></button>
+        <button type="button" class="mi" id="miHidePet"><span>隐藏桌宠</span><span class="hk">⌥Space</span></button>
+        <button type="button" class="mi" id="miSettings"><span>设置</span></button>
+      </aside>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/message-center.js"></script>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    let toastTimer = null;
+    let currentView = 'home';
+    function showToast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function fitApp() {
+      const app = $('#app');
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1920, (vh - 12) / 1080);
+      app.style.transform = `scale(${scale})`;
+      app.style.left = `${Math.max(0, (vw - 1920 * scale) / 2)}px`;
+      app.style.top = `${Math.max(0, (vh - 1080 * scale) / 2)}px`;
+    }
+    window.addEventListener('resize', fitApp);
+    fitApp();
+
+    function setView(view) {
+      currentView = view;
+      const viewHash = view === 'website' ? '#website' : '#home';
+      if (location.hash !== viewHash) history.replaceState(null, '', viewHash);
+      const isWeb = view === 'website';
+      $('#rail2').classList.remove('collapsed');
+      $('#stageHome').classList.toggle('hidden', isWeb);
+      $('#stageWebsite').classList.toggle('show', isWeb);
+      $('#navHome').classList.toggle('active', !isWeb);
+      $('#navWebsite').classList.toggle('active', isWeb);
+      if (isWeb) {
+        $('#webInput').focus({ preventScroll: true });
+        document.querySelectorAll('.tpl-cover-live[data-live-src]').forEach((cover) => {
+          if (cover.dataset.liveBooted === '1') return;
+          const iframe = cover.querySelector('.tpl-cover-live-iframe');
+          if (!iframe) return;
+          cover.dataset.liveBooted = '1';
+          iframe.src = cover.dataset.liveSrc;
+          iframe.addEventListener('load', () => cover.classList.add('is-playing'), { once: true });
+        });
+      }
+    }
+
+    window.addEventListener('hashchange', () => {
+      setView(location.hash === '#home' ? 'home' : 'website');
+    liveCovers.forEach(bootLiveCover);
+    });
+    $('#navHome').addEventListener('click', () => setView('home'));
+    $('#navWebsite').addEventListener('click', () => setView('website'));
+    $('#navNewTask').addEventListener('click', () => {
+      setView('home');
+      $('#homeInput').focus({ preventScroll: true });
+    });
+
+    $('#toggleRail2').addEventListener('click', () => {
+      $('#rail2').classList.toggle('collapsed');
+    });
+
+    document.querySelectorAll('.skill-btn, .rec-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('#homeInput').value = btn.dataset.prompt || '';
+        $('#homeInput').focus();
+        if (btn.dataset.web) {
+          showToast('已填入提示词，点发送可进入全栈网页应用 Demo');
+        }
+      });
+    });
+
+    function handleSend() {
+      const val = $('#homeInput').value.trim();
+      if (!val) { showToast('请输入任务描述'); return; }
+      if (/网页|应用|云/.test(val)) {
+        demoScopeToast('本 Demo 内模拟进入网页工作台，请从入口页打开「全栈云服务」');
+        return;
+      }
+      showToast('已发送任务：' + val.slice(0, 20));
+    }
+    $('#sendBtn').addEventListener('click', handleSend);
+    $('#homeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+    });
+
+    // 悬浮输入框：附件芯片 & +号增强能力芯片
+    const attachedFiles = [];
+    const selectedCaps = new Set();
+    function renderWebChips() {
+      const bar = $('#webChipsBar');
+      if (!bar) return;
+      const items = [
+        ...attachedFiles.map((f, idx) => `<span class="wf-chip">📄 ${f}<button type="button" data-rm-file="${idx}" aria-label="移除">×</button></span>`),
+        ...[...selectedCaps].map((c) => `<span class="wf-chip blue">✦ ${c}<button type="button" data-rm-cap="${c}" aria-label="取消">×</button></span>`)
+      ];
+      bar.innerHTML = items.join('');
+      bar.classList.toggle('has-items', items.length > 0);
+    }
+    $('#webChipsBar')?.addEventListener('click', (e) => {
+      const rmF = e.target.closest('[data-rm-file]');
+      if (rmF) {
+        attachedFiles.splice(Number(rmF.dataset.rmFile), 1);
+        renderWebChips();
+        return;
+      }
+      const rmC = e.target.closest('[data-rm-cap]');
+      if (rmC) {
+        const cap = rmC.dataset.rmCap;
+        selectedCaps.delete(cap);
+        $('#plusMenuWrap')?.querySelector(`[data-cap="${cap}"]`)?.classList.remove('on');
+        renderWebChips();
+      }
+    });
+
+    function handleWebSend() {
+      const val = $('#webInput').value.trim();
+      if (!val && attachedFiles.length === 0) { showToast('请先描述你想做的网页，或点击上方「添加文件」'); return; }
+      const extras = [...attachedFiles.map((f) => '文件:' + f), ...selectedCaps].join('、');
+      demoScopeToast(extras ? `已携带（${extras}）开始生成，完整工作台请见「全栈云服务」Demo` : '本 Demo 内模拟生成网页，完整工作台请见「全栈云服务」Demo');
+    }
+    $('#webSendBtn').addEventListener('click', handleWebSend);
+    $('#webInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleWebSend(); }
+    });
+
+    // 上方「添加文件」直出 3 项菜单
+    const attachWrap = $('#attachMenuWrap');
+    const importBtn = $('#webImportFile');
+    const plusWrap = $('#plusMenuWrap');
+    function setAttachMenu(open) {
+      if (open) plusWrap?.classList.remove('open');
+      attachWrap?.classList.toggle('open', open);
+      importBtn?.classList.toggle('open', open);
+      importBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function setPlusMenu(open) {
+      if (open) setAttachMenu(false);
+      plusWrap?.classList.toggle('open', open);
+    }
+    importBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setAttachMenu(!attachWrap?.classList.contains('open'));
+    });
+    $('#webPlusBtn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPlusMenu(!plusWrap?.classList.contains('open'));
+    });
+    attachWrap?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pick = e.target.closest('[data-pick]');
+      if (!pick) return;
+      const src = pick.dataset.pick;
+      const mockName = src === 'WPS 云文档' ? '工序报工多维表.dbt' : (src === '本地文件夹' ? 'Q4汇报素材/' : '2026Q4经营数据.xlsx');
+      if (!attachedFiles.includes(mockName)) attachedFiles.push(mockName);
+      renderWebChips();
+      setAttachMenu(false);
+      if (!$('#webInput').value.trim()) {
+        $('#webInput').value = `根据「${mockName}」，帮我生成一个可筛选、带图表的交互式网页应用`;
+      }
+      $('#webInput').focus();
+      showToast(`已从 ${src} 添加：${mockName}`);
+    });
+    plusWrap?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const item = e.target.closest('[data-cap]');
+      if (!item) return;
+      const cap = item.dataset.cap;
+      if (selectedCaps.has(cap)) {
+        selectedCaps.delete(cap);
+        item.classList.remove('on');
+      } else {
+        selectedCaps.add(cap);
+        item.classList.add('on');
+      }
+      renderWebChips();
+      setPlusMenu(false);
+      showToast(selectedCaps.has(cap) ? `已开启：${cap}` : `已取消：${cap}`);
+    });
+    document.addEventListener('click', () => { setAttachMenu(false); setPlusMenu(false); });
+
+    // 继续创作：hover 置顶图钉（点击切换置顶并自动排到最前，不误触跳转）
+    const continueRow = document.getElementById('continueRow');
+    document.querySelectorAll('.continue-pin').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const card = btn.closest('.continue-card');
+        if (!card || !continueRow) return;
+        const pinned = card.classList.toggle('pinned');
+        const title = card.querySelector('.continue-name')?.textContent || '项目';
+        btn.title = pinned ? '取消置顶' : '置顶该项目';
+        if (pinned) {
+          continueRow.prepend(card);
+          showToast('已置顶「' + title + '」');
+        } else {
+          showToast('已取消置顶「' + title + '」');
+        }
+      });
+    });
+
+    // 特性 Banner 3 帧轮播（云服务 / 传文件 / 灵感广场导流）
+    let activeSlide = 0;
+    const wbSlides = [
+      {
+        title: '开启云服务，让网页自带数据收集与后台',
+        badge: '云服务 · 限时免费',
+        desc: '无需配置服务器，自动创建云数据库、表单提交与实时统计，手机微信也能稳定打开。',
+        cta: '带云服务创建',
+        s1: ['云数据库记录', '1,284', '实时同步 · 支持导出 Excel'],
+        s2: ['移动端 / 微信适配', '99.2%', '自动避开微信白屏兼容坑']
+      },
+      {
+        title: '传 Excel / 文档 / 多维表，直接生成交互网页',
+        badge: '37.7% 高频场景',
+        desc: '告别空白页从零描述，直接读取本地表格或 WPS 云文档，一键生成可筛选的数据看板、课件或月度汇报页。',
+        cta: '添加文件试试',
+        s1: ['支持文件类型', 'Excel / PDF', '含 WPS 云文档与多维表'],
+        s2: ['平均生成耗时', '< 45 秒', '自动提取字段与图表']
+      },
+      {
+        title: '灵犀还能这么玩？去灵感广场挑个现成玩法',
+        badge: '灵感广场 · 精选案例',
+        desc: '看看大家都在用灵犀做什么：房产带看系统、综测计算、自动记账、投研日报、古诗闯关小游戏，一键复刻。',
+        cta: '逛灵感广场 ↗',
+        s1: ['精选场景玩法', '120+', '覆盖办公 / 教育 / 数据'],
+        s2: ['一键做同款', '0 门槛', '支持换上自己的数据']
+      }
+    ];
+    function renderSlide(idx) {
+      activeSlide = idx;
+      const item = wbSlides[idx];
+      if (!item) return;
+      $('#wbDots')?.querySelectorAll('.wb-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+      $('#wbTitle').textContent = item.title;
+      $('#wbBadge').textContent = item.badge;
+      $('#wbDesc').textContent = item.desc;
+      $('#wbCta').textContent = item.cta;
+      $('#wbS1L').textContent = item.s1[0]; $('#wbS1V').textContent = item.s1[1]; $('#wbS1S').textContent = item.s1[2];
+      $('#wbS2L').textContent = item.s2[0]; $('#wbS2V').textContent = item.s2[1]; $('#wbS2S').textContent = item.s2[2];
+    }
+    $('#wbDots')?.addEventListener('click', (e) => {
+      const dot = e.target.closest('.wb-dot');
+      if (dot) renderSlide(Number(dot.dataset.slide || 0));
+    });
+    $('#wbCta')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (activeSlide === 1) { setAttachMenu(true); return; }
+      if (activeSlide === 2) { window.open('https://lingxi.wps.cn/official/inspiration', '_blank', 'noopener,noreferrer'); return; }
+      $('#webInput').value = '帮我做一个带云数据库的报名与信息收集网页应用，支持手机微信填写和导出 Excel';
+      $('#webInput').focus();
+      showToast('已填入云服务建站提示词');
+    });
+
+    // 分类 Tab + 搜索联动过滤
+    function filterWebTemplates() {
+      const activeCat = $('#webTabs .web-tab.active')?.dataset.cat || 'all';
+      const q = ($('#webSearch')?.value || '').trim().toLowerCase();
+      $('#webGrid').querySelectorAll('.tpl-card').forEach((card) => {
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const text = (card.textContent || '').toLowerCase();
+        const matchQ = !q || text.includes(q);
+        card.style.display = (matchCat && matchQ) ? '' : 'none';
+      });
+    }
+    $('#webTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.web-tab');
+      if (!tab) return;
+      $('#webTabs').querySelectorAll('.web-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      filterWebTemplates();
+    });
+    $('#webSearch')?.addEventListener('input', filterWebTemplates);
+
+    // 案例详情弹窗（对齐 Manus：点击卡片直出，每个按钮均可交互/跳转）
+    let currentModalPrompt = '';
+    const tplShade = $('#tplModalShade');
+    const catNames = { tool: '效率工具', edu: '教育学习', board: '数据看板', report: '网页报告', form: '活动与表单', share: '互动分享' };
+    let currentModalLive = '';
+    function openTplModal(card) {
+      const title = card.querySelector('.tpl-name')?.textContent || '模板详情';
+      const img = card.querySelector('.tpl-cover img')?.getAttribute('src') || '';
+      const tagsHtml = card.querySelector('.tpl-tags')?.innerHTML || '';
+      const needCloud = card.dataset.cloud === '1';
+      const isShare = card.dataset.cat === 'share';
+      const cat = catNames[card.dataset.cat] || '精选场景';
+      currentModalPrompt = card.dataset.prompt || '';
+      currentModalLive = card.dataset.live || '';
+      $('#tplModalKicker').textContent = '网站模板';
+      const frame = $('#tplPreviewFrame');
+      const liveFrame = $('#tplModalLive');
+      if (currentModalLive && liveFrame) {
+        frame?.classList.add('has-live');
+        liveFrame.src = currentModalLive;
+        $('#tplModalImg').src = img;
+      } else {
+        frame?.classList.remove('has-live');
+        if (liveFrame) liveFrame.src = '';
+        $('#tplModalImg').src = img;
+      }
+      $('.tpl-mr-body').scrollTop = 0;
+      $('#tplModalTitle').textContent = title;
+      $('#tplModalCatLabel').textContent = cat;
+      $('#tplModalBrief').textContent = currentModalPrompt;
+      $('#tplModalTags').innerHTML = tagsHtml;
+      $('#tplCustomize').value = '';
+      const isChristmas = currentModalLive.endsWith('xmas-tree-live.html');
+      $('#tplModalScene').textContent = isChristmas
+        ? '制作一张可以打开观看的节日祝福页，把祝福文字、配色和节日主题换成自己的内容。左侧可切换电脑和手机尺寸查看。'
+        : currentModalPrompt;
+      $('#tplModalCap').textContent = isChristmas
+        ? '告诉灵犀祝福送给谁、想写什么，以及偏好的颜色。你也可以改成生日、纪念日等主题。'
+        : needCloud
+          ? '准备你要收集的字段、使用对象和操作规则。需要保存真实提交或多人共享时，在生成过程中确认云服务配置。'
+          : '补充你的内容、使用对象和展示要求。已有文档、表格或图片，可以返回输入区添加。';
+      $('#tplModalBrief').textContent = isChristmas
+        ? '旋转粒子与节日文字组成的动态祝福页面。'
+        : '先查看示例，再带入你自己的内容和要求。';
+      const ideas = isChristmas ? ['换成金色星光','写给朋友的新年祝福','加上我的署名'] :
+        needCloud ? ['增加截止时间','支持导出 Excel'] : ['适配手机浏览','换成我的品牌色'];
+      $('#ideas').replaceChildren(...ideas.map(text => {
+        const button = document.createElement('button');
+        button.textContent = text;
+        button.onclick = () => {
+          const input = $('#tplCustomize');
+          input.value = [input.value.trim(), text].filter(Boolean).join('，');
+          input.focus();
+        };
+        return button;
+      }));
+      const publishedUrl = card.dataset.external || '';
+      $('#tplModalOpenNew').dataset.url = publishedUrl;
+      $('#tplModalOpenNew').disabled = !publishedUrl;
+      $('#tplModalOpenNew').title = publishedUrl ? '打开已发布网站' : '此示例暂未提供发布地址';
+      $('#tplPreviewFrame')?.classList.remove('mobile');
+      tplShade?.querySelectorAll('.tpl-device-btn[data-dev]').forEach((b) => b.classList.toggle('active', b.dataset.dev === 'desktop'));
+      tplShade?.classList.add('open');
+    }
+    function closeTplModal() {
+      tplShade?.classList.remove('open');
+      const liveFrame = $('#tplModalLive');
+      if (liveFrame) liveFrame.src = '';
+      $('#tplPreviewFrame')?.classList.remove('has-live');
+      currentModalLive = '';
+    }
+    $('#tplModalClose')?.addEventListener('click', closeTplModal);
+    tplShade?.addEventListener('click', (e) => { if (e.target === tplShade) closeTplModal(); });
+    tplShade?.querySelectorAll('.tpl-device-btn[data-dev]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tplShade.querySelectorAll('.tpl-device-btn[data-dev]').forEach((b) => b.classList.toggle('active', b === btn));
+        $('#tplPreviewFrame')?.classList.toggle('mobile', btn.dataset.dev === 'mobile');
+      });
+    });
+    $('#tplModalOpenNew')?.addEventListener('click', () => {
+      const url = $('#tplModalOpenNew').dataset.url;
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    $('#tplModalClone')?.addEventListener('click', () => {
+      const customization = $('#tplCustomize').value.trim();
+      closeTplModal();
+      $('#webInput').value = currentModalPrompt + (customization ? '\n我的调整要求：' + customization : '');
+      $('#webInput').focus();
+      showToast('已填入同款提示词，点发送即可生成');
+    });
+
+    $('#webGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.tpl-card');
+      if (!card) return;
+      e.preventDefault();
+      openTplModal(card);
+    });
+
+    // 互动分享类卡片：懒加载封面 iframe 真机动效（树顶朝上，与发布页一致）
+    const liveCovers = [];
+    function fitLiveCover(cover) {
+      const iframe = cover?.querySelector('.tpl-cover-live-iframe');
+      if (!iframe) return;
+      const w = cover.clientWidth || 280;
+      iframe.style.transform = `scale(${w / 1280})`;
+    }
+    function bootLiveCover(cover) {
+      if (!cover) return;
+      fitLiveCover(cover);
+      if (cover.dataset.liveBooted === '1') return;
+      const src = cover.dataset.liveSrc;
+      const iframe = cover.querySelector('.tpl-cover-live-iframe');
+      if (!src || !iframe) return;
+      cover.dataset.liveBooted = '1';
+      iframe.src = src;
+      iframe.addEventListener('load', () => { fitLiveCover(cover); cover.classList.add('is-playing'); }, { once: true });
+    }
+    window.addEventListener('resize', () => liveCovers.forEach(fitLiveCover));
+  document.querySelectorAll('.tpl-cover-live[data-live-src]').forEach((cover) => liveCovers.push(cover));
+    const liveIo = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) bootLiveCover(en.target); });
+        }, { rootMargin: '120px 0px', threshold: 0.12 })
+      : null;
+    if (liveIo) {
+      liveCovers.forEach((c) => liveIo.observe(c));
+    } else {
+      liveCovers.forEach(bootLiveCover);
+    }
+    setView(location.hash === '#home' ? 'home' : 'website');
+    liveCovers.forEach(bootLiveCover);
+
+    let menuOpen = false;
+
+    function setMenuOpen(on) {
+      menuOpen = !!on;
+      $('#menuBackdrop')?.classList.toggle('open', menuOpen);
+      $('#menuPanel')?.classList.toggle('open', menuOpen);
+      $('#avaBtn')?.classList.toggle('pulse', !menuOpen);
+    }
+
+    $('#avaBtn')?.addEventListener('click', () => setMenuOpen(!menuOpen));
+    $('#menuBackdrop')?.addEventListener('click', () => setMenuOpen(false));
+    $('#menuSwitch')?.addEventListener('click', () => { setMenuOpen(false); showToast('切换账号（演示）'); });
+    $('#miHidePet')?.addEventListener('click', () => { setMenuOpen(false); showToast('桌宠已隐藏（演示）'); });
+    $('#miSettings')?.addEventListener('click', () => { setMenuOpen(false); showToast('设置（演示）'); });
+  </script>
+<script src="../embedded.js"></script>
+</body>
+</html>

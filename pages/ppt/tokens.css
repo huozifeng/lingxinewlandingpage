@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, "Noto Sans SC", sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --font-serif: "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --background-main: #f8f8f7;
+  --background-nav: #f0f0f0;
+  --background-card: #fff;
+  --background-context: #fafafa;
+  --background-selected: #e1e1e1;
+  --background-hover: #eaeaea;
+  --background-accent: #ebf5fe;
+  --background-disabled: #efefef;
+  --text-primary: #1a1a1a;
+  --text-secondary: #4d4d4d;
+  --text-tertiary: #737373;
+  --text-placeholder: #a6a6a6;
+  --text-accent: #0081f2;
+  --border-main: #e2e2e2;
+  --border-card: #d5d5d4;
+  --border-editor: #e5e7eb;
+  --border-accent: #aad5fb;
+  --shadow-card: 0 1px 2px #0000000d, 0 2px 4px #00000008;
+  --shadow-dock: 0 8px 24px #22242808;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --nav-width: 300px;
+  --nav-rail-width: 76px;
+  --background-nav-rail: #eff0f3;
+  --background-rail-selected: #dfe1e6;
+  --content-width: 962px;
+  --dock-width: 768px;
+  --dock-bottom: 29.5px;
+  --layer-header: 3;
+  --layer-dock: 4;
+  --layer-popover: 10;
+}

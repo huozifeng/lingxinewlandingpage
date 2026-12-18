@@ -1,0 +1,2002 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="lingxi-figma-align" content="ITNNxSG9Awg8ZULoXuKyTg">
+  <title>灵犀网站应用 · 全栈云服务 Demo</title>
+  <script src="assets/figma-align.js"></script>
+
+  <style>
+    :root {
+      --text:#0d0d0d; --t2:rgba(13,13,13,.66); --t3:rgba(13,13,13,.46);
+      --line:rgba(13,13,13,.12); --line2:rgba(13,13,13,.06);
+      --hover:rgba(13,13,13,.06); --blue:#1f69e0; --bg:#f0f0f0;
+      --font:"MiSans","PingFang SC","Microsoft YaHei",sans-serif;
+    }
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden}
+    body{font-family:var(--font);color:var(--text);background:#e8e8e8;font-size:14px}
+    button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+    .app{position:fixed;left:0;top:0;width:1920px;height:1080px;display:grid;grid-template-columns:270px 800px 850px;background:var(--bg);transform-origin:top left;overflow:hidden}
+    .app>.side,.app>.chat,.app>.web{min-height:0;height:100%;overflow:hidden}
+    .side{padding:0 12px 8px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+    .window{height:52px;display:flex;align-items:center;padding:8px;gap:8px}
+    .dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.2)}
+    .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+    .collapse{margin-left:12px;width:28px;height:28px;border-radius:6px;display:grid;place-items:center}
+    .collapse img{width:16px;height:16px}
+    .brand{height:30px;padding:0 8px;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+    .demo-back{position:fixed;top:12px;left:12px;z-index:100;display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;font-size:12px;color:var(--t2);text-decoration:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.08);pointer-events:auto}
+    .demo-back:hover{color:var(--blue);border-color:rgba(31,105,224,.35)}
+    .demo-scenario{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:4px 6px;background:#fff;border:2px solid #e85c4a;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.1);pointer-events:auto}
+    .demo-scenario .scen-label{font-size:12px;color:var(--t3);padding:0 6px 0 4px;white-space:nowrap}
+    .demo-scen{height:32px;padding:0 14px;border-radius:7px;font-size:13px;color:var(--t2);border:1px solid transparent}
+    .demo-scen:hover{background:rgba(13,13,13,.04)}
+    .demo-scen.on{background:#fff5f3;border-color:#e8a99f;color:#b42318;font-weight:600}
+    .pro{padding:1px 6px;border-radius:6px;background:var(--hover);font-size:12px;font-weight:400;color:var(--t3)}
+    .menu{margin-top:8px;display:flex;flex-direction:column;gap:2px}
+    .mi{height:32px;padding:0 8px;display:flex;align-items:center;gap:8px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mi.active{background:var(--hover);font-weight:600}.ico{width:16px;text-align:center;color:#4f5358}
+    .section{height:32px;padding:0 8px;display:flex;align-items:center;color:var(--t3);font-size:13px;font-weight:500;margin-top:10px}
+    .history{font-size:13px}.bottom{margin-top:auto;height:44px;display:flex;align-items:center;gap:14px;padding:0 8px}
+    .ava{width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#e3c1a8,#1e2934);border:2px solid white}
+    .bottom .spacer{flex:1}.credit{font-size:12px}
+    .chat{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0;box-shadow:0 0 8px rgba(0,0,0,.03)}
+    .chat-head{flex-shrink:0;height:64px;padding:12px 20px;display:flex;align-items:flex-start;justify-content:space-between}
+    .chat-title{font-weight:600;line-height:20px}.chat-sub{font-size:10px;color:var(--t3);margin-top:3px}
+    .head-share{height:28px;padding:0 8px;border-radius:999px;font-size:13px;display:flex;align-items:center;gap:5px}
+    .feed{flex:1;min-height:0;overflow:auto;padding:8px 40px 16px}
+    .user{display:flex;justify-content:flex-end;padding:0 0 24px 40px}
+    .bubble{background:var(--hover);border-radius:12px;padding:10px 16px;font-size:16px;line-height:24px}
+    .run{color:var(--t3);font-size:13px;margin-bottom:16px}
+    .answer{font-size:14px;line-height:22px;max-width:700px}
+    .doc{width:440px;height:60px;margin:16px 0;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(134deg,rgba(31,105,224,.08),transparent 46%),#fff;cursor:pointer}
+    .artifact-icon{width:40px;height:40px;border-radius:10px;position:relative;overflow:hidden;flex-shrink:0;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+    .artifact-icon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:rgba(0,0,0,.16);pointer-events:none}
+    .artifact-icon>*{position:relative;z-index:1}
+    .artifact-icon--html{background:linear-gradient(180deg,#9aa3a9 0%,#9aa3a9 64%,#6e767c 64%,#5c646a 100%);color:#fff;font-size:10px;font-weight:600;font-family:ui-monospace,Consolas,monospace}
+    .artifact-icon--web{background:linear-gradient(180deg,#59a3ff 0%,#59a3ff 64%,#2f7de0 64%,#2569c4 100%)}
+    .artifact-icon--web svg{width:22px;height:22px;display:block}
+    .doc-meta{flex:1;min-width:0;line-height:1.25}
+    .doc-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .doc-type{font-size:12px;color:var(--t3);margin-top:3px}
+    .doc-folder-btn{width:28px;height:28px;border:1px solid var(--line);border-radius:999px;display:grid;place-items:center;flex-shrink:0;background:#fff}
+    .doc-folder-btn img{width:16px;height:16px;opacity:.72}
+    .publish-btn{position:relative;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 11px;border:0;border-radius:999px;background:#0d0d0d;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;line-height:1}
+    .publish-btn:hover{background:#1a1a1a}
+    .publish-btn__icon{display:grid;place-items:center;width:16px;height:16px;flex-shrink:0}
+    .publish-btn__icon svg{width:100%;height:100%;display:block}
+    .publish-btn--sm{height:30px;padding:0 14px;font-size:12px}
+    .publish-btn--pending::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--blue);border:1.5px solid #fff}
+    .publish-btn--busy{background:#fff;color:var(--text);border:1px solid var(--line);cursor:wait}
+    .publish-btn--busy:hover{background:#fff}
+    .pub-spin{width:14px;height:14px;border-radius:50%;border:1.6px solid rgba(13,13,13,.16);border-top-color:var(--text);animation:pubSpin .75s linear infinite;flex-shrink:0}
+    @keyframes pubSpin{to{transform:rotate(360deg)}}
+    .pub-popover{
+      position:absolute;top:90px;right:20px;width:368px;padding:18px 20px 16px;
+      background:#fff;border:1px solid var(--line);border-radius:14px;
+      box-shadow:0 12px 32px rgba(13,13,13,.12);display:none;z-index:48;
+    }
+    .pub-popover.show{display:block}
+    .pub-popover .modal-head{margin-bottom:10px}
+    .pub-popover .modal-copy{font-size:13px;line-height:20px;color:var(--t2)}
+    .modal--pub-done{width:420px;padding:28px 28px 24px;text-align:center;position:relative}
+    .modal--pub-done .x{position:absolute;top:16px;right:16px}
+    .pub-done-ico{
+      width:56px;height:56px;margin:0 auto 14px;border-radius:16px;
+      background:#edf4ff;color:var(--blue);display:grid;place-items:center;
+    }
+    .pub-done-title{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--text)}
+    .pub-done-sub{margin:0 0 18px;font-size:13px;line-height:20px;color:var(--t2)}
+    .modal--pub-done .linkbox{margin:0 0 18px;text-align:left;overflow:visible}
+    .linkbox-copy[data-tip]{position:relative}
+    .linkbox-copy[data-tip]::after{
+      content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+      padding:5px 10px;border-radius:6px;background:#3f3f46;color:#fff;font-size:12px;line-height:1.2;
+      white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 4px 12px rgba(0,0,0,.16);z-index:5;
+    }
+    .linkbox-copy[data-tip]::before{
+      content:"";position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);
+      border:5px solid transparent;border-top-color:#3f3f46;border-bottom:0;
+      pointer-events:none;opacity:0;transition:opacity .12s;z-index:5;
+    }
+    .linkbox-copy[data-tip]:hover::after,.linkbox-copy[data-tip]:hover::before,
+    .linkbox-copy[data-tip]:focus-visible::after,.linkbox-copy[data-tip]:focus-visible::before{opacity:1}
+    .modal--pub-done .modal-foot{margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .modal--pub-done .modal-foot button{width:100%;height:38px;border-radius:10px;font-size:13px}
+    .tool-share{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--t2)}
+    .restore-btn{height:30px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;background:#fff}
+    .note{font-size:13px;line-height:21px;margin:10px 0}.actions{display:flex;gap:12px;color:var(--t3);font-size:16px;margin:12px 0 18px}
+    .recs{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+    .rec{padding:6px 12px;background:var(--hover);border-radius:10px;font-size:13px}
+    .step{margin:8px 0;line-height:22px}
+    .agent-user{display:flex;justify-content:flex-end;margin:0 0 14px}.agent-user span{padding:9px 14px;border-radius:12px;background:var(--hover);font-size:14px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spin{display:inline-block;width:14px;height:14px;border:2px solid #d8d8d8;border-top-color:var(--blue);border-radius:50%;vertical-align:-2px;margin-right:7px;animation:spin .8s linear infinite}
+    .input-wrap{flex-shrink:0;height:124px;padding:0 40px 24px;background:#fff}
+    .input{height:100%;min-height:96px;max-height:100px;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;color:var(--t3)}
+    .chat-input{width:100%;flex:1;min-height:44px;max-height:56px;border:0;background:transparent;resize:none;font:inherit;color:var(--text);font-size:14px;line-height:22px;outline:none}
+    .input-bottom{display:flex;align-items:center;gap:10px}.plus{font-size:20px}.mode{padding:5px 9px;background:var(--hover);border-radius:8px;font-size:12px;color:var(--t2)}
+    .input-bottom .grow{flex:1}.send{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+    .ask-card{width:min(100%,700px);margin:14px 0 18px;padding:12px 16px 14px;border:1px solid #ececec;border-radius:12px;background:#fff}
+    .ask-cat{display:flex;align-items:center;gap:6px;font-size:13px;line-height:20px;color:#8c8c8c;padding:0 2px 10px;margin:0 0 12px;border-bottom:1px solid #f0f0f0}
+    .ask-cat svg{flex-shrink:0;color:#b0b0b0}
+    .ask-q{margin:0 2px 8px;font-size:15px;font-weight:600;line-height:22px;color:#1a1a1a}
+    .ask-opt{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0;border:0;border-radius:8px;text-align:left;background:transparent;color:inherit}
+    .ask-opt:hover{background:#f7f7f8}
+    .ask-opt.on{background:#f3f3f4}
+    .ask-key{flex-shrink:0;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#9a9a9a;background:#f2f2f3;line-height:1}
+    .ask-opt.on .ask-key{background:#f2f2f3;color:#9a9a9a;box-shadow:none}
+    .ask-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:2px;line-height:20px}
+    .ask-title{font-size:14px;font-weight:600;color:#1a1a1a}
+    .ask-desc{font-size:13px;font-weight:400;color:#9a9a9a}
+    .ask-remain{flex-shrink:0;margin-left:auto;padding:2px 8px;border-radius:6px;background:#f2f2f3;font-size:12px;line-height:16px;color:#666;font-weight:400;white-space:nowrap}
+    .ask-opt.on .ask-remain{background:#e8e8ea;color:#555}
+    .ask-opt--custom .ask-custom-txt{font-size:14px;color:#b8b8b8}
+    .ask-opt--custom.on .ask-custom-txt{color:#666}
+    .ask-foot{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;padding:0 2px}
+    .ask-skip{height:32px;padding:0 16px;border:1px solid #e5e5e5;border-radius:999px;font-size:13px;color:#333;background:#fff}
+    .ask-skip:hover{background:#fafafa}
+    .ask-done{height:32px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:500;color:#fff;background:var(--blue)}
+    .ask-done:hover{filter:brightness(1.06)}
+    .rec.pill{border-radius:999px;background:#f3f3f4;padding:8px 14px}
+    .web{min-width:0;background:#fff;display:flex;flex-direction:column;position:relative}
+    .tabs{height:52px;background:#f5f5f5;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:4px;position:relative;z-index:30}
+    .tab{height:36px;padding:0 14px;border-radius:8px;display:flex;align-items:center;gap:8px;min-width:160px;color:var(--t2)}
+    .tab.active{background:#fff;color:var(--text)}.tab .tab-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+    .tab .close{margin-left:auto;color:var(--t3)}
+    .tab-icon.artifact-icon{width:16px;height:16px;border-radius:4px;box-shadow:none}
+    .tab-icon.artifact-icon--html{font-size:7px}
+    .tab-icon.artifact-icon--web svg{width:11px;height:11px}
+    .tab[hidden]{display:none}.tab-plus{font-size:19px;padding:8px}.tabs .grow{flex:1}.tab-tools{display:flex;align-items:center;gap:14px;color:var(--t2)}
+    .tab-tool{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--t2)}
+    .tab-tool:hover{background:var(--hover)}
+    .tab-tool svg{width:16px;height:16px;display:block}
+    .reopen-menu{position:absolute;top:46px;left:212px;width:224px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:35;display:none}
+    .reopen-menu.show{display:block}.reopen-title{padding:7px 10px 5px;color:var(--t3);font-size:12px}
+    .reopen-item{width:100%;height:34px;padding:0 10px;border-radius:7px;text-align:left;font-size:13px;display:flex;align-items:center;gap:8px}
+    .reopen-item:hover{background:var(--hover)}
+    .tools{height:52px;padding:8px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px;position:relative;z-index:30;background:#fff}
+    .tools.cloud-mode #toolsNav,.tools.preview-off-mode #toolsNav,
+    .tools.cloud-mode #address,.tools.preview-off-mode #address{display:none}
+    #toolsPublish{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+    .tool{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:#333;flex-shrink:0}.tool:hover{background:var(--hover)}
+    .tool.on{color:#0d0d0d;background:#fff;box-shadow:0 1px 4px rgba(13,13,13,.1)}
+    .tool svg{width:16px;height:16px;display:block}
+    .tool-cluster{display:flex;flex-direction:row;align-items:center;padding:2px;gap:2px;width:max-content;height:30px;box-sizing:border-box;background:rgba(13,13,13,.06);border:1px solid rgba(13,13,13,.06);border-radius:7px;flex-shrink:0;overflow:visible}
+    .tool-cluster .tool{width:26px;height:26px;padding:5px;box-sizing:border-box;border-radius:6px;background:transparent;box-shadow:none;color:#333}
+    .tool-cluster .tool:hover{background:rgba(255,255,255,.45)}
+    .tool-cluster .tool.on{background:#fff;box-shadow:0 1px 4px rgba(13,13,13,.1);color:#0d0d0d}
+    .tool-chip{box-sizing:border-box;width:auto;min-width:83px;height:26px;padding:3px 12px;border-radius:6px;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;font-family:"PingFang SC",sans-serif;font-size:13px;font-weight:400;line-height:20px;color:#0d0d0d;background:transparent;flex:none;flex-shrink:0;white-space:nowrap}
+    .tool-chip:hover{background:rgba(255,255,255,.45)}
+    .tool-cluster .tool-chip.on{background:#fff;box-shadow:0 1px 4px rgba(13,13,13,.1);color:#0d0d0d}
+    .tool-chip svg{width:16px;height:16px;display:block;flex:none;color:#333}
+    .tool-chip-txt{white-space:nowrap}
+    .address{height:32px;flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;color:var(--t3);font-size:12px;display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .address.hidden{display:none}
+    .page{flex:1;min-height:0;overflow:hidden;background:#11111f;position:relative;display:flex;flex-direction:column}
+    .page img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;flex:1;min-height:0}
+    .page.is-off .pv-edit-ui,.page.is-hold .pv-edit-ui{display:none!important}
+    .pv-edit-ui{position:absolute;inset:0;z-index:4;pointer-events:none}
+    .pv-edit-ui>*{pointer-events:auto}
+    .pv-edit-entry{
+      position:absolute;top:14px;left:14px;height:32px;padding:0 14px;border-radius:10px;font-size:13px;color:#333;
+      background:rgba(255,255,255,.96);border:1px solid rgba(13,13,13,.1);box-shadow:0 4px 16px rgba(0,0,0,.12);
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .pv-edit-entry:hover{background:#fff}
+    .page.is-editing .pv-edit-entry{background:rgba(31,105,224,.1);border-color:rgba(31,105,224,.28);color:var(--blue);font-weight:500}
+    .pv-edit-hint{
+      position:absolute;top:14px;right:14px;max-width:min(360px,52%);min-height:32px;padding:0 12px;border-radius:10px;
+      font-size:12px;color:#525252;line-height:32px;background:rgba(255,255,255,.96);
+      border:1px solid rgba(13,13,13,.08);box-shadow:0 4px 16px rgba(0,0,0,.1);display:none;
+    }
+    .page.is-editing .pv-edit-hint{display:block}
+    .pv-pick{position:absolute;border:2px solid var(--blue);border-radius:4px;box-shadow:0 0 0 9999px rgba(0,0,0,.18);pointer-events:none;display:none}
+    .page.is-editing .pv-pick.is-on{display:block}
+    .page.is-off{background:#fff}
+    .page.is-off img{display:none}
+    .page.is-hold{background:#f0f0f1}
+    .page.is-hold img{display:none}
+    .pv-off{display:none}
+    .page.is-off .pv-off{display:flex}
+    .page.is-off #previewIdle{display:none!important}
+    .pv-cloud-ico,.cloud-empty .hifi-empty-cloud{width:48px;height:48px;margin:0;color:#c2c2c2;display:flex;align-items:center;justify-content:center}
+    .pv-cloud-ico svg,.cloud-empty .hifi-empty-cloud svg{width:48px;height:48px;display:block}
+    .pv-stage{flex:1;min-height:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:76px 0;background:#fff;gap:20px}
+    .page.is-off .pv-stage.pv-off{background:#fff}
+    .page.is-hold .pv-stage{display:flex}
+    .pv-illus{width:min(280px,70vw);margin:0 0 28px;user-select:none;pointer-events:none}
+    .pv-illus img{width:100%;height:auto;display:block}
+    .pv-off{gap:20px}
+    .pv-copy{text-align:center;width:240px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .page.is-hold .pv-copy{width:min(400px,80%);gap:10px}
+    .page.is-hold .pv-copy h3{font-size:18px;line-height:26px}
+    .page.is-hold .pv-copy p{font-size:14px;line-height:22px;color:#9a9a9a}
+    .page.is-hold .pv-wake{margin-top:16px;width:auto;min-width:88px}
+    .pv-copy h3{margin:0;font-family:"PingFang SC",sans-serif;font-size:16px;font-weight:600;color:#0d0d0d;line-height:24px}
+    .pv-copy p{margin:0;font-family:"PingFang SC",sans-serif;font-size:13px;font-weight:400;line-height:20px;color:#6b6b6b;text-align:center}
+    .pv-wake{margin-top:0;width:112px;min-width:60px;height:36px;padding:6px 16px;border-radius:8px;background:#1f69e0;color:#f5f5f5;font-family:"PingFang SC",sans-serif;font-size:14px;font-weight:400;line-height:22px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .pv-wake:hover{filter:brightness(1.05)}
+    .pv-wake.busy{background:#c8c8c8;pointer-events:none}
+    .idle-spin{width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:idle-spin .7s linear infinite}
+    @keyframes idle-spin{to{transform:rotate(360deg)}}
+    .shade{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,13,13,.32);z-index:32;pointer-events:auto}.shade.show{display:flex}
+    .modal{position:relative;width:440px;max-width:calc(100% - 32px);padding:22px 24px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 56px rgba(13,13,13,.18);pointer-events:auto}
+    .modal--sm{width:388px;padding:20px 22px 18px}
+    .modal-head{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--text)}
+    .modal-head .x{margin-left:auto;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font-size:18px;color:var(--t3)}
+    .modal-head .x:hover{background:var(--hover);color:var(--text)}
+    .pub-badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:500}
+    .pub-badge i{width:6px;height:6px;border-radius:50%;display:block}
+    .pub-badge.live{background:#eaf7f0;color:#15803d}.pub-badge.live i{background:#22c55e}
+    .pub-badge.draft{background:#f3f4f6;color:var(--t3)}.pub-badge.draft i{background:#9ca3af}
+    .pub-badge.pending{background:#e8f0fe;color:var(--blue)}.pub-badge.pending i{background:var(--blue)}
+    .modal-copy{margin-top:10px;font-size:13px;line-height:20px;color:var(--t2)}
+    .modal-foot{margin-top:20px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+    .modal-foot .spacer{margin-right:auto}
+    .primary{height:36px;min-width:96px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:500}
+    .primary:hover{filter:brightness(1.05)}
+    .secondary{height:36px;min-width:80px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:13px}
+    .secondary:hover{background:var(--hover)}
+    .danger-ghost{height:34px;padding:0 10px;border-radius:8px;color:var(--t3);font-size:13px;font-weight:500}
+    .danger-ghost:hover{background:#fef2f2;color:#dc2626}
+    .danger-btn{height:36px;min-width:88px;padding:0 16px;border-radius:999px;background:#ef4444;color:#fff;font-size:13px;font-weight:500}
+    .danger-btn:hover{background:#dc2626}
+    .linkbox{height:44px;border:1px solid var(--line);border-radius:10px;margin-top:12px;padding:0 8px 0 14px;background:#fafafa;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+    .linkbox span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .linkbox-copy{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--t2);flex-shrink:0}
+    .linkbox-copy:hover{background:rgba(13,13,13,.06);color:var(--text)}
+    .warning{display:flex;gap:6px;align-items:flex-start;color:var(--t2);font-size:13px;line-height:20px;margin-top:12px}
+    .warning::before{content:"⚠";color:var(--blue)}
+    .guide{position:absolute;right:12px;top:96px;width:340px;padding:17px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:none;z-index:25;pointer-events:auto;font-size:13px;line-height:20px}
+    .guide.show{display:block}.guide-head{height:20px;display:flex;align-items:center;font-size:16px;font-weight:600;margin-bottom:10px}
+    .guide-head .x{margin-left:auto;font-size:18px;color:var(--t3)}.guide-copy{color:var(--t2)}
+    .guide-foot{margin-top:12px;display:flex;justify-content:flex-end;gap:8px}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#1f1f1f;color:#fff;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:.2s;z-index:40}.toast.show{opacity:1}
+    .toast-ok{width:16px;height:16px;border-radius:50%;border:1.5px solid #22c55e;color:#22c55e;display:grid;place-items:center;font-size:10px;line-height:1;flex-shrink:0}
+    .doc-tag{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:4px;font-size:11px;line-height:16px;background:rgba(31,105,224,.1);color:var(--blue)}
+    .doc-tag.warn{background:#fff4e5;color:#9a5c00}
+    .canvas-body{flex:1;min-height:0;display:flex;position:relative}
+    .view{display:none;flex:1;min-width:0;min-height:0;height:100%}
+    .view.show{display:flex;flex-direction:column}
+    .source-view{margin:0;padding:20px 24px;flex:1;overflow:auto;background:#0f1117;color:#c9d1d9;font:12px/20px ui-monospace,Consolas,monospace}
+    .source-view .cm{color:#8b949e}
+    .cloud-full{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff}
+    .cloud-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#6b6b6b;padding:76px 0;background:#fff}
+    .cloud-empty .cloud-ico{width:48px;height:48px;margin:0;display:grid;place-items:center;color:#c2c2c2}
+    .cloud-empty .cloud-ico svg{width:48px;height:48px}
+    .cloud-empty h3{margin:0;font-family:"PingFang SC",sans-serif;font-size:16px;color:#0d0d0d;font-weight:600;line-height:24px}
+    .cloud-empty p{margin:0;width:240px;text-align:center;font-family:"PingFang SC",sans-serif;font-size:13px;line-height:20px;color:#6b6b6b}
+    .cloud-empty--full .cloud-empty-lead{margin:0;font-size:13px;line-height:20px;color:#6b6b6b}
+    .cloud-empty--full .cloud-empty-sub{margin:0;font-size:13px;line-height:20px;color:#6b6b6b}
+    .cloud-empty .primary,.pv-copy .pv-wake{width:auto;min-width:112px;height:36px;padding:6px 16px;border-radius:8px;background:#1f69e0;color:#f5f5f5;font-family:"PingFang SC",sans-serif;font-size:14px;font-weight:400;line-height:22px}
+    .cloud-empty--full .cloud-ico{color:#c2c2c2}
+    .cloud-empty--full h3{color:#0d0d0d}
+    .cloud-empty-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+    .cloud-empty .ghost-btn,.pv-copy .ghost-btn{height:36px;min-width:112px;padding:6px 16px;border-radius:8px;border:1px solid rgba(13,13,13,.15);font-family:"PingFang SC",sans-serif;font-size:14px;font-weight:400;line-height:22px;background:#fff;color:#6b6b6b}
+    .pv-copy .cloud-empty-actions{margin-top:12px}
+    .cloud-empty .ghost-btn:hover,.pv-copy .ghost-btn:hover{background:#f7f7f7}
+    .chat-script{margin:0 0 8px;font-size:12px;line-height:18px;color:var(--t3)}
+    .cloud-rail{width:148px;flex-shrink:0;border-right:1px solid var(--line2);padding:10px 8px;background:#fafbfc;display:flex;flex-direction:column;gap:2px}
+    .cloud-rail-item{width:100%;height:34px;padding:0 10px;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2);text-align:left}
+    .cloud-rail-item svg{width:16px;height:16px;flex-shrink:0}
+    .cloud-rail-item.active{background:#fff;color:var(--text);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+    .cloud-grid-wrap{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff}
+    .cloud-grid-bar{height:40px;padding:0 14px;border-bottom:1px solid var(--line2);display:flex;align-items:center;font-size:13px;font-weight:500}
+    .cloud-grid-bar span{margin-left:auto;font-weight:400;color:var(--t3);font-size:12px}
+    .db-toolbar{height:44px;padding:0 12px;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff}
+    .tbl-picker-wrap{position:relative;flex-shrink:0}
+    .tbl-picker{height:32px;max-width:220px;padding:0 10px 0 8px;border-radius:8px;border:1px solid #b8d4f0;background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text)}
+    .tbl-picker:hover{background:#f8fbff}
+    .tbl-picker .tbl-pick-ico{width:16px;height:16px;flex-shrink:0;color:var(--text)}
+    .tbl-picker .tbl-pick-name{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tbl-picker .tbl-pick-chev{font-size:10px;color:var(--t3);margin-left:2px}
+    .tbl-picker-menu{position:absolute;left:0;top:38px;min-width:200px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:22;display:none}
+    .tbl-picker-menu.show{display:block}
+    .tbl-pick-item{width:100%;height:32px;padding:0 10px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2);text-align:left}
+    .tbl-pick-item:hover{background:var(--hover)}
+    .tbl-pick-item.active{background:#eef4ff;color:var(--blue);font-weight:500}
+    .tbl-pick-item .n{font-size:11px;color:var(--t3);font-weight:400}
+    .db-actions{display:flex;align-items:center;gap:4px;position:relative;margin-left:auto}
+    .db-act{height:30px;padding:0 10px;border-radius:8px;font-size:12px;display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:#fff;color:var(--text)}
+    .db-act:hover{background:var(--hover);border-color:var(--line2)}
+    .db-act.primary{border-color:var(--line2);font-weight:500}
+    .db-act-ico{width:14px;height:14px;display:grid;place-items:center;flex-shrink:0;color:var(--t2)}
+    .db-act-ico svg{width:14px;height:14px;display:block}
+    .col-menu{position:absolute;right:0;top:36px;width:240px;padding:6px 6px 8px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:20;display:none}
+    .col-menu.show{display:block}
+    .col-menu-title{padding:6px 10px 8px;font-size:12px;color:var(--t3)}
+    .col-menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;font-size:12px;border-radius:6px}
+    .col-menu-item:hover{background:var(--hover)}
+    .col-menu-note{margin:6px 10px 4px;font-size:11px;line-height:16px;color:var(--t3)}
+    .cloud-grid-scroll{flex:1;overflow:auto}
+    .cloud-table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+    .cloud-table th,.cloud-table td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+    .cloud-table th{color:var(--t3);font-weight:500;background:#f7f9fc;position:sticky;top:0}
+    .cloud-table tr:hover td{background:#fafbfc}
+    .cloud-file-row{display:grid;grid-template-columns:1fr 88px 120px;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:13px}
+    .cloud-file-row.head{color:var(--t3);font-size:12px;background:#f7f9fc}
+    .cloud-file-meta{flex-shrink:0;height:36px;padding:0 14px;display:flex;align-items:center;justify-content:flex-end;border-bottom:1px solid var(--line2);font-size:12px;color:var(--t3);background:#fff}
+    .cloud-foot{padding:8px 14px;font-size:12px;color:var(--t3);border-top:1px solid var(--line2)}
+    .cloud-foot.db-foot{flex-shrink:0;height:40px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#fff;color:var(--t2)}
+    .db-pager{display:flex;align-items:center;gap:4px}
+    .pg-btn,.pg-num{min-width:28px;height:28px;padding:0 6px;border-radius:8px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--t3)}
+    .pg-btn:hover:not(:disabled){background:var(--hover);color:var(--text)}
+    .pg-btn:disabled{opacity:.4;cursor:not-allowed}
+    .pg-num{font-size:12px;font-weight:500;color:var(--text)}
+    .pg-num.on{background:rgba(13,13,13,.06);border-color:transparent}
+    .db-foot-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2)}
+    .db-foot-meta .sep{color:var(--t3)}
+    .pg-size-wrap{position:relative;display:inline-flex;align-items:center}
+    .pg-size-select{height:28px;min-width:52px;padding:0 22px 0 10px;border-radius:8px;border:1px solid var(--line2);background:#fff;font:inherit;font-size:12px;color:var(--text);cursor:pointer;appearance:none}
+    .pg-size-wrap::after{content:"⌄";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--t3);pointer-events:none}
+    .cloud-table .cb-col{width:40px;padding:8px 10px;text-align:center}
+    .cloud-table input[type=checkbox]{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
+    .cloud-table tr.sel td{background:#eef4ff!important}
+    .cloud-table tr.editing td{border-bottom-color:#c5d9f5}
+    .db-cell-inp{width:100%;min-width:72px;height:28px;padding:0 8px;border:1px solid #b8d4f0;border-radius:6px;font:inherit;font-size:12px;background:#fff}
+    .db-cell-inp:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(31,105,224,.15)}
+    .db-sel-bar{flex-shrink:0;min-height:44px;padding:0 14px;border-top:1px solid var(--line2);background:#f7f9fc;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+    .db-sel-bar .left{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:500}
+    .db-sel-bar .left input{accent-color:var(--blue)}
+    .db-sel-actions{display:flex;align-items:center;gap:8px}
+    .db-sel-del{height:32px;padding:0 12px;border-radius:8px;border:1px solid #f5c4c4;background:#fff;color:#c4564a;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+    .db-sel-del:hover{background:#fff5f5}
+    .db-sel-exit{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:12px}
+    .db-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(13,13,13,.35)}
+    .db-overlay.show{display:flex}
+    .db-insert-modal{width:min(520px,calc(100vw - 48px));max-height:min(560px,85vh);background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden}
+    .db-modal-head{flex-shrink:0;height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;border-bottom:1px solid var(--line2)}
+    .db-modal-head .x{font-size:20px;color:var(--t3);width:32px;height:32px;border-radius:6px}
+    .db-modal-head .x:hover{background:var(--hover)}
+    .db-modal-body{flex:1;overflow:auto;padding:8px 16px 12px}
+    .db-field{padding:12px 0;border-bottom:1px solid var(--line2)}
+    .db-field:last-child{border-bottom:0}
+    .db-field label{display:block;font-size:12px;color:var(--t3);margin-bottom:6px}
+    .db-field label b{font-weight:500;color:var(--text);margin-right:6px}
+    .db-field input{width:100%;height:36px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;font:inherit;font-size:13px}
+    .db-field input::placeholder{color:#b0b0b0}
+    .db-field input:focus{outline:none;border-color:var(--blue)}
+    .db-modal-foot{flex-shrink:0;padding:12px 16px 16px;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--line2)}
+    .db-modal-cancel{height:36px;padding:0 16px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:13px}
+    .db-modal-save{height:36px;padding:0 20px;border-radius:8px;border:0;background:#1a2b3d;color:#fff;font-size:13px;font-weight:500}
+    .db-modal-save:hover{filter:brightness(1.05)}
+    .win-save{width:min(640px,calc(100vw - 32px));background:#fff;border:1px solid #bcc3cc;border-radius:8px;box-shadow:0 24px 64px rgba(0,0,0,.22);overflow:hidden;font-size:12px;color:#1f1f1f}
+    .win-titlebar{height:40px;padding:0 8px 0 12px;display:flex;align-items:center;gap:8px;background:linear-gradient(#f9fafb,#eef1f4);border-bottom:1px solid #d5dae0}
+    .win-titlebar .win-ico{width:18px;height:18px;border-radius:4px;background:linear-gradient(145deg,#59a3ff,#2569c4);display:grid;place-items:center;flex-shrink:0}
+    .win-titlebar .win-ico svg{width:12px;height:12px;display:block}
+    .win-titlebar .t{flex:1;font-size:12px}
+    .win-titlebar .win-x{width:36px;height:28px;border-radius:4px;font-size:14px;color:#666}
+    .win-titlebar .win-x:hover{background:#e81123;color:#fff}
+    .win-toolbar{height:36px;padding:0 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e8eaed;color:#444}
+    .win-path{flex:1;height:28px;padding:0 8px;border:1px solid #d0d4da;border-radius:4px;display:flex;align-items:center;gap:4px;background:#fff;font-size:12px;color:#333}
+    .win-body{display:grid;grid-template-columns:140px 1fr;min-height:220px;border-bottom:1px solid #e8eaed}
+    .win-side{padding:8px;border-right:1px solid #e8eaed;background:#f8f9fb;font-size:12px;color:#444;line-height:28px}
+    .win-side div{padding:0 8px;border-radius:4px}
+    .win-side div.on{background:#e5efff;color:#1f69e0}
+    .win-files{padding:12px;font-size:12px;color:#888}
+    .win-form{padding:12px 14px 14px;background:#f3f4f6}
+    .win-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .win-row label{width:72px;text-align:right;color:#444;flex-shrink:0}
+    .win-row input,.win-row select{flex:1;height:28px;border:1px solid #d0d4da;border-radius:4px;padding:0 8px;font:inherit;font-size:12px;background:#fff}
+    .win-row select{flex:0 0 160px}
+    .win-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 14px;background:#f3f4f6;border-top:1px solid #e0e3e7}
+    .win-btn{min-width:88px;height:30px;padding:0 14px;border-radius:4px;border:1px solid #d0d4da;background:linear-gradient(#fff,#f0f1f3);font-size:12px}
+    .win-btn.primary{border-color:#0078d4;background:linear-gradient(#4ca3f7,#1f86e0);color:#fff}
+    .modal-cloud-note{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f7f9fc;font-size:12px;line-height:18px;color:var(--t2)}
+    .dash{flex:1;min-height:0;overflow:auto;padding:18px 20px;background:#fff}
+    .dash h3{margin:0 0 12px;font-size:15px}
+    .dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    .kpi{border:1px solid var(--line2);border-radius:10px;padding:14px 16px;background:#f7fafc}
+    .kpi .l{font-size:12px;color:var(--t3)}.kpi .v{font-size:26px;font-weight:600;margin-top:6px;letter-spacing:-.02em}
+    .dash-pills{display:flex;gap:6px;margin:0 0 12px}
+    .dash-pills button{height:26px;padding:0 10px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#fff;color:var(--t2)}
+    .dash-pills button.on{background:#eef4ff;border-color:transparent;color:var(--blue)}
+    .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+    .stat{border:1px solid var(--line2);border-radius:10px;padding:12px}
+    .stat .l{font-size:12px;color:var(--t3)}.stat .v{font-size:20px;font-weight:600;margin-top:4px}
+    .stat .d{font-size:11px;color:#c4564a;margin-top:4px}
+    .chart{height:88px;margin:4px 0 16px;position:relative;background:linear-gradient(#f7fafc,#fff)}
+    .chart svg{width:100%;height:100%;display:block}
+    .visit-card{border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin-bottom:24px}
+    .visit-head,.visit-row{display:grid;grid-template-columns:1.4fr .8fr 1fr;padding:12px 16px;align-items:center;font-size:13px}
+    .visit-head{background:#f7f9fc;color:var(--t3);font-size:12px}
+    .visit-row{border-top:1px solid var(--line2)}
+    .visit-user{display:flex;align-items:center;gap:8px}
+    .visit-user .ava{width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#e3c1a8,#1e2934);border:2px solid #fff}
+    .auth-list{flex:1;overflow:auto;padding:8px 8px 16px}
+    .auth-row{width:100%;display:flex;align-items:center;gap:16px;padding:16px 12px;border-bottom:1px solid var(--line2);text-align:left}
+    .auth-row .meta{flex:1;min-width:0}
+    .auth-row .t{font-size:14px;font-weight:600}.auth-row .d{font-size:12px;color:var(--t3);margin-top:4px}
+    .auth-tag{height:24px;padding:0 10px;border-radius:6px;font-size:12px;background:#eef4ff;color:var(--blue)}
+    .auth-tag.off{background:var(--hover);color:var(--t3)}
+    .auth-row .chev{color:var(--t3)}
+    .cloud-banner{flex-shrink:0;min-height:44px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--line2);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cloud-banner-title{font-size:14px;font-weight:600;color:var(--text)}
+    .cloud-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .cloud-manage-link{height:28px;padding:0 10px;border-radius:7px;font-size:12px;color:var(--t2);border:1px solid var(--line)}
+    .cloud-manage-link:hover{background:var(--hover);color:var(--text)}
+    .quota-free{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;background:#1f69e0;color:#fff;font-size:11px;font-weight:500;margin-left:6px;vertical-align:1px}
+    .quota-wrap{position:relative;flex-shrink:0}
+    .quota-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px 0 9px;border-radius:8px;border:1px solid #c8dcff;background:#eef4ff;font-size:13px;color:#1a1a1a}
+    .quota-chip:hover{background:#e4eeff;border-color:#93baf8}
+    .quota-chip.open{border-color:#93baf8;box-shadow:0 2px 8px rgba(31,105,224,.12)}
+    .quota-chip strong{font-weight:600;color:var(--text)}
+    .quota-ring{width:16px;height:16px;flex-shrink:0;display:grid;place-items:center}
+    .quota-ring svg{width:16px;height:16px;display:block}
+    .quota-chev{font-size:10px;color:var(--t3);margin-left:2px;transition:transform .15s}
+    .quota-chip.open .quota-chev{transform:rotate(180deg)}
+    .quota-panel{position:absolute;right:0;top:calc(100% + 8px);width:320px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);z-index:30;display:none;text-align:left}
+    .quota-panel.show{display:block}
+    .quota-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+    .quota-panel-head h4{margin:0;font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center}
+    .quota-panel-head .pct{font-size:13px;font-weight:600;color:#1f69e0;white-space:nowrap}
+    .quota-panel-desc{margin:0 0 12px;font-size:12px;line-height:18px;color:var(--t3)}
+    .quota-bar{height:6px;border-radius:999px;background:#e8f0fe;overflow:hidden;margin-bottom:14px}
+    .quota-bar-fill{height:100%;min-width:16px;border-radius:999px;background:#1f69e0}
+    .quota-breakdown{padding-bottom:12px;border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:8px}
+    .quota-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t2)}
+    .quota-row span{display:inline-flex;align-items:center;gap:8px}
+    .quota-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+    .quota-dot.db{background:#1f69e0}.quota-dot.st{background:#22b8cf}.quota-dot.fn{background:#12b886}.quota-dot.ot{background:#845ef7}
+    .quota-row b{font-weight:500;color:var(--text)}
+    .quota-foot{margin-top:12px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--t3)}
+    .quota-foot a{color:var(--blue);text-decoration:none;font-weight:500}
+    .quota-foot a:hover{text-decoration:underline}
+    .auth-detail{padding:16px 28px 28px;max-width:640px}
+    .auth-back{height:28px;padding:0 0 12px;font-size:13px;color:var(--t2);display:inline-flex;align-items:center;gap:4px}
+    .auth-detail h3{margin:0;font-size:18px;font-weight:600}
+    .auth-detail .sub{margin:6px 0 16px;font-size:13px;color:var(--t3)}
+    .auth-switch-card{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:12px;background:#e8f4ff;border:1px solid #cfe3ff}
+    .auth-switch-card .meta{flex:1}.auth-switch-card .t{font-size:14px;font-weight:600}.auth-switch-card .d{font-size:12px;color:var(--t2);margin-top:4px}
+    .switch{width:40px;height:22px;border-radius:999px;background:#c5c5c5;position:relative;flex-shrink:0;border:0}
+    .switch::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+    .switch.on{background:var(--blue)}.switch.on::after{left:20px}
+    .auth-detail-foot{display:flex;gap:12px;margin-top:24px}
+    .auth-detail-foot button{flex:1;height:40px;border-radius:10px;font-size:14px}
+    .auth-detail-foot .ghost{border:1px solid var(--line);background:#fff}
+    .auth-detail-foot .save{border:1px solid var(--blue);color:var(--blue);background:#fff}
+    .auth-crumb{font-size:13px;color:var(--t3);margin-bottom:16px}
+    .auth-crumb b{color:var(--text);font-weight:500}
+  .auth-setting{display:flex;align-items:flex-start;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line2)}
+    .auth-setting .meta{flex:1;min-width:0}
+    .auth-setting .t{font-size:14px;font-weight:600;line-height:20px}
+    .auth-setting .d{font-size:12px;color:var(--t3);margin-top:4px;line-height:18px}
+    .auth-select{height:32px;min-width:120px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;color:var(--text)}
+    .session-pills{display:flex;gap:8px;margin-top:12px}
+    .session-pills button{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);font-size:12px;background:#fff}
+    .session-pills button.on{border-color:var(--blue);color:var(--blue);background:rgba(31,105,224,.08)}
+  </style>
+<link rel="stylesheet" href="../embedded.css">
+</head>
+<body>
+<a class="demo-back" href="demos.html">← 返回 Demo 入口</a>
+<div class="demo-scenario" id="demoScenario" role="tablist" aria-label="演示场景">
+  <span class="scen-label">名额</span>
+  <button type="button" class="demo-scen on" data-preset="available" id="scenAvailable">未满</button>
+  <button type="button" class="demo-scen" data-preset="full" id="scenFull">满了</button>
+  <span class="scen-label">预览</span>
+  <button type="button" class="demo-scen" data-preset="idle" id="scenIdle">闲置暂停</button>
+</div>
+<main class="app">
+  <aside class="side">
+    <div class="window"><i class="dot r"></i><i class="dot y"></i><i class="dot g"></i><button class="collapse"><img src="assets/panel-left.svg" alt=""></button></div>
+    <div class="brand">灵犀 <span class="pro">专业版</span></div>
+    <nav class="menu">
+      <div class="mi active"><img src="assets/message-plus.svg" width="16" alt="">新任务</div>
+      <div class="mi"><span class="ico">ϟ</span>技能</div><div class="mi"><span class="ico">◴</span>定时任务</div>
+      <div class="mi"><span class="ico">⌁</span>频道</div><div class="mi"><span class="ico">▧</span>文档空间</div>
+      <div class="section">项目</div>
+      <div class="mi history"><span class="ico">🌐</span>报名信息收集 · 应用</div>
+      <div class="mi history"><span class="ico">□</span>移动端Demo尝试</div>
+      <div class="section">群聊</div><div class="mi history">灵犀技能列表表工作场景推荐说明</div>
+      <div class="section">历史任务</div>
+      <div class="mi history">写一份小米YU7 和特斯拉 Mode...</div>
+    </nav>
+    <div class="bottom"><i class="ava"></i><span class="spacer"></span><span>♙</span><span>♧</span><span class="credit">⌁ 1500</span></div>
+  </aside>
+
+  <section class="chat">
+    <header class="chat-head"><div><div class="chat-title">报名信息收集网站应用</div><div class="chat-sub">全栈 Demo · 浏览页面不依赖云服务</div></div><button class="head-share">⇧ 分享</button></header>
+    <div class="feed" id="feed">
+      <div class="user"><div class="bubble">生成带云数据库的报名信息收集网站应用</div></div>
+      <div class="run">已创建网站应用项目，默认使用演示数据</div>
+      <div class="answer">已生成可分享的网站应用。发布网站不限制数量；需要保存真实报名数据时，点工具栏「云服务」启用数据库和文件存储。</div>
+      <div class="doc" id="htmlArtifactCard">
+        <div class="artifact-icon artifact-icon--html">&lt;/&gt;</div>
+        <div class="doc-meta"><div class="doc-name">报名页草稿</div><div class="doc-type">html</div></div>
+        <button type="button" class="doc-folder-btn" id="openHtmlFolder"><img src="assets/folder-closed.svg" alt=""></button>
+      </div>
+      <div class="doc" id="generatedAppCard">
+        <div class="artifact-icon artifact-icon--web" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="3.2" ry="8.5" stroke="white" stroke-width="1.2"/><path d="M4.5 9.5h15M4.5 14.5h15" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="doc-meta"><div class="doc-name">报名信息收集 · 应用</div><div class="doc-type doc-type--dynamic"></div></div>
+        <button type="button" class="publish-btn publish-btn--sm" id="publishFromCard" data-publish-action>发布</button>
+      </div>
+      <div class="answer">数据库支持 <strong>插入行弹窗</strong>、<strong>勾选批量删除</strong>、<strong>点行内联编辑</strong>、<strong>导出另存为</strong>（演示本地下载）。「列」仅控制显示。</div>
+      <div class="note" id="quotaDemoNote">试用路径：右侧「云服务」→ 数据库；或点下方推荐直达 · 身份认证含金山 / 手机 / 微信</div>
+      <p class="chat-script" id="agentScriptHint" hidden>满额时可发：「帮我启用云服务」「报名数据要落库」→ Agent 短答 + 下方 Ask</p>
+      <div class="recs" id="demoRecs">
+        <button class="rec pill" id="recEnableCloud">帮我启用云服务</button>
+        <button class="rec pill" id="recAgentFullChat" hidden>演示：用户说「帮我启用云服务」　›</button>
+        <button class="rec" id="recAgentFullDb" hidden>演示：用户说「报名要落库」　›</button>
+        <button class="rec" id="recManageCloud">管理云服务应用　›</button>
+        <button class="rec" id="recUpgradeCloud" hidden>升级套餐　›</button>
+        <button class="rec" id="recCloudLimit">演示：切到名额已满态　›</button>
+        <button class="rec" id="recDbDemo">演示：数据库顶栏（添加 / 列 / 刷新 / 导出）　›</button>
+        <button class="rec" id="recSchema">新建一张 waitlist 表，字段 name / email　›</button>
+        <button class="rec" id="recUi">把首页标题改成 Nova · 云报名　›</button>
+      </div>
+      <div id="chatTail"></div>
+    </div>
+    <div class="input-wrap"><div class="input"><textarea id="chatInput" class="chat-input" rows="2" placeholder="改页面走更新发布；建表请说明字段并确认执行"></textarea><div class="input-bottom"><span class="plus">＋</span><span class="mode">⚙ 专家模式：开</span><span class="grow"></span><span>Pro 模式⌄</span><button type="button" class="send" id="chatSend">●</button></div></div></div>
+  </section>
+
+  <section class="web">
+    <div class="tabs">
+      <button class="tab active" id="appTab"><span class="tab-icon artifact-icon artifact-icon--web"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="3.2" ry="8.5" stroke="white" stroke-width="1.2"/><path d="M4.5 9.5h15M4.5 14.5h15" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg></span><span class="tab-label">index.html</span><span class="close" id="closeApp">×</span></button>
+      <button class="tab" id="htmlTab"><span class="tab-icon artifact-icon artifact-icon--html">&lt;/&gt;</span><span class="tab-label">style.css</span><span class="close" id="closeHtml">×</span></button>
+      <button class="tab-plus" id="tabPlus">＋</button><span class="grow"></span>
+      <div class="tab-tools">
+        <button type="button" class="tab-tool" title="弹出预览" aria-label="弹出预览"><svg viewBox="0 0 16 16" fill="none"><path d="M9 2.5h4.5V7M13.5 2.5 8 8M7 3.5H3.5a1 1 0 0 0-1 1V12a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="tab-tool" title="侧边栏" aria-label="侧边栏"><svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="11" height="9" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M10 3.5v9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
+    </div>
+    <div class="reopen-menu" id="reopenMenu"></div>
+    <div class="tools" id="toolsBar">
+      <span class="tools-extra" id="toolsNav"><button class="tool">←</button><button class="tool">→</button><button class="tool" id="refresh">↻</button></span>
+      <div class="tool-cluster" id="viewCluster">
+        <button class="tool" id="togglePreview" title="预览">
+          <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1"/><ellipse cx="8" cy="8" rx="2.1" ry="5.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 6.5h11M2.5 9.5h11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="tool" id="toggleDash" title="仪表盘">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 12.5 5.5 8.5 8.5 10.5 14 5.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 13.5h12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="tool-chip on" id="toggleCloud" title="云服务">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4.2 11.3h8.3A2.55 2.55 0 0 0 13 6.3a3.3 3.3 0 0 0-6.25-.85A2.4 2.4 0 0 0 4.2 11.3Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+          <span class="tool-chip-txt">云服务</span>
+        </button>
+        <button type="button" class="tool" id="toggleLayout" title="组件">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="1.8" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><rect x="9" y="1.8" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><rect x="1.8" y="9" width="5.2" height="5.2" rx=".8" stroke="currentColor" stroke-width="1"/><path d="M11.4 11.4h2.4v2.4M13.8 9v4.8H9" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="tool" id="toggleTerminal" title="终端">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="10" rx="1.6" stroke="currentColor" stroke-width="1"/><path d="M5 6.2 6.6 7.8 5 9.4M7.8 9.4h3" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="address tools-extra" id="address">https://lingxi.wps.cn/app/preview/example</div>
+      <span class="tools-extra" id="toolsPublish">
+      <button type="button" class="tool" id="toolHistory" title="发布记录" aria-label="发布记录">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 8V5.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M8 8h2.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="publish-btn" id="share" title="发布"></button>
+      <button class="tool">···</button>
+      </span>
+    </div>
+    <div class="canvas-body">
+      <div class="view show" id="viewPreview">
+        <!-- 对齐 Figma 695:119598 预览区空态（转换中/休眠共用壳，文案按状态切换） -->
+        <div class="page" id="previewPage">
+          <img src="assets/preview-nova.png" alt="应用预览" id="previewImg">
+          <div class="pv-edit-ui" id="pvEditUi" hidden>
+            <button type="button" class="pv-edit-entry" id="previewEditToggle" aria-pressed="false">
+              <span id="previewEditLabel">编辑</span>
+            </button>
+            <div class="pv-edit-hint" id="previewEditHint">点选页面元素，或在左侧对话里说明要改什么</div>
+            <div class="pv-pick" id="previewPick" style="left:18%;top:22%;width:28%;height:12%"></div>
+          </div>
+          <div class="pv-stage pv-off" id="previewNotStarted">
+            <div class="pv-cloud-ico" aria-hidden="true"></div>
+            <div class="pv-copy">
+              <h3>云服务未启用</h3>
+              <p>启用后可使用云数据库、文件存储、用户认证、服务端接口和自动化任务</p>
+              <button type="button" class="pv-wake" id="enablePreviewCloud">启用云服务</button>
+            </div>
+          </div>
+          <div class="pv-stage" id="previewIdle" aria-live="polite">
+            <div class="pv-illus" aria-hidden="true">
+              <img src="assets/preview-idle-illus.png" alt="" width="280" height="200">
+            </div>
+            <div class="pv-copy">
+              <h3 id="idleTitle">预览运行环境已休眠</h3>
+              <p id="idleSub">长时间无操作已自动休眠（约 15 分钟），以节省云资源。点击「唤醒」继续预览；已发布链接不受影响。</p>
+              <button type="button" class="pv-wake" id="idleWake">唤醒</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="view" id="viewSource"><pre class="source-view"><span class="cm">&lt;!-- 前端源码 · 与云服务是否开通无关 --&gt;</span>
+&lt;h1&gt;报名信息收集&lt;/h1&gt;
+&lt;form data-store="demo"&gt;
+  &lt;input name="name" placeholder="姓名" /&gt;
+  &lt;input name="phone" placeholder="手机" /&gt;
+  &lt;button&gt;提交&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+      <div class="view" id="viewDash">
+        <div class="dash">
+          <h3>数据总览</h3>
+          <div class="dash-kpis">
+            <div class="kpi"><div class="l">总用户数</div><div class="v">1</div></div>
+            <div class="kpi"><div class="l">总页面访问次数</div><div class="v">3</div></div>
+          </div>
+          <h3>访问分析</h3>
+          <div class="dash-pills"><button class="on" type="button">近 7 天</button><button type="button">近 30 天</button><button type="button">近 90 天</button></div>
+          <div class="stat-row">
+            <div class="stat"><div class="l">用户数</div><div class="v">1</div><div class="d">环比 ▲ 1</div></div>
+            <div class="stat"><div class="l">新增用户数</div><div class="v">1</div><div class="d">环比 ▲ 1</div></div>
+            <div class="stat"><div class="l">页面访问数</div><div class="v">3</div><div class="d">环比 ▲ 3</div></div>
+          </div>
+          <h3>用户访问趋势</h3>
+          <div class="chart"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 30 C80 28,120 40,200 36 S320 90,400 88" fill="none" stroke="#59a3ff" stroke-width="2"/><path d="M0 40 C80 42,140 70,220 78 S320 100,400 102" fill="none" stroke="#3ecf8e" stroke-width="2"/></svg></div>
+          <h3>页面访问趋势</h3>
+          <div class="chart"><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 70 C120 68,200 50,400 28" fill="none" stroke="#59a3ff" stroke-width="2"/></svg></div>
+          <h3>访问记录</h3>
+          <div class="visit-card">
+            <div class="visit-head"><span>用户</span><span>访问次数</span><span>最近访问</span></div>
+            <div class="visit-row">
+              <div class="visit-user"><i class="ava"></i>向欣琰</div>
+              <span>3</span>
+              <span>11-12 10:18</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="view" id="viewCloud">
+        <div class="cloud-full" id="cloudFull"></div>
+      </div>
+    </div>
+
+    <div class="pub-popover" id="pubPopover" role="dialog" aria-labelledby="pubModalTitle">
+      <div class="modal-head">
+        <span id="pubModalTitle">发布网站</span>
+        <span class="pub-badge live" id="pubBadge"><i></i>已发布</span>
+        <button type="button" class="x" id="pubPopClose" aria-label="关闭">×</button>
+      </div>
+      <div id="shareContent"></div>
+    </div>
+    <div class="shade" id="pubDoneModal">
+      <div class="modal modal--pub-done" role="dialog" aria-modal="true" aria-labelledby="pubDoneTitle">
+        <button type="button" class="x close-modal" aria-label="关闭">×</button>
+        <div class="pub-done-ico" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="4.5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><path d="M9.2 13.8l1.9 1.9 3.7-3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="pub-done-title" id="pubDoneTitle">网站已发布</h3>
+        <p class="pub-done-sub">发布后，任何获得链接的人均可查看网站</p>
+        <div class="linkbox">
+          <span id="pubDoneUrl">https://publish.lingxispace.cn/apps/TvFZS9...</span>
+          <button type="button" class="linkbox-copy" id="pubDoneStopIco" data-tip="停止发布" aria-label="停止发布"></button>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="secondary" id="pubDoneOpen">打开网站</button>
+          <button type="button" class="primary" id="pubDoneCopy">复制链接</button>
+        </div>
+      </div>
+    </div>
+    <div class="shade" id="unpublishModal">
+      <div class="modal modal--sm" role="dialog" aria-modal="true" aria-labelledby="unpubTitle">
+        <div class="modal-head">
+          <span id="unpubTitle">停止发布网站</span>
+          <button type="button" class="x" id="unpubClose" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-copy">停止发布后，公开链接将立即失效，他人无法再访问。应用及云服务数据会保留，可随时重新发布。</div>
+        <div class="modal-foot">
+          <button type="button" class="secondary" id="unpubCancel">取消</button>
+          <button type="button" class="danger-btn" id="unpubConfirm">停止发布</button>
+        </div>
+      </div>
+    </div>
+    <div class="guide" id="guide">
+      <div class="guide-head">分享网站 <button type="button" class="x" id="closeGuide">×</button></div>
+      <div class="guide-copy">此页面已升级为网站，请前往应用获取分享链接</div>
+      <div class="guide-foot"><button type="button" class="secondary" id="dismiss">知道了</button><button type="button" class="primary" id="goApp">前往应用分享</button></div>
+    </div>
+  </section>
+</main>
+<div class="db-overlay" id="dbInsertOverlay" aria-hidden="true">
+  <div class="db-insert-modal" role="dialog" aria-labelledby="dbInsertTitle">
+    <div class="db-modal-head"><span id="dbInsertTitle">插入行</span><button type="button" class="x" id="dbInsertClose" aria-label="关闭">×</button></div>
+    <div class="db-modal-body" id="dbInsertFields"></div>
+    <div class="db-modal-foot">
+      <button type="button" class="db-modal-cancel" id="dbInsertCancel">取消</button>
+      <button type="button" class="db-modal-save" id="dbInsertSave">保存</button>
+    </div>
+  </div>
+</div>
+<div class="db-overlay" id="dbExportOverlay" aria-hidden="true">
+  <div class="win-save" role="dialog" aria-label="导出文件">
+    <div class="win-titlebar">
+      <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="white" stroke-width="1.4"/><ellipse cx="12" cy="12" rx="2.8" ry="7" stroke="white" stroke-width="1.2"/></svg></span>
+      <span class="t">另存为</span>
+      <button type="button" class="win-x" id="dbExportClose" aria-label="关闭">×</button>
+    </div>
+    <div class="win-toolbar"><span style="opacity:.7">组织</span><span style="opacity:.7">新建文件夹</span></div>
+    <div class="win-body">
+      <div class="win-side">
+        <div class="on">桌面</div>
+        <div>文档</div>
+        <div>下载</div>
+      </div>
+      <div class="win-files">此电脑 · 演示目录（不会真实写入磁盘）</div>
+    </div>
+    <div class="win-form">
+      <div class="win-row"><label>文件名</label><input type="text" id="dbExportName" autocomplete="off"></div>
+      <div class="win-row"><label>保存类型</label><select id="dbExportType"><option value="xls">XLS 工作表 (*.xls)</option><option value="csv">CSV (*.csv)</option></select></div>
+    </div>
+    <div class="win-actions">
+      <button type="button" class="win-btn" id="dbExportCancel">取消</button>
+      <button type="button" class="win-btn primary" id="dbExportSave">保存</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const $=s=>document.querySelector(s);
+  const state={
+    upgraded:true,published:true,linkGenerated:true,unsynced:false,editSimulated:false,
+    tab:'app',htmlOpen:true,appOpen:true,
+    canvas:'preview',previewRuntime:'live',previewEditing:false,cloudEnabled:false,cloudNav:'db',activeTable:'registrations',
+    cloudAppUsed:2,cloudAppLimit:3,demoQuotaPreset:'available',
+    extraTable:false,schemaAsked:false,cloudAsked:false,dbStore:null,dbSel:{},dbEditingRid:null,
+    dbModalTable:null,dbExportTable:null,
+    auth:{kso:true,phone:false,wechat:false},
+    authScreen:'list',
+    authKsoSession:'auto',authPhoneSms:'平台默认',cloudQuotaPct:0.6,
+    quotaUsed:157.34,quotaTotal:25000,quotaDaysLeft:29,
+    quotaBreakdown:{db:0.6,store:0,api:0,other:0},
+    dbColVisible:{},colMenuOpen:false,tablePickerOpen:false,quotaPanelOpen:false,dbPage:1,dbPageSize:50,
+    authDraft:{kso:{on:true,session:'auto'},phone:{on:false,sms:'平台默认'},wechat:{on:false}}
+  };
+  const GLOBE_SVG='<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="white" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="3.2" ry="8.5" stroke="white" stroke-width="1.2"/><path d="M4.5 9.5h15M4.5 14.5h15" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>';
+  const TAB_ICON_HTML='<span class="tab-icon artifact-icon artifact-icon--html">&lt;/&gt;</span>';
+  const TAB_ICON_APP=`<span class="tab-icon artifact-icon artifact-icon--web">${GLOBE_SVG}</span>`;
+  const PUBLISH_BTN_ICON=`<span class="publish-btn__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.15"/><ellipse cx="8" cy="8" rx="2.1" ry="5.5" stroke="currentColor" stroke-width="1.05"/><path d="M2.5 6.2h11M2.5 9.8h11" stroke="currentColor" stroke-width="1.05" stroke-linecap="round"/></svg></span>`;
+
+  function artifactDocTypeHtml(){
+    return state.cloudEnabled
+      ? '含云数据库 <span class="doc-tag">已开通云服务</span>'
+      : '含云数据库 <span class="doc-tag warn">演示数据</span>';
+  }
+  function shareCloudNoteHtml(){
+    if(!state.cloudEnabled) return '<div class="modal-cloud-note">访客打开链接看到的是演示数据，刷新后可能重置；开通云服务后链接对应同一套云端数据。未开通也可浏览网站</div>';
+    return '<div class="modal-cloud-note">访客提交的数据将写入你的云数据库，可在云服务中查看</div>';
+  }
+  let toastTimer=null;
+  function toast(t,ok=true){
+    const el=$('#toast');
+    el.innerHTML=(ok?'<span class="toast-ok">✓</span>':'')+`<span>${t}</span>`;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.classList.remove('show'),2000);
+  }
+  function scrollFeed(){const f=$('#feed');f.scrollTop=f.scrollHeight}
+  function hideAll(){
+    document.querySelectorAll('.shade').forEach(x=>x.classList.remove('show'));
+    $('#pubPopover')?.classList.remove('show');
+  }
+  function closeGuide(){$('#guide').classList.remove('show')}
+  function dismissTabPanelOverlays(){hideAll();closeGuide()}
+  function cloudSlotsFull(){return !state.cloudEnabled&&state.cloudAppUsed>=state.cloudAppLimit}
+  function enableCloudService(){
+    if(cloudSlotsFull()){showCloudLimitAsk({userLine:'帮我启用云服务'});return}
+    state.cloudAppUsed=Math.min(state.cloudAppLimit,state.cloudAppUsed+1);
+    state.cloudEnabled=true;state.canvas='cloud';state.cloudNav='db';state.activeTable='registrations';
+    refreshCanvas();
+    updateDemoQuotaUI();
+    toast('云服务已启用，已打开数据库');
+  }
+  const SVG_CLOUD_EMPTY=`<svg viewBox="0 0 48 48" fill="none"><path d="M7 33.2h31.5A9.6 9.6 0 0 0 40 14.8a12.5 12.5 0 0 0-23.6-3.2A9 9 0 0 0 7 33.2Z" stroke="#C2C2C2" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+  function mountCloudEmptyIcon(root){
+    root?.querySelectorAll('.hifi-empty-cloud,.pv-cloud-ico').forEach(el=>{el.innerHTML=SVG_CLOUD_EMPTY});
+  }
+  function renderPreviewCloudGate(){
+    const box=$('#previewNotStarted');
+    if(!box) return;
+    const full=cloudSlotsFull();
+    if(full){
+      box.innerHTML=`<div class="pv-cloud-ico" aria-hidden="true"></div>
+        <div class="pv-copy">
+          <h3>云服务应用名额已满</h3>
+          <p>暂时无法为本应用启用，网站仍可预览和发布，请先释放名额或升级</p>
+          <div class="cloud-empty-actions">
+            <button type="button" class="pv-wake" id="managePreviewCloud">管理云服务应用</button>
+            <button type="button" class="ghost-btn" id="upgradePreviewCloud">升级套餐</button>
+          </div>
+        </div>`;
+      mountCloudEmptyIcon(box);
+      $('#managePreviewCloud').onclick=()=>openCloudAppManage();
+      $('#upgradePreviewCloud').onclick=()=>openCloudUpgrade();
+      return;
+    }
+    box.innerHTML=`<div class="pv-cloud-ico" aria-hidden="true"></div>
+      <div class="pv-copy">
+        <h3>云服务未启用</h3>
+        <p>启用后可使用云数据库、文件存储、用户认证、服务端接口和自动化任务</p>
+        <button type="button" class="pv-wake" id="enablePreviewCloud">启用云服务</button>
+      </div>`;
+    mountCloudEmptyIcon(box);
+    $('#enablePreviewCloud').onclick=()=>askEnableCloud(true);
+  }
+  function syncPreviewEditUI(){
+    const ui=$('#pvEditUi');
+    const page=$('#previewPage');
+    if(!ui||!page) return;
+    const livePreview=state.tab==='app'&&state.canvas==='preview'&&state.cloudEnabled&&state.previewRuntime==='live';
+    ui.hidden=!livePreview;
+    if(!livePreview){
+      state.previewEditing=false;
+      page.classList.remove('is-editing');
+      $('#previewPick')?.classList.remove('is-on');
+      $('#previewEditLabel').textContent='编辑';
+      $('#previewEditToggle')?.setAttribute('aria-pressed','false');
+    }
+  }
+  function setPreviewEditing(on){
+    state.previewEditing=!!on;
+    const page=$('#previewPage');
+    const hint=$('#previewEditHint');
+    page?.classList.toggle('is-editing',state.previewEditing);
+    $('#previewEditLabel').textContent=state.previewEditing?'完成':'编辑';
+    $('#previewEditToggle')?.setAttribute('aria-pressed',state.previewEditing?'true':'false');
+    if(state.previewEditing){
+      $('#previewPick')?.classList.add('is-on');
+      if(hint) hint.textContent='点选页面元素，或在左侧对话里说明要改什么';
+      const input=$('#chatInput');
+      if(input) input.placeholder='例如：把主标题改成 Nova · 云报名';
+      toast('编辑模式：点选组件或左侧对话改页面');
+    }else{
+      $('#previewPick')?.classList.remove('is-on');
+      if(hint) hint.textContent='点选页面元素，或在左侧对话里说明要改什么';
+      const input=$('#chatInput');
+      if(input) input.placeholder='改页面走更新发布；建表请说明字段并确认执行';
+      toast('已退出编辑');
+    }
+  }
+  function syncPreviewIdle(){
+    const page=$('#previewPage');
+    const wake=$('#idleWake');
+    const title=$('#idleTitle');
+    const sub=$('#idleSub');
+    const toolsBar=$('#toolsBar');
+    if(!page) return;
+    const rt=state.previewRuntime;
+    const notStarted=!state.cloudEnabled&&rt==='live';
+    const hold=state.cloudEnabled&&(rt==='paused'||rt==='waking');
+    page.classList.toggle('is-off',notStarted);
+    page.classList.toggle('is-hold',hold);
+    if(notStarted) renderPreviewCloudGate();
+    if(toolsBar) toolsBar.classList.toggle('preview-off-mode',notStarted&&state.tab==='app'&&state.canvas==='preview');
+    if(rt==='waking'){
+      title.textContent='正在唤醒预览环境…';
+      sub.textContent=`排队中（${state.wakePos||3}/160），请稍候。`;
+      wake.classList.add('busy');
+      wake.innerHTML='<i class="idle-spin" aria-hidden="true"></i>唤醒';
+    }else if(hold){
+      title.textContent='预览运行环境已休眠';
+      sub.textContent='长时间无操作已自动休眠（约 15 分钟），以节省云资源。点击「唤醒」继续预览；已发布链接不受影响。';
+      wake.classList.remove('busy');
+      wake.textContent='唤醒';
+    }
+    syncPreviewEditUI();
+  }
+  function startPreviewIdleDemo(){
+    state.cloudEnabled=true;
+    state.previewRuntime='paused';
+    state.wakePos=3;
+    state.canvas='preview';
+    state.tab='app';
+    $('#htmlTab')?.classList.remove('active');
+    $('#appTab')?.classList.add('active');
+    refreshCanvas();
+    toast('演示：闲置约 15 分钟后预览运行环境已暂停');
+  }
+  function wakePreviewRuntime(){
+    if(state.previewRuntime==='waking') return;
+    state.previewRuntime='waking';
+    state.wakePos=3;
+    syncPreviewIdle();
+    const tick=()=>{
+      if(state.previewRuntime!=='waking') return;
+      state.wakePos+=1;
+      if(state.wakePos>=8){
+        state.previewRuntime='live';
+        syncPreviewIdle();
+        toast('预览已唤醒');
+        return;
+      }
+      syncPreviewIdle();
+      setTimeout(tick,280);
+    };
+    setTimeout(tick,400);
+  }
+  function openCloudAppManage(){
+    const q=cloudSlotsFull()?'?ctx=full':'';
+    window.open('cloud-apps-manage.html'+q,'_blank','noopener');
+  }
+  function openCloudUpgrade(){
+    window.open('cloud-upgrade.html?from=cloud-full','_blank','noopener');
+  }
+  function updateDemoQuotaUI(){
+    const full=cloudSlotsFull();
+    $('#recEnableCloud').hidden=full;
+    $('#recManageCloud').hidden=false;
+    $('#recUpgradeCloud').hidden=!full;
+    $('#recCloudLimit').hidden=state.demoQuotaPreset==='full';
+    $('#agentScriptHint').hidden=!full;
+    $('#recAgentFullChat').hidden=!full;
+    $('#recAgentFullDb').hidden=!full;
+    const sub=$('.chat-sub');
+    if(sub) sub.textContent=full?'名额已满 3/3 · 发布不限':'全栈 Demo · 浏览页面不依赖云服务';
+    const input=$('#chatInput');
+    if(input) input.placeholder=full?'试试：帮我启用云服务 / 报名要落库':'改页面走更新发布；建表请说明字段并确认执行';
+  }
+  function applyDemoQuotaPreset(preset){
+    state.demoQuotaPreset=preset;
+    state.cloudEnabled=false;
+    state.cloudAsked=false;
+    state.cloudAppUsed=preset==='full'?state.cloudAppLimit:2;
+    $('#cloudCard')?.remove();
+    $('#cloudLimitCard')?.remove();
+    if(state.canvas==='cloud'||preset==='full') state.canvas='cloud';
+    updateDemoQuotaUI();
+    refreshCanvas();
+  }
+  const SVG_DB_TABLE=`<svg viewBox="0 0 16 16" fill="none"><ellipse cx="8" cy="4" rx="5" ry="1.6" stroke="currentColor" stroke-width="1.2"/><path d="M3 4v8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8V4" stroke="currentColor" stroke-width="1.2"/><path d="M3 8c0 1 2.24 1.8 5 1.8s5-.8 5-1.8" stroke="currentColor" stroke-width="1.2"/></svg>`;
+  const SVG_DB_ADD=`<svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  const SVG_DB_COLS=`<svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="3.5" width="3" height="9" rx=".8" stroke="currentColor" stroke-width="1.2"/><rect x="6.5" y="3.5" width="3" height="9" rx=".8" stroke="currentColor" stroke-width="1.2"/><rect x="10.5" y="3.5" width="3" height="9" rx=".8" stroke="currentColor" stroke-width="1.2"/></svg>`;
+  const SVG_DB_REFRESH=`<svg viewBox="0 0 16 16" fill="none"><path d="M13 8a5 5 0 1 1-1.45-3.52" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M11.5 2.5v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const SVG_DB_EXPORT=`<svg viewBox="0 0 16 16" fill="none"><path d="M8 2.5v7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M5.5 7 8 9.5 10.5 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 12.5h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+  function quotaPanelHtml(){
+    const p=state.cloudQuotaPct;
+    const usedApps=Math.min(state.cloudAppLimit,state.cloudAppUsed+(state.cloudEnabled?1:0));
+    return `<div class="quota-panel${state.quotaPanelOpen?' show':''}" id="quotaPanel" role="dialog" aria-label="云服务用量">
+      <div class="quota-panel-head">
+        <h4>云服务用量<span class="quota-free">限时免费</span></h4>
+        <span class="pct">${p}%</span>
+      </div>
+      <p class="quota-panel-desc">包含数据库、文件存储及服务调用等云资源，本期限时免费，不限制正常使用</p>
+      <div class="quota-bar" aria-hidden="true"><div class="quota-bar-fill" style="width:${Math.min(100,Math.max(p,6))}%"></div></div>
+      <div class="quota-breakdown">
+        <div class="quota-row"><span><i class="quota-dot db"></i>数据库</span><b>0.5%</b></div>
+        <div class="quota-row"><span><i class="quota-dot st"></i>文件存储</span><b>0.1%</b></div>
+        <div class="quota-row"><span><i class="quota-dot fn"></i>服务调用</span><b>0.0%</b></div>
+        <div class="quota-row"><span><i class="quota-dot ot"></i>其他</span><b>0.0%</b></div>
+      </div>
+      <div class="quota-foot">
+        <span>当前已启用云服务应用 ${usedApps}/${state.cloudAppLimit}</span>
+        <a href="cloud-upgrade.html" target="_blank" rel="noopener">查看套餐说明 →</a>
+      </div>
+    </div>`;
+  }
+  function cloudBannerHtml(){
+    const p=state.cloudQuotaPct;
+    const r=6,c=2*Math.PI*r,dash=Math.max(2.5,(p/100)*c);
+    return `<div class="cloud-banner">
+      <span class="cloud-banner-title">已启用云服务</span>
+      <div class="cloud-banner-actions">
+        <button type="button" class="cloud-manage-link" id="manageCloudBanner">管理应用</button>
+        <div class="quota-wrap">
+          <button type="button" class="quota-chip${state.quotaPanelOpen?' open':''}" id="quotaChip" aria-expanded="${state.quotaPanelOpen}" title="云服务用量">
+            <span class="quota-ring" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="${r}" fill="none" stroke="#c8dcff" stroke-width="1.8"/><circle cx="8" cy="8" r="${r}" fill="none" stroke="#1f69e0" stroke-width="1.8" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(-90 8 8)"/></svg></span>
+            <span>云服务用量 · 已用 <strong>${p}%</strong></span>
+            <span class="quota-chev">⌄</span>
+          </button>
+          ${quotaPanelHtml()}
+        </div>
+      </div>
+    </div>`;
+  }
+  function bindQuotaChip(){
+    const chip=$('#quotaChip'),panel=$('#quotaPanel');
+    if(chip) chip.onclick=e=>{
+      e.stopPropagation();
+      state.quotaPanelOpen=!state.quotaPanelOpen;
+      chip.classList.toggle('open',state.quotaPanelOpen);
+      chip.setAttribute('aria-expanded',String(state.quotaPanelOpen));
+      panel?.classList.toggle('show',state.quotaPanelOpen);
+    };
+    const rules=$('#quotaRules');
+    if(rules) rules.onclick=e=>{e.stopPropagation();toast('云配额本期限免，不硬拦；用量仅作参考')};
+    const manage=$('#manageCloudBanner');
+    if(manage) manage.onclick=e=>{e.stopPropagation();openCloudAppManage()};
+    if(panel) panel.onclick=e=>e.stopPropagation();
+    if(!state._quotaDocBound){
+      state._quotaDocBound=true;
+      document.addEventListener('click',()=>{
+        if(state.quotaPanelOpen){
+          state.quotaPanelOpen=false;
+          $('#quotaPanel')?.classList.remove('show');
+          $('#quotaChip')?.classList.remove('open');
+        }
+      });
+    }
+  }
+  function bindTblPicker(){
+    const btn=$('#tblPickerBtn'),menu=$('#tblPickerMenu');
+    if(btn) btn.onclick=e=>{
+      e.stopPropagation();
+      state.tablePickerOpen=!state.tablePickerOpen;
+      state.colMenuOpen=false;
+      menu?.classList.toggle('show',state.tablePickerOpen);
+      $('#colMenu')?.classList.remove('show');
+    };
+  $('#cloudFull')?.querySelectorAll('.tbl-pick-item[data-table]').forEach(el=>{
+      el.onclick=e=>{
+        e.stopPropagation();
+        state.activeTable=el.dataset.table;
+        state.tablePickerOpen=false;
+        state.colMenuOpen=false;
+        state.dbPage=1;
+        state.dbEditingRid=null;
+        renderCloudFull();
+      };
+    });
+    if(menu) menu.onclick=e=>e.stopPropagation();
+  }
+
+  const DB_SCHEMA={
+    registrations:{cols:['id','name','phone','created_at']},
+    _user:{cols:['id','nickname','status']},
+    waitlist:{cols:['id','name','email']}
+  };
+  function colFieldType(col){
+    if(/(_at|_on|date)$/i.test(col)||col==='visited_on') return 'date';
+    return 'text';
+  }
+  function mkDbRow(rid,cells){return {_rid:rid,cells:[...cells]};}
+  function ensureDbStore(){
+    if(state.dbStore) return;
+    state.dbStore={
+      registrations:[
+        mkDbRow('r1',['1','演示 A','138****0001','2026-11-17']),
+        mkDbRow('r2',['2','李四','136****8899','2026-11-16'])
+      ],
+      _user:[mkDbRow('u1',['u_1','向欣琰','active'])],
+      waitlist:[]
+    };
+    state.dbSel={registrations:[],_user:[],waitlist:[]};
+  }
+  function nextRowId(tableId){
+    const rows=state.dbStore[tableId]||[];
+    const nums=rows.map(r=>parseInt(r.cells[0],10)).filter(n=>!Number.isNaN(n));
+    return String((nums.length?Math.max(...nums):0)+1);
+  }
+  function nextRid(tableId){return `${tableId}_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;}
+  function getSel(tableId){if(!state.dbSel[tableId])state.dbSel[tableId]=[];return state.dbSel[tableId];}
+  function openDbInsert(tableId){
+    state.dbModalTable=tableId;
+    const cols=DB_SCHEMA[tableId]?.cols||[];
+    const box=$('#dbInsertFields');
+    box.innerHTML=cols.map(c=>{
+      const t=colFieldType(c);
+      const ph=(c==='id')?'留空自动生成':'NULL';
+      return `<div class="db-field"><label><b>${c}</b> ${t}</label><input type="${t==='date'?'date':'text'}" data-col="${c}" placeholder="${ph}"></div>`;
+    }).join('');
+    $('#dbInsertOverlay').classList.add('show');
+    $('#dbInsertOverlay').setAttribute('aria-hidden','false');
+  }
+  function closeDbInsert(){
+    $('#dbInsertOverlay').classList.remove('show');
+    $('#dbInsertOverlay').setAttribute('aria-hidden','true');
+    state.dbModalTable=null;
+  }
+  function saveDbInsert(){
+    const tableId=state.dbModalTable;if(!tableId)return;
+    ensureDbStore();
+    const cols=DB_SCHEMA[tableId].cols;
+    const cells=cols.map(c=>{
+      const inp=$('#dbInsertFields')?.querySelector(`[data-col="${c}"]`);
+      const v=(inp?.value||'').trim();
+      if(c==='id'&&!v)return nextRowId(tableId);
+      return v||'';
+    });
+    state.dbStore[tableId].push(mkDbRow(nextRid(tableId),cells));
+    closeDbInsert();
+    renderCloudFull();
+    toast('已插入一行');
+  }
+  function openDbExport(tableId){
+    state.dbExportTable=tableId;
+    const d=new Date();
+    const ts=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}`;
+    $('#dbExportName').value=`${tableId}_${ts}`;
+    $('#dbExportOverlay').classList.add('show');
+    $('#dbExportOverlay').setAttribute('aria-hidden','false');
+    $('#dbExportName').focus();
+    $('#dbExportName').select();
+  }
+  function closeDbExport(){
+    $('#dbExportOverlay').classList.remove('show');
+    $('#dbExportOverlay').setAttribute('aria-hidden','true');
+    state.dbExportTable=null;
+  }
+  function runDbExport(){
+    const tableId=state.dbExportTable||state.activeTable;
+    const name=($('#dbExportName').value||tableId).replace(/[\\/:*?"<>|]/g,'_');
+    const type=$('#dbExportType').value;
+    const t=tablesData().find(x=>x.id===tableId);
+    if(!t){closeDbExport();return;}
+    const lines=[t.cols.join(',')].concat(t.rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')));
+    const blob=new Blob(['\ufeff'+lines.join('\n')],{type:type==='csv'?'text/csv;charset=utf-8':'application/vnd.ms-excel'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=`${name}.${type==='csv'?'csv':'xls'}`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    closeDbExport();
+    toast(`已导出 ${a.download}（本地下载）`);
+  }
+  function deleteSelectedRows(tableId){
+    const sel=new Set(getSel(tableId));
+    if(!sel.size)return;
+    state.dbStore[tableId]=(state.dbStore[tableId]||[]).filter(r=>!sel.has(r._rid));
+    state.dbSel[tableId]=[];
+    if(state.dbEditingRid&&sel.has(state.dbEditingRid))state.dbEditingRid=null;
+    renderCloudFull();
+    toast(`已删除 ${sel.size} 行（演示）`);
+  }
+  function updateDbCell(tableId,rid,colIdx,val){
+    const row=state.dbStore[tableId]?.find(r=>r._rid===rid);
+    if(row) row.cells[colIdx]=val;
+  }
+  function dbSelBarHtml(cur){
+    const sel=getSel(cur.id);
+    const n=sel.length;
+    if(!n)return '';
+    return `<div class="db-sel-bar">
+      <div class="left"><input type="checkbox" checked disabled aria-label="已选"><span>已选择 ${n} 行</span></div>
+      <div class="db-sel-actions">
+        <button type="button" class="db-sel-del" id="dbSelDelete"><span class="db-act-ico" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3.5 5.5h9M6 5.5V4.8c0-.45.38-.8.85-.8h2.3c.47 0 .85.35.85.8V5.5M6.5 8.2v3.3M9.5 8.2v3.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M5 5.5l.4 6.5c0 .55.47 1 1.05 1h3.1c.58 0 1.05-.45 1.05-1l.4-6.5" stroke="currentColor" stroke-width="1.2"/></svg></span>删除</button>
+        <button type="button" class="db-sel-exit" id="dbSelExit">退出选择</button>
+      </div>
+    </div>`;
+  }
+  function ensureDbColVisible(table){
+    if(!state.dbColVisible[table.id]){
+      state.dbColVisible[table.id]={};
+      table.cols.forEach(c=>{state.dbColVisible[table.id][c]=true});
+    }
+  }
+  function dbPageRows(cur){
+    const psz=state.dbPageSize||50;
+    const page=state.dbPage||1;
+    const start=(page-1)*psz;
+    return (cur._rows||[]).slice(start,start+psz);
+  }
+  function buildDbTableBody(cur){
+    ensureDbColVisible(cur);
+    const visCols=cur.cols.filter(c=>state.dbColVisible[cur.id][c]!==false);
+    const sel=getSel(cur.id);
+    const allChecked=cur._rows.length&&cur._rows.every(r=>sel.includes(r._rid));
+    const head=`<th class="cb-col"><input type="checkbox" id="dbCheckAll" ${allChecked&&cur._rows.length?'checked':''} aria-label="全选"></th>`+
+      visCols.map(c=>`<th>${c}</th>`).join('');
+    const pageRows=dbPageRows(cur);
+    if(!pageRows.length) return {head,body:`<tr><td colspan="${(visCols.length||0)+1}" style="color:var(--t3);text-align:center;padding:28px">暂无数据</td></tr>`};
+    const body=pageRows.map(row=>{
+      const checked=sel.includes(row._rid);
+      const editing=state.dbEditingRid===row._rid;
+      const cells=visCols.map(c=>{
+        const i=cur.cols.indexOf(c);
+        const v=row.cells[i]??'';
+        if(editing) return `<td><input class="db-cell-inp" type="${colFieldType(c)==='date'?'date':'text'}" data-rid="${row._rid}" data-col-idx="${i}" value="${String(v).replace(/"/g,'&quot;')}"></td>`;
+        return `<td>${v}</td>`;
+      }).join('');
+      return `<tr data-rid="${row._rid}" class="${checked?'sel':''}${editing?' editing':''}"><td class="cb-col"><input type="checkbox" class="db-row-cb" data-rid="${row._rid}" ${checked?'checked':''}></td>${cells}</tr>`;
+    }).join('');
+    return {head,body};
+  }
+  function dbFooterHtml(cur){
+    const psz=state.dbPageSize||50;
+    const total=cur.count?Math.max(1,Math.ceil(cur.count/psz)):1;
+    if(state.dbPage>total) state.dbPage=total;
+    if(state.dbPage<1) state.dbPage=1;
+    const page=state.dbPage;
+    return `<div class="cloud-foot db-foot">
+      <div class="db-pager">
+        <button type="button" class="pg-btn" id="dbPagePrev" aria-label="上一页" ${page<=1?'disabled':''}>‹</button>
+        <span class="pg-num on" aria-current="page">${page}</span>
+        <button type="button" class="pg-btn" id="dbPageNext" aria-label="下一页" ${page>=total?'disabled':''}>›</button>
+      </div>
+      <div class="db-foot-meta">
+        <span>${cur.count} 行</span>
+        <span class="sep">·</span>
+        <span>每页行数：</span>
+        <span class="pg-size-wrap">
+          <select class="pg-size-select" id="dbPageSize" aria-label="每页行数">
+            <option value="20"${psz===20?' selected':''}>20</option>
+            <option value="50"${psz===50?' selected':''}>50</option>
+            <option value="100"${psz===100?' selected':''}>100</option>
+          </select>
+        </span>
+      </div>
+    </div>`;
+  }
+  function bindDbPager(cur){
+    const psz=state.dbPageSize||50;
+    const total=cur.count?Math.max(1,Math.ceil(cur.count/psz)):1;
+    const prev=$('#dbPagePrev'),next=$('#dbPageNext');
+    if(prev) prev.onclick=()=>{if(state.dbPage<=1)return;state.dbPage--;renderCloudFull()};
+    if(next) next.onclick=()=>{if(state.dbPage>=total)return;state.dbPage++;renderCloudFull()};
+    const sel=$('#dbPageSize');
+    if(sel) sel.onchange=e=>{
+      state.dbPageSize=Number(e.target.value)||50;
+      state.dbPage=1;
+      renderCloudFull();
+      toast(`每页 ${state.dbPageSize} 行（演示）`);
+    };
+  }
+  function bindDbTable(cur){
+    const root=$('#cloudFull'),tableId=cur.id;
+    const toggleRid=(rid,on)=>{
+      const s=getSel(tableId);
+      const i=s.indexOf(rid);
+      if(on&&i<0)s.push(rid);
+      if(!on&&i>=0)s.splice(i,1);
+    };
+    const checkAll=$('#dbCheckAll');
+    if(checkAll) checkAll.onchange=e=>{
+      const on=e.target.checked;
+      if(on) state.dbSel[tableId]=cur._rows.map(r=>r._rid);
+      else state.dbSel[tableId]=[];
+      renderCloudFull();
+    };
+    root?.querySelectorAll('.db-row-cb').forEach(cb=>{
+      cb.onclick=e=>e.stopPropagation();
+      cb.onchange=e=>{
+        toggleRid(cb.dataset.rid,e.target.checked);
+        renderCloudFull();
+      };
+    });
+    root?.querySelectorAll('tr[data-rid]').forEach(tr=>{
+      tr.onclick=e=>{
+        if(e.target.closest('.cb-col')||e.target.classList.contains('db-row-cb'))return;
+        state.dbEditingRid=tr.dataset.rid;
+        renderCloudFull();
+      };
+    });
+    root?.querySelectorAll('.db-cell-inp').forEach(inp=>{
+      inp.onclick=e=>e.stopPropagation();
+      const commit=()=>updateDbCell(tableId,inp.dataset.rid,Number(inp.dataset.colIdx),inp.value);
+      inp.onchange=commit;
+      inp.onkeydown=e=>{if(e.key==='Enter'){commit();toast('已保存单元格');}};
+    });
+    const delBtn=$('#dbSelDelete'),exitBtn=$('#dbSelExit');
+    if(delBtn) delBtn.onclick=()=>deleteSelectedRows(tableId);
+    if(exitBtn) exitBtn.onclick=()=>{state.dbSel[tableId]=[];state.dbEditingRid=null;renderCloudFull()};
+  }
+  function bindDbModalsOnce(){
+    if(state._dbModalsBound)return;
+    state._dbModalsBound=true;
+    const ins=$('#dbInsertOverlay'),exp=$('#dbExportOverlay');
+    $('#dbInsertClose').onclick=$('#dbInsertCancel').onclick=closeDbInsert;
+    $('#dbInsertSave').onclick=saveDbInsert;
+    ins?.querySelector('.db-insert-modal')?.addEventListener('click',e=>e.stopPropagation());
+    ins?.addEventListener('click',e=>{if(e.target===ins)closeDbInsert()});
+    $('#dbExportClose').onclick=$('#dbExportCancel').onclick=closeDbExport;
+    $('#dbExportSave').onclick=runDbExport;
+    exp?.querySelector('.win-save')?.addEventListener('click',e=>e.stopPropagation());
+    exp?.addEventListener('click',e=>{if(e.target===exp)closeDbExport()});
+  }
+  function bindDbToolbar(cur){
+    const root=$('#cloudFull');
+    $('#dbRefresh').onclick=()=>{state.colMenuOpen=false;state.tablePickerOpen=false;renderCloudFull();toast('已刷新表数据')};
+    $('#dbExport').onclick=()=>openDbExport(cur.id);
+    $('#dbAdd').onclick=()=>openDbInsert(cur.id);
+    const menu=$('#colMenu'),btn=$('#dbCols');
+    if(btn){
+      btn.onclick=e=>{e.stopPropagation();state.tablePickerOpen=false;state.colMenuOpen=!state.colMenuOpen;menu?.classList.toggle('show',state.colMenuOpen);$('#tblPickerMenu')?.classList.remove('show')};
+    }
+    root?.querySelectorAll('[data-col-toggle]').forEach(sw=>{
+      sw.onclick=e=>{
+        e.stopPropagation();
+        const col=sw.dataset.colToggle;
+        state.dbColVisible[cur.id][col]=!state.dbColVisible[cur.id][col];
+        renderCloudFull();
+        state.colMenuOpen=true;
+        toast('仅隐藏列显示，不删除库内数据');
+      };
+    });
+    if(state.colMenuOpen) $('#colMenu')?.classList.add('show');
+    if(!state._cloudMenuDocBound){
+      state._cloudMenuDocBound=true;
+      document.addEventListener('click',()=>{
+        if(state.colMenuOpen){state.colMenuOpen=false;$('#colMenu')?.classList.remove('show');}
+        if(state.tablePickerOpen){state.tablePickerOpen=false;$('#tblPickerMenu')?.classList.remove('show');}
+      });
+    }
+  }
+  function tablesData(){
+    ensureDbStore();
+    const list=[];
+    Object.keys(DB_SCHEMA).forEach(id=>{
+      if(id==='waitlist'&&!state.extraTable)return;
+      const schema=DB_SCHEMA[id];
+      const _rows=state.dbStore[id]||[];
+      list.push({
+        id,name:id,count:_rows.length,cols:schema.cols,
+        rows:_rows.map(r=>r.cells),_rows
+      });
+    });
+    return list;
+  }
+  function renderCloudFull(){
+    const box=$('#cloudFull');
+    if(!state.cloudEnabled){
+      if(cloudSlotsFull()){
+        box.innerHTML=`<div class="cloud-empty cloud-empty--full hifi-empty">
+          <div class="hifi-empty-cloud" aria-hidden="true"></div>
+          <h3>云服务应用名额已满</h3>
+          <p>暂时无法为本应用启用，网站仍可预览和发布，请先释放名额或升级</p>
+          <div class="cloud-empty-actions">
+            <button type="button" class="primary" id="manageCloudEmpty">管理云服务应用</button>
+            <button type="button" class="ghost-btn" id="upgradeCloudEmpty">升级套餐</button>
+          </div>
+        </div>`;
+        mountCloudEmptyIcon(box);
+        $('#manageCloudEmpty').onclick=()=>openCloudAppManage();
+        $('#upgradeCloudEmpty').onclick=()=>openCloudUpgrade();
+      }else{
+        box.innerHTML=`<div class="cloud-empty hifi-empty">
+          <div class="hifi-empty-cloud" aria-hidden="true"></div>
+          <h3>云服务未启用</h3>
+          <p>启用后可使用云数据库、文件存储、用户认证、服务端接口和自动化任务</p>
+          <div class="cloud-empty-actions">
+            <button type="button" class="primary" id="enableCloudEmpty">启用云服务</button>
+          </div>
+        </div>`;
+        mountCloudEmptyIcon(box);
+        $('#enableCloudEmpty').onclick=()=>askEnableCloud(true);
+      }
+      return;
+    }
+    const banner=cloudBannerHtml();
+    const rail=`<nav class="cloud-rail">
+      <button type="button" class="cloud-rail-item${state.cloudNav==='db'?' active':''}" data-nav="db">
+        <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="2.4" stroke="currentColor" stroke-width="1.4"/><path d="M5 6v12c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V6" stroke="currentColor" stroke-width="1.4"/><path d="M5 12c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4" stroke="currentColor" stroke-width="1.4"/></svg>
+        数据库</button>
+      <button type="button" class="cloud-rail-item${state.cloudNav==='store'?' active':''}" data-nav="store">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5 12 4l8 3.5v9L12 20 4 16.5v-9Z" stroke="currentColor" stroke-width="1.4"/><path d="M12 20V11M4 7.5 12 11l8-3.5" stroke="currentColor" stroke-width="1.4"/></svg>
+        文件存储</button>
+      <button type="button" class="cloud-rail-item${state.cloudNav==='auth'?' active':''}" data-nav="auth">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.4"/><path d="M5 19c1.2-3 3.8-4.5 7-4.5s5.8 1.5 7 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        身份认证</button>
+    </nav>`;
+    if(state.cloudNav==='auth'){
+      const authItems=[
+        {id:'kso',t:'金山账号登录',d:'使用金山办公账号登录应用'},
+        {id:'phone',t:'手机验证码登录',d:'使用手机短信验证码注册和登录'},
+        {id:'wechat',t:'微信扫码登录',d:'用户扫码后使用微信账号登录'}
+      ];
+      const bindAuthSave=(key,label)=>{
+        $('#authSave').onclick=()=>{
+          const d=state.authDraft[key];
+          state.auth[key]=d.on;
+          if(key==='kso') state.authKsoSession=d.session;
+          if(key==='phone') state.authPhoneSms=d.sms;
+          state.authScreen='list';
+          renderCloudFull();
+          toast(`已保存：${label}${d.on?'已开启':'已关闭'}`);
+        };
+      };
+      const back=()=>{state.authScreen='list';renderCloudFull()};
+      if(state.authScreen==='kso'){
+        const d=state.authDraft.kso;
+        box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}<div class="cloud-grid-wrap"><div class="cloud-grid-scroll"><div class="auth-detail">
+          <button type="button" class="auth-back" id="authBack">‹ 返回</button>
+          <div class="auth-crumb">身份认证 / <b>金山账号</b></div>
+          <div class="auth-setting">
+            <div class="meta"><div class="t">启用金山账号登录</div><div class="d">允许用户使用金山办公账号登录当前应用</div></div>
+            <button type="button" class="switch${d.on?' on':''}" id="authSwitch"></button>
+          </div>
+          <div style="padding:8px 4px 4px;font-size:13px;font-weight:600">会话策略</div>
+          <div class="session-pills">
+            <button type="button" class="${d.session==='auto'?'on':''}" data-sess="auto">自动登录</button>
+            <button type="button" class="${d.session==='temp'?'on':''}" data-sess="temp">临时登录</button>
+          </div>
+          <div class="auth-detail-foot">
+            <button type="button" class="ghost" id="authCancel">取消</button>
+            <button type="button" class="save" id="authSave">保存</button>
+          </div>
+        </div></div></div></div>`;
+        $('#authBack').onclick=$('#authCancel').onclick=back;
+        $('#authSwitch').onclick=()=>{d.on=!d.on;$('#authSwitch').classList.toggle('on',d.on)};
+        box.querySelectorAll('[data-sess]').forEach(b=>b.onclick=()=>{d.session=b.dataset.sess;renderCloudFull()});
+        bindAuthSave('kso','金山账号登录');
+      }else if(state.authScreen==='phone'){
+        const d=state.authDraft.phone;
+        box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}<div class="cloud-grid-wrap"><div class="cloud-grid-scroll"><div class="auth-detail">
+          <button type="button" class="auth-back" id="authBack">‹ 返回</button>
+          <div class="auth-crumb">身份认证 / <b>手机验证码</b></div>
+          <div class="auth-setting">
+            <div class="meta"><div class="t">启用手机验证码登录</div><div class="d">允许用户通过手机短信验证码注册和登录</div></div>
+            <button type="button" class="switch${d.on?' on':''}" id="authSwitch"></button>
+          </div>
+          <div class="auth-setting">
+            <div class="meta"><div class="t">短信签名</div><div class="d">设置短信发送方名称</div></div>
+            <select class="auth-select" id="smsSign"><option${d.sms==='平台默认'?' selected':''}>平台默认</option><option${d.sms==='灵犀应用'?' selected':''}>灵犀应用</option></select>
+          </div>
+          <div class="auth-detail-foot">
+            <button type="button" class="ghost" id="authCancel">取消</button>
+            <button type="button" class="save" id="authSave">保存</button>
+          </div>
+        </div></div></div></div>`;
+        $('#authBack').onclick=$('#authCancel').onclick=back;
+        $('#authSwitch').onclick=()=>{d.on=!d.on;$('#authSwitch').classList.toggle('on',d.on)};
+        $('#smsSign').onchange=e=>{d.sms=e.target.value};
+        bindAuthSave('phone','手机验证码登录');
+      }else if(state.authScreen==='wechat'){
+        const d=state.authDraft.wechat;
+        box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}<div class="cloud-grid-wrap"><div class="cloud-grid-scroll"><div class="auth-detail">
+          <button type="button" class="auth-back" id="authBack">‹ 返回</button>
+          <div class="auth-crumb">身份认证 / <b>微信</b></div>
+          <div class="auth-setting">
+            <div class="meta"><div class="t">启用微信登录</div><div class="d">允许用户使用微信账号登录</div></div>
+            <button type="button" class="switch${d.on?' on':''}" id="authSwitch"></button>
+          </div>
+          <div class="auth-detail-foot">
+            <button type="button" class="ghost" id="authCancel">取消</button>
+            <button type="button" class="save" id="authSave">保存</button>
+          </div>
+        </div></div></div></div>`;
+        $('#authBack').onclick=$('#authCancel').onclick=back;
+        $('#authSwitch').onclick=()=>{d.on=!d.on;$('#authSwitch').classList.toggle('on',d.on)};
+        bindAuthSave('wechat','微信扫码登录');
+      }else{
+        box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}<div class="cloud-grid-wrap">
+          <div class="auth-list">${authItems.map(it=>`<button type="button" class="auth-row" data-auth-open="${it.id}">
+            <div class="meta"><div class="t">${it.t}</div><div class="d">${it.d}</div></div>
+            <span class="auth-tag${state.auth[it.id]?'':' off'}">${state.auth[it.id]?'已开启':'未开启'}</span>
+            <span class="chev">›</span>
+          </button>`).join('')}</div>
+        </div></div>`;
+        box.querySelectorAll('[data-auth-open]').forEach(btn=>{
+          btn.onclick=()=>{
+            const id=btn.dataset.authOpen;
+            if(id==='kso') state.authDraft.kso={on:state.auth.kso,session:state.authKsoSession};
+            else if(id==='phone') state.authDraft.phone={on:state.auth.phone,sms:state.authPhoneSms};
+            else state.authDraft.wechat={on:state.auth.wechat};
+            state.authScreen=id;
+            renderCloudFull();
+          };
+        });
+      }
+    }else if(state.cloudNav==='store'){
+      const storeFiles=[
+        {name:'uploads/banner.png',size:'128 KB',time:'今天 10:21'},
+        {name:'exports/registrations.csv',size:'2.1 KB',time:'昨天 18:04'}
+      ];
+      box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}<div class="cloud-grid-wrap">
+        <div class="cloud-file-meta">共 ${storeFiles.length} 个文件</div>
+        <div class="cloud-grid-scroll">
+          <div class="cloud-file-row head"><span>名称</span><span>大小</span><span>更新时间</span></div>
+          ${storeFiles.map(f=>`<div class="cloud-file-row"><span>${f.name}</span><span>${f.size}</span><span>${f.time}</span></div>`).join('')}
+        </div>
+      </div></div>`;
+    }else{
+      const tables=tablesData();
+      if(!tables.some(t=>t.id===state.activeTable)) state.activeTable=tables[0].id;
+      const cur=tables.find(t=>t.id===state.activeTable)||tables[0];
+      ensureDbColVisible(cur);
+      const {head,body}=buildDbTableBody(cur);
+      const colMenuItems=cur.cols.map(c=>{
+        const on=state.dbColVisible[cur.id][c]!==false;
+        return `<div class="col-menu-item"><span>${c}</span><button type="button" class="switch${on?' on':''}" data-col-toggle="${c}" aria-label="${c}"></button></div>`;
+      }).join('');
+      const tblMenu=tables.map(t=>`<button type="button" class="tbl-pick-item${t.id===cur.id?' active':''}" data-table="${t.id}"><span>${t.name}</span><span class="n">${t.count}</span></button>`).join('');
+      box.innerHTML=`${banner}<div style="display:flex;flex:1;min-height:0">${rail}
+        <div class="cloud-grid-wrap">
+          <div class="db-toolbar">
+            <div class="tbl-picker-wrap">
+              <button type="button" class="tbl-picker" id="tblPickerBtn" aria-haspopup="listbox">
+                <span class="tbl-pick-ico" aria-hidden="true">${SVG_DB_TABLE}</span>
+                <span class="tbl-pick-name">${cur.name}</span>
+                <span class="tbl-pick-chev">⌄</span>
+              </button>
+              <div class="tbl-picker-menu${state.tablePickerOpen?' show':''}" id="tblPickerMenu" role="listbox">${tblMenu}</div>
+            </div>
+            <div class="db-actions">
+              <button type="button" class="db-act primary" id="dbAdd"><span class="db-act-ico">${SVG_DB_ADD}</span>添加</button>
+              <button type="button" class="db-act" id="dbCols"><span class="db-act-ico">${SVG_DB_COLS}</span>列</button>
+              <button type="button" class="db-act" id="dbRefresh"><span class="db-act-ico">${SVG_DB_REFRESH}</span>刷新</button>
+              <button type="button" class="db-act" id="dbExport"><span class="db-act-ico">${SVG_DB_EXPORT}</span>导出</button>
+              <div class="col-menu" id="colMenu">
+                <div class="col-menu-title">显示列</div>
+                ${colMenuItems}
+                <div class="col-menu-note">开关仅控制表格列是否显示，不删除云数据库中的数据</div>
+              </div>
+            </div>
+          </div>
+          <div class="cloud-grid-scroll"><table class="cloud-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+          ${dbSelBarHtml(cur)}
+          ${dbFooterHtml(cur)}
+        </div></div>`;
+      bindTblPicker();
+      bindDbToolbar(cur);
+      bindDbTable(cur);
+      bindDbPager(cur);
+    }
+    box.querySelectorAll('[data-nav]').forEach(btn=>btn.onclick=()=>{state.cloudNav=btn.dataset.nav;state.authScreen='list';renderCloudFull()});
+    bindQuotaChip();
+  }
+
+  const ICON_GLOBE=`<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1"/><ellipse cx="8" cy="8" rx="2.1" ry="5.5" stroke="currentColor" stroke-width="1"/><path d="M2.5 6.5h11M2.5 9.5h11" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>`;
+  const ICON_CODE=`&lt;/&gt;`;
+  function refreshCanvas(){
+    const onApp=state.tab==='app';
+    const onCloud=onApp&&state.canvas==='cloud';
+    $('#viewCluster').hidden=!onApp;
+    $('#toolsBar')?.classList.toggle('cloud-mode',onCloud);
+    const onPage=onApp&&(state.canvas==='preview'||state.canvas==='source');
+    $('#togglePreview').classList.toggle('on',onPage);
+    $('#toggleDash').classList.toggle('on',onApp&&state.canvas==='dash');
+    $('#toggleCloud').classList.toggle('on',onApp&&state.canvas==='cloud');
+    $('#togglePreview').innerHTML=state.canvas==='source'?ICON_CODE:ICON_GLOBE;
+    $('#togglePreview').title=state.canvas==='source'?'源码 · 再点切回效果':'预览 · 再点切换源码';
+    $('#viewPreview').classList.toggle('show',!onApp||state.canvas==='preview');
+    $('#viewSource').classList.toggle('show',onApp&&state.canvas==='source');
+    $('#viewDash').classList.toggle('show',onApp&&state.canvas==='dash');
+    $('#viewCloud').classList.toggle('show',onApp&&state.canvas==='cloud');
+    const addr=$('#address');
+    if(!onApp){
+      addr.classList.remove('hidden');
+      addr.textContent='User/Documents/lingxi-claw/web-demo/报名页.html';
+      return;
+    }
+    addr.classList.toggle('hidden',state.canvas==='cloud'||state.canvas==='dash');
+    if(state.canvas==='preview') addr.textContent='https://lingxi.wps.cn/app/preview/example';
+    if(state.canvas==='source') addr.textContent='源码 · index.html';
+    renderCloudFull();
+    syncPreviewIdle();
+    document.querySelectorAll('.doc-type--dynamic').forEach(el=>el.innerHTML=artifactDocTypeHtml());
+    syncPreviewEditUI();
+  }
+
+  function updateToolbarShareAction(){
+    const btn=$('#share');
+    const onApp=state.tab==='app';
+    $('#toolHistory').hidden=!onApp;
+    if(onApp){
+      if(state.publishing){
+        btn.className='publish-btn publish-btn--busy';
+        btn.innerHTML='<span class="pub-spin" aria-hidden="true"></span><span>正在发布...</span>';
+        btn.title='正在发布...';
+        btn.disabled=true;
+      }else{
+        const label=state.unsynced?'更新发布':'发布';
+        btn.className='publish-btn'+(state.unsynced?' publish-btn--pending':'');
+        btn.innerHTML=PUBLISH_BTN_ICON+`<span>${label}</span>`;
+        btn.title=label;
+        btn.disabled=false;
+      }
+    }else{
+      btn.className='tool-share';
+      btn.innerHTML='';
+      btn.textContent='⇧';
+      btn.title='分享';
+      btn.disabled=false;
+    }
+  }
+  function switchTab(tab){
+    if(tab==='html'&&!state.htmlOpen)return;
+    if(tab==='app'&&!state.appOpen)return;
+    state.tab=tab;
+    if(tab==='app') state.canvas='preview';
+    $('#htmlTab').classList.toggle('active',tab==='html');
+    $('#appTab').classList.toggle('active',tab==='app');
+    updateToolbarShareAction();
+    dismissTabPanelOverlays();
+    refreshCanvas();
+  }
+  function goAppTab(withShare=false){
+    state.appOpen=true;$('#appTab').hidden=false;switchTab('app');
+    if(withShare) openShareModal();
+  }
+  const COPY_ICO='<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.25"/><path d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v5.4a1.3 1.3 0 0 0 1.3 1.3h1.7" stroke="currentColor" stroke-width="1.25"/></svg>';
+  const UNLINK_ICO='<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6.6 9.4l2.8-2.8M5.8 10.2l-1.1 1.1a2.2 2.2 0 1 1-3.1-3.1l1.1-1.1M10.2 5.8l1.1-1.1a2.2 2.2 0 0 1 3.1 3.1l-1.1 1.1M3.2 3.2l9.6 9.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>';
+  const PUB_URL='https://publish.lingxispace.cn/apps/TvFZS9...';
+  const copyPubUrl=()=>{navigator.clipboard?.writeText(PUB_URL).catch(()=>{});toast('发布链接已复制')};
+  $('#pubDoneStopIco').innerHTML=UNLINK_ICO;
+  $('#pubDoneStopIco').onclick=openUnpublishModal;
+  $('#pubDoneCopy').onclick=copyPubUrl;
+  $('#pubDoneOpen').onclick=()=>toast('已打开发布网站（演示）');
+  $('#pubPopClose').onclick=()=>$('#pubPopover').classList.remove('show');
+
+  function openPubDoneModal(isUpdate=false){
+    $('#pubDoneTitle').textContent=isUpdate?'发布内容已更新':'网站已发布';
+    $('#pubDoneUrl').textContent=PUB_URL;
+    $('#pubDoneModal').classList.add('show');
+  }
+  function startPublishFlow(isUpdate=false){
+    if(state.publishing) return;
+    $('#pubPopover').classList.remove('show');
+    state.publishing=true;
+    updateToolbarShareAction();
+    setTimeout(()=>{
+      state.publishing=false;
+      state.published=true;
+      state.linkGenerated=true;
+      state.unsynced=false;
+      updateToolbarShareAction();
+      openPubDoneModal(isUpdate);
+    },1100);
+  }
+  function openUnpublishModal(){
+    $('#pubPopover').classList.remove('show');
+    $('#pubDoneModal').classList.remove('show');
+    $('#unpublishModal').classList.add('show');
+  }
+  function openShareModal(){
+    if(state.publishing) return;
+    const pop=$('#pubPopover');
+    const box=$('#shareContent');
+    const badge=$('#pubBadge');
+    if(!state.published){
+      badge.className='pub-badge draft';badge.innerHTML='<i></i>未发布';
+      box.innerHTML=`<div class="modal-copy">发布后，任何获得链接的人均可查看网站</div><div class="modal-foot"><button type="button" class="primary" id="doPublish">立即发布</button></div>`;
+      $('#doPublish').onclick=()=>startPublishFlow(false);
+    }else if(state.unsynced){
+      badge.className='pub-badge pending';badge.innerHTML='<i></i>待更新';
+      box.innerHTML=`<div class="warning">有新修改未同步，更新发布后将展示最新网站</div><div class="linkbox"><span>${PUB_URL}</span><button type="button" class="linkbox-copy" id="copyInline" title="复制链接">${COPY_ICO}</button></div><div class="modal-foot"><button type="button" class="danger-ghost spacer" id="stopPublish">停止发布</button><button type="button" class="secondary" id="copyLink">复制链接</button><button type="button" class="primary" id="updateShare">更新发布</button></div>`;
+      $('#copyInline').onclick=copyPubUrl;
+      $('#copyLink').onclick=copyPubUrl;
+      $('#stopPublish').onclick=openUnpublishModal;
+      $('#updateShare').onclick=()=>startPublishFlow(true);
+    }else{
+      badge.className='pub-badge live';badge.innerHTML='<i></i>已发布';
+      box.innerHTML=`<div class="modal-copy">发布后，任何获得链接的人均可查看网站</div><div class="linkbox"><span>${PUB_URL}</span><button type="button" class="linkbox-copy" id="copyInline" title="复制链接">${COPY_ICO}</button></div><div class="modal-foot"><button type="button" class="danger-ghost spacer" id="stopPublish">停止发布</button><button type="button" class="secondary" id="openWeb">打开网站</button><button type="button" class="primary" id="copyLink">复制链接</button></div>`;
+      $('#copyInline').onclick=copyPubUrl;
+      $('#stopPublish').onclick=openUnpublishModal;
+      $('#openWeb').onclick=()=>toast('已打开发布网站（演示）');
+      $('#copyLink').onclick=copyPubUrl;
+    }
+    pop.classList.add('show');
+  }
+  document.addEventListener('click',e=>{
+    const pop=$('#pubPopover');
+    if(pop.classList.contains('show')&&!pop.contains(e.target)&&!$('#share').contains(e.target)){
+      pop.classList.remove('show');
+    }
+  });
+  $('#unpubClose').onclick=()=>{$('#unpublishModal').classList.remove('show');openShareModal()};
+  $('#unpubCancel').onclick=()=>{$('#unpublishModal').classList.remove('show');openShareModal()};
+  $('#unpubConfirm').onclick=()=>{
+    state.published=false;state.unsynced=false;
+    updateToolbarShareAction();
+    hideAll();
+    toast('网站已停止发布');
+  };
+  document.querySelectorAll('.shade').forEach(sh=>{
+    sh.addEventListener('click',e=>{if(e.target===sh) hideAll()});
+  });
+
+  function fitCanvas(){
+    const vw=window.visualViewport?.width??innerWidth, vh=window.visualViewport?.height??innerHeight;
+    const scale=Math.min(vw/1920,(vh-12)/1080);
+    const app=$('.app');
+    app.style.transform=`scale(${scale})`;
+    app.style.left=`${Math.max(0,(vw-1920*scale)/2)}px`;
+    app.style.top=`${Math.max(0,(vh-1080*scale)/2)}px`;
+  }
+  fitCanvas();
+  addEventListener('resize',fitCanvas);
+  window.visualViewport?.addEventListener('resize',fitCanvas);
+  document.querySelectorAll('.close-modal').forEach(x=>x.onclick=hideAll);
+
+  $('#share').onclick=()=>{
+    if(state.tab==='html'){dismissTabPanelOverlays();$('#guide').classList.add('show');return}
+    dismissTabPanelOverlays();openShareModal();
+  };
+  $('#togglePreview').onclick=()=>{
+    if(state.tab!=='app')return;
+    state.canvas=(state.canvas==='preview')?'source':'preview';
+    dismissTabPanelOverlays();refreshCanvas();
+  };
+  $('#toggleDash').onclick=()=>{
+    if(state.tab!=='app')return;
+    state.canvas='dash';dismissTabPanelOverlays();refreshCanvas();
+  };
+  $('#toggleCloud').onclick=()=>{
+    if(state.tab!=='app')return;
+    state.canvas='cloud';
+    dismissTabPanelOverlays();
+    refreshCanvas();
+  };
+  $('#htmlTab').onclick=()=>switchTab('html');
+  $('#appTab').onclick=()=>switchTab('app');
+  $('#closeHtml').onclick=e=>{e.stopPropagation();state.htmlOpen=false;$('#htmlTab').hidden=true;if(state.tab==='html')switchTab('app')};
+  $('#closeApp').onclick=e=>{e.stopPropagation();state.appOpen=false;$('#appTab').hidden=true;if(state.tab==='app')switchTab('html')};
+  function renderReopenMenu(){
+    const menu=$('#reopenMenu'),items=[];
+    if(!state.htmlOpen)items.push(`<button class="reopen-item" data-open="html">${TAB_ICON_HTML}重新打开：报名页草稿</button>`);
+    if(!state.appOpen)items.push(`<button class="reopen-item" data-open="app">${TAB_ICON_APP}重新打开：报名信息收集 · 应用</button>`);
+    menu.innerHTML='<div class="reopen-title">打开页面</div>'+(items.join('')||'<div class="reopen-empty">没有已关闭的页面</div>');
+    menu.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>{
+      if(btn.dataset.open==='html'){state.htmlOpen=true;$('#htmlTab').hidden=false}else{state.appOpen=true;$('#appTab').hidden=false}
+      menu.classList.remove('show');switchTab(btn.dataset.open);
+    });
+  }
+  $('#tabPlus').onclick=e=>{e.stopPropagation();renderReopenMenu();$('#reopenMenu').classList.toggle('show')};
+  $('#goApp').onclick=()=>goAppTab(true);
+  $('#dismiss').onclick=closeGuide;$('#closeGuide').onclick=closeGuide;
+  function openFromHtmlArtifactCard(){
+    if(!state.upgraded) return;
+    dismissTabPanelOverlays();
+    state.canvas='preview';
+    goAppTab(false);
+  }
+  $('#htmlArtifactCard').onclick=e=>{
+    if(e.target.closest('.doc-folder-btn')) return;
+    openFromHtmlArtifactCard();
+  };
+  $('#openHtmlFolder').onclick=e=>{e.stopPropagation();toast('源 HTML 已纳入应用工程（演示）')};
+  $('#refresh').onclick=()=>toast(state.canvas==='dash'?'仪表盘已刷新':state.canvas==='cloud'?'云服务已刷新':'预览已刷新');
+  $('#generatedAppCard').onclick=()=>{state.canvas='preview';goAppTab(false)};
+  $('#publishFromCard').onclick=e=>{e.stopPropagation();state.canvas='preview';goAppTab(true)};
+
+  function bindAskOpts(card){
+    card.querySelectorAll('.ask-opt').forEach(btn=>{
+      btn.onclick=()=>{
+        card.querySelectorAll('.ask-opt').forEach(x=>x.classList.remove('on'));
+        btn.classList.add('on');
+        if(btn.dataset.v==='other'){
+          const t=prompt('请输入你的要求（演示）','');
+          if(t) btn.dataset.custom=t;
+        }
+      };
+    });
+    return ()=>card.querySelector('.ask-opt.on')?.dataset.v;
+  }
+  const ASK_CHEVRON='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 5.5L7 8.5L10 5.5" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderAskCard({id,cat,question,options,skipId,okId}){
+    const rows=options.map((o,idx)=>{
+      const on=o.default?' on':'';
+      const letter=String.fromCharCode(65+idx);
+      if(o.custom){
+        return `<button type="button" class="ask-opt ask-opt--custom${on}" data-v="${o.v}"><span class="ask-key">${letter}</span><span class="ask-custom-txt">${o.title}</span></button>`;
+      }
+      const desc=o.desc?`<span class="ask-desc">${o.desc}</span>`:'';
+      const remain=o.remain!=null?`<span class="ask-remain">剩余 ${o.remain}</span>`:'';
+      return `<button type="button" class="ask-opt${on}" data-v="${o.v}"><span class="ask-key">${letter}</span><span class="ask-body"><span class="ask-title">${o.title}</span>${desc}</span>${remain}</button>`;
+    }).join('');
+    return `<div class="ask-card" id="${id}">
+      <div class="ask-cat">${ASK_CHEVRON}${cat}</div>
+      <p class="ask-q">${question}</p>
+      ${rows}
+      <div class="ask-foot"><button type="button" class="ask-skip" id="${skipId}">跳过</button><button type="button" class="ask-done" id="${okId}">完成</button></div>
+    </div>`;
+  }
+  function askEnableCloud(fromCanvas){
+    if(state.cloudEnabled){state.canvas='cloud';refreshCanvas();return}
+    if(fromCanvas){state.canvas='cloud';refreshCanvas()}
+    if(state.cloudAsked && $('#cloudCard')){scrollFeed();return}
+    if(cloudSlotsFull()){showCloudLimitAsk({userLine:'帮我启用云服务'});return}
+    state.cloudAsked=true;
+    const slotsLeft=Math.max(0,state.cloudAppLimit-state.cloudAppUsed);
+    $('#chatTail').insertAdjacentHTML('beforeend',`<div class="user"><div class="bubble">帮我启用云服务</div></div>
+      <div class="answer">访客提交的报名信息需要保存到云端，启用后可写入云数据库。选一项后点「完成」。</div>
+      ${renderAskCard({
+        id:'cloudCard',
+        cat:'云服务',
+        question:'是否为本应用启用云服务？',
+        skipId:'cloudSkip',
+        okId:'cloudOk',
+        options:[
+          {v:'yes',title:'启用云服务（推荐）',desc:'占用 1 个云服务应用名额',remain:slotsLeft,default:true},
+          {v:'no',title:'暂不启用',desc:'可发布分享；数据为演示数据'},
+          {v:'other',title:'自定义…',custom:true}
+        ]
+      })}`);
+    scrollFeed();
+    const getV=bindAskOpts($('#cloudCard'));
+    const close=()=>{$('#cloudCard')?.remove();state.cloudAsked=false};
+    $('#cloudSkip').onclick=()=>{close();toast('已忽略，可随时再启用')};
+    $('#cloudOk').onclick=()=>{
+      const v=getV();
+      $('#cloudCard')?.remove();
+      if(v==='yes'){
+        enableCloudService();
+        $('#chatTail').insertAdjacentHTML('beforeend','<div class="answer">云服务已启用。报名数据将写入云端。接下来可确认是否创建数据表。</div>');
+        showSchemaConfirm('registrations');
+      }else if(v==='other'){
+        state.cloudAsked=false;
+        toast('已记下自定义要求（演示）');
+      }else{
+        state.cloudAsked=false;
+        toast('暂不启用，继续使用演示数据');
+      }
+      scrollFeed();
+    };
+  }
+  function agentQuotaFullHtml(){
+    return `云服务名额已满（<strong>${state.cloudAppUsed}/${state.cloudAppLimit}</strong>）。网站仍可预览和发布；请先释放名额或升级。`;
+  }
+  function showCloudLimitAsk(opts={}){
+    if($('#cloudLimitCard')){scrollFeed();return}
+    state.cloudAsked=true;
+    const userLine=(opts.userLine||'帮我启用云服务').replace(/</g,'&lt;');
+    const head=opts.cardOnly?'':`<div class="user"><div class="bubble">${userLine}</div></div><div class="answer">${agentQuotaFullHtml()}</div>`;
+    $('#chatTail').insertAdjacentHTML('beforeend',`${head}
+      ${renderAskCard({
+        id:'cloudLimitCard',
+        cat:'云服务',
+        question:'云服务名额已满，下一步？',
+        skipId:'cloudLimitSkip',
+        okId:'cloudLimitOk',
+        options:[
+          {v:'manage',title:'管理云服务应用（推荐）',desc:'关闭不再使用的应用，释放名额',default:true},
+          {v:'upgrade',title:'升级套餐',desc:'增加可启用云服务的应用数'},
+          {v:'later',title:'暂不启用',desc:'可发布分享；数据为演示数据'}
+        ]
+      })}`);
+    scrollFeed();
+    const getV=bindAskOpts($('#cloudLimitCard'));
+    const close=()=>{$('#cloudLimitCard')?.remove();state.cloudAsked=false};
+    $('#cloudLimitSkip').onclick=()=>{close();toast('暂不启用，仍可继续发布网站')};
+    $('#cloudLimitOk').onclick=()=>{
+      const v=getV();
+      close();
+      if(v==='manage'){
+        $('#chatTail').insertAdjacentHTML('beforeend','<div class="answer">已打开云服务应用管理。</div>');
+        openCloudAppManage();
+      }else if(v==='upgrade'){
+        $('#chatTail').insertAdjacentHTML('beforeend','<div class="answer">已打开升级套餐页。</div>');
+        openCloudUpgrade();
+      }else{
+        $('#chatTail').insertAdjacentHTML('beforeend','<div class="answer">好的，继续使用演示数据。</div>');
+      }
+      scrollFeed();
+    };
+  }
+  function showSchemaConfirm(tableName){
+    const table=tableName||'waitlist';
+    if($('#schemaCard')){toast('已有待确认的结构变更');return}
+    state.schemaAsked=true;
+    const userLine=table==='waitlist'?'新建一张 waitlist 表，字段 name / email':'按页面字段在云端创建数据表';
+    $('#chatTail').insertAdjacentHTML('beforeend',`<div class="user"><div class="bubble">${userLine}</div></div>
+      <div class="answer">将创建 <strong>${table}</strong> 表，字段：<strong>name</strong>、<strong>phone</strong> 等（与上文一致）。在同一应用内建表不会额外占用云服务应用名额。</div>
+      ${renderAskCard({
+        id:'schemaCard',
+        cat:'云端数据表',
+        question:`是否在云端创建 ${table} 表？`,
+        skipId:'schemaSkip',
+        okId:'schemaOk',
+        options:[
+          {v:'yes',title:'确认创建（推荐）',desc:'表结构与上文一致',default:true},
+          {v:'no',title:'先不建表',desc:'稍后在对话中再创建'},
+          {v:'other',title:'自定义…',custom:true}
+        ]
+      })}`);
+    scrollFeed();
+    const getV=bindAskOpts($('#schemaCard'));
+    $('#schemaSkip').onclick=()=>{$('#schemaCard').remove();state.schemaAsked=false;toast('已忽略结构变更')};
+    $('#schemaOk').onclick=()=>{
+      const v=getV();
+      $('#schemaCard').remove();
+      state.schemaAsked=false;
+      if(v==='yes'){
+        if(table==='waitlist') state.extraTable=true;
+        $('#chatTail').insertAdjacentHTML('beforeend',`<div class="step">已在云端创建 ${table} 表（演示）</div>`);
+        if(state.canvas==='cloud') renderCloudFull();
+        else toast('表已创建，可点「云服务」查看');
+      }else if(v==='other') toast('已记下自定义表结构（演示）');
+      else toast('先不建表，可稍后在对话中创建');
+      scrollFeed();
+    };
+  }
+  function handleUiEdit(text){
+    state.unsynced=true;
+    $('#chatTail').insertAdjacentHTML('beforeend',`<div class="user"><div class="bubble">${text.replace(/</g,'&lt;')}</div></div><div class="answer">已根据你的要求更新页面。分享链接尚未同步，请使用「更新发布」</div>`);
+    updateToolbarShareAction();scrollFeed();
+  }
+  function sendChatMessage(){
+    const input=$('#chatInput');const text=input.value.trim();if(!text)return;input.value='';
+    if(/启用云|开通云|落库|保存.*云|报名.*数据库/.test(text)){
+      if(cloudSlotsFull()){showCloudLimitAsk({userLine:text});scrollFeed();return}
+      askEnableCloud(true);
+    }
+    else if(/表|数据库|waitlist|字段/.test(text)){
+      if(!state.cloudEnabled&&cloudSlotsFull()){
+        showCloudLimitAsk({userLine:text});
+        scrollFeed();
+        return;
+      }
+      if(!state.cloudEnabled){askEnableCloud(true);return}
+      showSchemaConfirm('waitlist');
+    }
+    else handleUiEdit(text);
+  }
+  function runDbToolbarDemo(){
+    state.tab='app';
+    state.cloudEnabled=true;
+    state.canvas='cloud';
+    state.cloudNav='db';
+    state.activeTable='registrations';
+    state.colMenuOpen=false;
+    $('#htmlTab').classList.toggle('active',false);
+    $('#appTab').classList.toggle('active',true);
+    updateToolbarShareAction();
+    dismissTabPanelOverlays();
+    refreshCanvas();
+    toast('右侧 registrations 表顶栏：添加 · 列 · 刷新 · 导出');
+  }
+  $('#recEnableCloud').onclick=()=>askEnableCloud(true);
+  $('#recCloudLimit').onclick=()=>{
+    applyDemoQuotaPreset('full');
+    $('#scenFull')?.classList.add('on');
+    $('#scenAvailable')?.classList.remove('on');
+  };
+  $('#recAgentFullChat').onclick=()=>{
+    if(!cloudSlotsFull()){applyDemoQuotaPreset('full');$('#scenFull')?.classList.add('on');$('#scenAvailable')?.classList.remove('on')}
+    $('#cloudLimitCard')?.remove();
+    state.cloudAsked=false;
+    showCloudLimitAsk({userLine:'帮我启用云服务'});
+  };
+  $('#recAgentFullDb').onclick=()=>{
+    if(!cloudSlotsFull()){applyDemoQuotaPreset('full');$('#scenFull')?.classList.add('on');$('#scenAvailable')?.classList.remove('on')}
+    $('#cloudLimitCard')?.remove();
+    state.cloudAsked=false;
+    showCloudLimitAsk({userLine:'访客报名要落库'});
+  };
+  $('#recManageCloud').onclick=()=>openCloudAppManage();
+  $('#recUpgradeCloud').onclick=()=>openCloudUpgrade();
+  document.querySelectorAll('.demo-scen').forEach(btn=>{
+    btn.onclick=()=>{
+      document.querySelectorAll('.demo-scen').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      if(btn.dataset.preset==='idle'){
+        startPreviewIdleDemo();
+        return;
+      }
+      state.previewRuntime='live';
+      applyDemoQuotaPreset(btn.dataset.preset);
+      toast(btn.dataset.preset==='full'?'演示：名额已满 · 右侧空态与推荐已切换':'演示：名额未满 · 恢复默认展示');
+    };
+  });
+  $('#idleWake')?.addEventListener('click',wakePreviewRuntime);
+  $('#recDbDemo').onclick=runDbToolbarDemo;
+  $('#recSchema').onclick=()=>{
+    if(!state.cloudEnabled&&cloudSlotsFull()){
+      showCloudLimitAsk({userLine:'报名要落库，先开云服务'});scrollFeed();return;
+    }
+    if(!state.cloudEnabled){askEnableCloud(true);return}
+    showSchemaConfirm('waitlist');
+  };
+  $('#recUi').onclick=()=>{$('#chatInput').value='把首页标题改成 Nova · 云报名';sendChatMessage()};
+  $('#chatSend').onclick=sendChatMessage;
+  $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage()}});
+  $('#toggleLayout').onclick=()=>toast('布局（演示）');
+  $('#toggleTerminal').onclick=()=>toast('终端（演示）');
+  renderPreviewCloudGate();
+  $('#toolHistory').onclick=()=>toast('发布记录（演示）');
+  $('#previewEditToggle')?.addEventListener('click',()=>setPreviewEditing(!state.previewEditing));
+  $('#previewImg')?.addEventListener('click',e=>{
+    if(!state.previewEditing||!$('#previewPage')||$('#previewPage').classList.contains('is-hold')) return;
+    const page=$('#previewPage');
+    const pick=$('#previewPick');
+    const hint=$('#previewEditHint');
+    if(!page||!pick) return;
+    const r=page.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width)*100;
+    const y=((e.clientY-r.top)/r.height)*100;
+    pick.style.left=`${Math.max(4,Math.min(72,x-14))}%`;
+    pick.style.top=`${Math.max(6,Math.min(78,y-6))}%`;
+    pick.classList.add('is-on');
+    if(hint) hint.textContent='已在左侧对话描述修改，完成后点「更新发布」';
+    $('#chatInput')?.focus();
+  });
+  document.querySelectorAll('.dash-pills button').forEach(btn=>btn.onclick=()=>{
+    document.querySelectorAll('.dash-pills button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+    toast('已切换时间范围（演示）');
+  });
+  document.addEventListener('click',e=>{if(!$('#reopenMenu').contains(e.target)&&e.target!==$('#tabPlus'))$('#reopenMenu').classList.remove('show')});
+
+  bindDbModalsOnce();
+  updateToolbarShareAction();
+  updateDemoQuotaUI();
+  refreshCanvas();
+</script>
+
+<script src="../embedded.js"></script>
+</body>
+</html>
